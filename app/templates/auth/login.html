@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}Giriş Yap — {{ site.name }}{% endblock %}
+{% block page_id %}login{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="container">
+    <div class="auth-card">
+      <aside class="auth-side">
+        <a class="logo logo-light" href="{{ url_for('main.home') }}">
+          <span class="logo-mark">{{ icon('tag', size=22) }}</span>
+          <span class="logo-text">{{ site.name }}</span>
+        </a>
+        <h2>Tekrar hoş geldiniz</h2>
+        <p>Hesabınıza giriş yaparak ilanlarınızı, favorilerinizi ve mesajlarınızı tek yerden yönetin.</p>
+        <ul class="auth-benefits">
+          <li>{{ icon('check', size=17) }} Favori ilanlarınızı takip edin</li>
+          <li>{{ icon('check', size=17) }} Satıcılarla güvenli mesajlaşın</li>
+          <li>{{ icon('check', size=17) }} İlanlarınızı ve mağaza vitrininizi yönetin</li>
+          <li>{{ icon('check', size=17) }} Aramalarınızı kaydedin, yeni ilanlara hızla ulaşın</li>
+        </ul>
+      </aside>
+
+      <div class="auth-form">
+        <h1>Giriş Yap</h1>
+        <p class="auth-sub">Hesabınıza e-posta ve şifrenizle giriş yapın.</p>
+
+        {% if errors.form %}
+        <div class="alert alert-error" role="alert">{{ icon('alert', size=18) }} <span>{{ errors.form }}</span></div>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('auth.login') }}" novalidate>
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+          <div class="field">
+            <label for="email">E-posta adresi</label>
+            <div class="input-group">
+              {{ icon('mail', cls='ig-icon', size=17) }}
+              <input class="input" type="email" id="email" name="email" autocomplete="email" required autofocus
+                     placeholder="ornek@eposta.com" value="{{ email }}">
+            </div>
+          </div>
+          <div class="field">
+            <label for="password">Şifre</label>
+            <div class="input-group">
+              {{ icon('lock', cls='ig-icon', size=17) }}
+              <input class="input" type="password" id="password" name="password" autocomplete="current-password" required placeholder="••••••••">
+            </div>
+          </div>
+          <button class="btn btn-navy btn-lg btn-block" type="submit">{{ icon('logout', cls='flip-x', size=18) }} Giriş Yap</button>
+        </form>
+
+        <p class="auth-alt">Hesabınız yok mu? <a href="{{ url_for('auth.register', next=next_url) }}">Ücretsiz üye olun</a></p>
+
+        <div class="demo-box">
+          <strong>{{ icon('info', size=16) }} Demo hesaplar</strong>
+          <div class="demo-row"><span>Kullanıcı</span><code>demo@ilanpazar.demo</code><code>demo1234</code></div>
+          <div class="demo-row"><span>Yönetici</span><code>admin@ilanpazar.demo</code><code>admin1234</code></div>
+          <div class="demo-row"><span>Mağaza</span><code>bogaz@ilanpazar.demo</code><code>store1234</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}Kayıtlı Aramalarım — {{ site.name }}{% endblock %}
+{% block page_id %}account{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="account-layout">
+    {% include "account/_nav.html" %}
+
+    <div class="account-main">
+      <div class="page-head">
+        <h1>Kayıtlı Aramalarım</h1>
+        <p>Arama sayfasında filtreleri belirleyip “Bu aramayı kaydet” ile buraya ekleyebilirsin. Kayıtlı bir aramayı açtığında güncel ilanlar listelenir.</p>
+      </div>
+
+      {% if items %}
+      <div class="saved-list">
+        {% for s in items %}
+        <article class="saved-item">
+          <span class="saved-icon">{{ icon('search', size=20) }}</span>
+          <div class="saved-body">
+            <h3>{{ s.name }}</h3>
+            <p>Şu anda <strong>{{ s.count }}</strong> ilan bu filtreye uyuyor · Kaydedildi: {{ s.created_at|trdate }}</p>
+          </div>
+          <div class="saved-actions">
+            <a class="btn btn-navy btn-sm" href="{{ s.url }}">{{ icon('external', size=15) }} Aramayı Aç</a>
+            <form method="post" action="{{ url_for('account.delete_search', search_id=s.id) }}" data-confirm="“{{ s.name }}” kayıtlı araması silinsin mi?">
+              <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+              <button class="btn btn-danger btn-sm" type="submit">{{ icon('trash', size=15) }} Sil</button>
+            </form>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty">
+        <span class="empty-icon">{{ icon('star', size=30) }}</span>
+        <h3>Henüz kayıtlı aramanız yok</h3>
+        <p>İlgilendiğin kriterlerle bir arama yap, filtre panelindeki “Bu aramayı kaydet” kutusunu kullan.</p>
+        <a class="btn btn-amber" href="{{ url_for('main.search') }}">{{ icon('search', size=18) }} Aramaya Başla</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

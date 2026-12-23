@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/_card.html" import listing_card %}
+{% from "partials/_pagination.html" import render_pagination %}
+{% block title %}{{ store.store_name }} — Mağaza Vitrini | {{ site.name }}{% endblock %}
+{% block description %}{{ store.store_name }} mağaza vitrini — {{ store.city_name or 'Türkiye' }}. {{ (store.store_about or '')[:150] }}{% endblock %}
+{% block page_id %}store{% endblock %}
+
+{% block content %}
+<div class="container">
+  <nav class="crumbs" aria-label="Sayfa yolu">
+    <a href="{{ url_for('main.home') }}">Ana Sayfa</a>
+    <span class="crumb-sep">{{ icon('chevron-right', size=14) }}</span>
+    <a href="{{ url_for('main.stores') }}">Mağazalar</a>
+    <span class="crumb-sep">{{ icon('chevron-right', size=14) }}</span>
+    <span class="crumb-current">{{ store.store_name }}</span>
+  </nav>
+</div>
+
+<section class="store-hero">
+  {% if store.store_banner %}
+  <img class="store-hero-banner" src="{{ url_for('static', filename='uploads/' ~ store.store_banner) }}" alt="{{ store.store_name }} afişi" width="1200" height="320">
+  {% endif %}
+  <div class="container store-hero-inner">
+    <div class="store-hero-top">
+      {% if store.store_logo %}
+      <img class="store-hero-logo" src="{{ url_for('static', filename='uploads/' ~ store.store_logo) }}" alt="{{ store.store_name }} logosu" width="240" height="240">
+      {% else %}
+      <span class="store-hero-logo store-logo-ph">{{ store.store_name[:1]|upper }}</span>
+      {% endif %}
+      <div class="store-hero-info">
+        <span class="badge badge-featured">{{ icon('store', size=13) }} Mağaza Vitrini</span>
+        <h1>{{ store.store_name }}</h1>
+        <div class="store-hero-meta">
+          <span>{{ icon('map-pin', size=15) }} {{ store.city_name or 'Türkiye' }}</span>
+          <span>{{ icon('calendar', size=15) }} {{ store.created_at|trdate }} tarihinden beri üye</span>
+          <span>{{ icon('list', size=15) }} {{ stats.total }} aktif ilan</span>
+          <span>{{ icon('eye', size=15) }} {{ stats.views }} görüntülenme</span>
+        </div>
+      </div>
+      <div class="store-hero-cta">
+        {% if store.store_phone %}
+        <button type="button" class="btn btn-amber btn-lg" data-reveal-phone="{{ store.store_phone }}" data-revealed="0">{{ icon('phone', size=18) }} <span>Telefonu Göster</span></button>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  {% if store.store_about %}
+  <div class="panel store-about">
+    <h2>{{ icon('store', size=19) }} Mağaza Hakkında</h2>
+    <p class="desc">{{ store.store_about }}</p>
+  </div>
+  {% endif %}
+
+  <div class="section-head store-listings-head">
+    <div>
+      <span class="eyebrow">Vitrindeki ilanlar</span>
+      <h2 class="section-title">{{ store.store_name }} ilanları</h2>
+    </div>
+    <span class="muted">{{ total }} ilan{% if pagination.pages > 1 %} · Sayfa {{ pagination.page }} / {{ pagination.pages }}{% endif %}</span>
+  </div>
+
+  {% if items %}
+  <div class="grid grid-4">
+    {% for item in items %}
+    {{ listing_card(item) }}
+    {% endfor %}
+  </div>
+  {{ render_pagination(pagination) }}
+  {% else %}
+  <div class="empty">
+    <span class="empty-icon">{{ icon('list', size=30) }}</span>
+    <h3>Bu mağazanın şu anda aktif ilanı yok</h3>
+    <p>Daha sonra tekrar göz atabilir ya da benzer ilanlara göz atabilirsiniz.</p>
+    <a class="btn btn-navy" href="{{ url_for('main.search') }}">Tüm ilanlara göz at</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

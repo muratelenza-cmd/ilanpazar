@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}Kullanıcı Yönetimi — Yönetim Paneli | {{ site.name }}{% endblock %}
+{% block main_class %}site-main admin-main{% endblock %}
+{% block page_id %}admin{% endblock %}
+
+{% block content %}
+<div class="container container-wide">
+  <div class="page-head page-head-row">
+    <div>
+      <span class="eyebrow">Yönetim</span>
+      <h1>Kullanıcı Yönetimi</h1>
+      <p>Üyeleri, mağazaları ve yöneticileri görüntüleyin; hesap askıya alın veya yetki verin.</p>
+    </div>
+  </div>
+
+  {% include "admin/_nav.html" %}
+
+  <div class="tabs tabs-sm">
+    {% for key, flt in filters.items() %}
+    <a class="tab{{ ' is-active' if rol == key }}" href="{{ url_for('admin.users', rol=key, q=q or none) }}">{{ flt[0] }} <span class="n">{{ counts[key] }}</span></a>
+    {% endfor %}
+  </div>
+
+  <form class="admin-search" method="get" action="{{ url_for('admin.users') }}">
+    <input type="hidden" name="rol" value="{{ rol }}">
+    <div class="input-group">
+      {{ icon('search', cls='ig-icon', size=17) }}
+      <input class="input" type="search" name="q" value="{{ q }}" placeholder="Ad, e-posta veya mağaza ara…" aria-label="Kullanıcı ara">
+    </div>
+    <button class="btn btn-navy" type="submit">Ara</button>
+    {% if q %}<a class="btn btn-ghost" href="{{ url_for('admin.users', rol=rol) }}">Temizle</a>{% endif %}
+    <span class="muted admin-search-count">{{ users|length }} kullanıcı</span>
+  </form>
+
+  {% if users %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Kullanıcı</th>
+          <th>İletişim</th>
+          <th>Şehir</th>
+          <th>Roller</th>
+          <th>İlan / Favori</th>
+          <th>Kayıt</th>
+          <th>İşlemler</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>
+            <div class="table-user">
+              <span class="avatar sm">{{ (u.store_name if u.is_store and u.store_name else u.name)[:1]|upper }}</span>
+              <div>
+                <strong>{{ u.store_name if u.is_store and u.store_name else u.name }}</strong>
+                <div class="table-sub">#{{ u.id }}{% if u.is_store and u.store_name %} · {{ u.name }}{% endif %}</div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div>{{ u.email }}</div>
+            <div class="table-sub">{{ u.phone or 'Telefon yok' }}</div>
+          </td>
+          <td>{{ u.city_name or '—' }}</td>
+          <td>
+            <div class="badge-row">
+              {% if u.is_admin %}<span class="badge badge-admin">Yönetici</span>{% endif %}
+              {% if u.is_store %}<span class="badge badge-store">Mağaza</span>{% endif %}
+              {% if u.is_banned %}<span class="badge badge-rejected">Askıda</span>{% endif %}
+              {% if not u.is_admin and not u.is_store and not u.is_banned %}<span class="badge badge-soft">Bireysel</span>{% endif %}
+            </div>
+          </td>
+          <td class="nowrap">{{ u.listing_count }} ilan · {{ u.fav_count }} favori</td>
+          <td class="nowrap">{{ u.created_at|trdate }}</td>
+          <td>
+            <div class="row-actions">
+              {% if u.is_store and u.store_slug %}
+              <a class="btn btn-outline btn-xs" href="{{ url_for('main.store_detail', slug=u.store_slug) }}" target="_blank" rel="noopener">{{ icon('store', size=13) }} Vitrin</a>
+              {% endif %}
+              {% if u.id == current_user.id %}
+              <span class="badge badge-soft">Siz</span>
+              {% else %}
+                {% if u.is_banned %}
+                <form method="post" action="{{ url_for('admin.user_action', user_id=u.id) }}">
+                  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                  <input type="hidden" name="next" value="{{ request.full_path }}">
+                  <input type="hidden" name="islem" value="unban">
+                  <button class="btn btn-xs btn-success" type="submit">{{ icon('check', size=13) }} Askıyı kaldır</button>
+                </form>
+                {% else %}
+                <form method="post" action="{{ url_for('admin.user_action', user_id=u.id) }}" data-confirm="{{ u.name }} hesabı askıya alınsın mı? İlanları ve favorileri gizlenir.">
+                  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                  <input type="hidden" name="next" value="{{ request.full_path }}">
+                  <input type="hidden" name="islem" value="ban">
+                  <button class="btn btn-xs btn-danger" type="submit">{{ icon('ban', size=13) }} Askıya al</button>
+                </form>
+                {% endif %}
+                {% if u.is_admin %}
+                <form method="post" action="{{ url_for('admin.user_action', user_id=u.id) }}" data-confirm="{{ u.name }} kullanıcısının yöneticilik yetkisi kaldırılsın mı?">
+                  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                  <input type="hidden" name="next" value="{{ request.full_path }}">
+                  <input type="hidden" name="islem" value="remove_admin">
+                  <button class="btn btn-xs btn-outline" type="submit">{{ icon('shield', size=13) }} Yetkiyi al</button>
+                </form>
+                {% else %}
+                <form method="post" action="{{ url_for('admin.user_action', user_id=u.id) }}" data-confirm="{{ u.name }} kullanıcısı yönetici yapılsın mı?">
+                  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                  <input type="hidden" name="next" value="{{ request.full_path }}">
+                  <input type="hidden" name="islem" value="make_admin">
+                  <button class="btn btn-xs btn-outline" type="submit">{{ icon('shield', size=13) }} Yönetici yap</button>
+                </form>
+                {% endif %}
+                {% if u.is_store %}
+                <form method="post" action="{{ url_for('admin.user_action', user_id=u.id) }}" data-confirm="{{ u.name }} mağaza vitrini kapatılsın mı?">
+                  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                  <input type="hidden" name="next" value="{{ request.full_path }}">
+                  <input type="hidden" name="islem" value="store_close">
+                  <button class="btn btn-xs btn-outline" type="submit">{{ icon('store', size=13) }} Vitrini kapat</button>
+                </form>
+                {% endif %}
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">
+    <span class="empty-icon">{{ icon('users', size=30) }}</span>
+    <h3>Bu filtreye uygun kullanıcı bulunamadı</h3>
+    <p>Farklı bir rol sekmesi seçin ya da arama kelimesini değiştirin.</p>
+    <a class="btn btn-outline" href="{{ url_for('admin.users') }}">Tüm kullanıcıları göster</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

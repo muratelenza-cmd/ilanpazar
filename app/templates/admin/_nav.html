@@ -1,0 +1,8 @@
+{% from "partials/icons.html" import icon %}
+<nav class="tabs admin-tabs" aria-label="Yönetim menüsü">
+  <a class="tab{{ ' is-active' if request.endpoint == 'admin.dashboard' }}" href="{{ url_for('admin.dashboard') }}">{{ icon('grid', size=16) }} Genel Bakış</a>
+  <a class="tab{{ ' is-active' if request.endpoint in ('admin.listings', 'listings.edit') and request.endpoint == 'admin.listings' }}" href="{{ url_for('admin.listings') }}">{{ icon('list', size=16) }} İlanlar</a>
+  <a class="tab{{ ' is-active' if request.endpoint == 'admin.users' }}" href="{{ url_for('admin.users') }}">{{ icon('users', size=16) }} Kullanıcılar</a>
+  <a class="tab{{ ' is-active' if request.endpoint == 'admin.reports' }}" href="{{ url_for('admin.reports') }}">{{ icon('flag', size=16) }} Şikayetler{% if open_reports %} <span class="n n-red">{{ open_reports }}</span>{% endif %}</a>
+  <a class="tab{{ ' is-active' if request.endpoint == 'admin.categories' }}" href="{{ url_for('admin.categories') }}">{{ icon('folder', size=16) }} Kategoriler</a>
+</nav>

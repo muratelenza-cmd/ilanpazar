@@ -1,0 +1,33 @@
+{% from "partials/icons.html" import icon %}
+{% macro listing_card(item, show_status=True) %}
+<article class="card listing-card" data-listing="{{ item.id }}">
+  <a class="card-media" href="{{ url_for('main.listing_detail', listing_id=item.id) }}" aria-label="{{ item.title }}">
+    {% if item.cover %}
+    <img src="{{ url_for('static', filename='uploads/' ~ (item.cover|thumb)) }}" alt="{{ item.title }}" loading="lazy" width="480" height="360">
+    {% else %}
+    <span class="card-noimg">{{ icon('image', size=36) }}</span>
+    {% endif %}
+    <span class="card-badges">
+      {% if item.is_featured %}<span class="badge badge-featured">{{ icon('crown', size=13) }} Vitrin</span>{% endif %}
+      {% if item.is_urgent %}<span class="badge badge-urgent">{{ icon('bolt', size=12) }} Acil</span>{% endif %}
+      {% if show_status and item.status != 'active' %}
+      <span class="badge badge-{{ item.status }}">{{ {'sold': 'Satıldı', 'passive': 'Yayında değil', 'rejected': 'Reddedildi'}.get(item.status, item.status) }}</span>
+      {% endif %}
+    </span>
+  </a>
+  <button type="button" class="fav-btn{{ ' is-active' if item.is_fav }}" data-fav="{{ item.id }}"
+          aria-pressed="{{ 'true' if item.is_fav else 'false' }}" aria-label="Favorilere ekle veya çıkar" title="Favorilere ekle">
+    <span class="fav-off">{{ icon('heart', size=19) }}</span>
+    <span class="fav-on">{{ icon('heart_fill', size=19) }}</span>
+  </button>
+  <div class="card-body">
+    <div class="card-cat">{{ item.category_name }}</div>
+    <h3 class="card-title"><a href="{{ url_for('main.listing_detail', listing_id=item.id) }}">{{ item.title }}</a></h3>
+    <div class="card-loc">{{ icon('map-pin', size=14) }}<span>{{ item.city_name }}{% if item.district_name %} · {{ item.district_name }}{% endif %}</span></div>
+    <div class="card-foot">
+      <span class="card-price">{{ item.price|tl }}</span>
+      <span class="card-time">{{ icon('clock', size=13) }} {{ item.created_at|timeago }}</span>
+    </div>
+  </div>
+</article>
+{% endmacro %}

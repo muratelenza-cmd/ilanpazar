@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}Mesajlarım — {{ site.name }}{% endblock %}
+{% block page_id %}messages{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="account-layout">
+    {% include "account/_nav.html" %}
+
+    <div class="account-main">
+      <div class="page-head">
+        <h1>Mesajlarım</h1>
+        <p>İlanlar hakkında alıcı ve satıcılarla yazışmalarınız.</p>
+      </div>
+
+      {% if threads %}
+      <div class="thread-list">
+        {% for t in threads %}
+        <a class="thread-item{{ ' is-unread' if t.unread }}" href="{{ url_for('account.conversation', listing_id=t.listing_id, other_id=t.other_id) }}">
+          {% if t.other_logo %}
+          <img class="thread-avatar" src="{{ url_for('static', filename='uploads/' ~ t.other_logo) }}" alt="" width="240" height="240" loading="lazy">
+          {% else %}
+          <span class="thread-avatar avatar-ph">{{ t.other_name[:1]|upper }}</span>
+          {% endif %}
+          <span class="thread-body">
+            <span class="thread-top">
+              <strong>{{ t.other_name }}</strong>
+              {% if t.other_is_store %}<span class="badge badge-store">{{ icon('store', size=11) }} Mağaza</span>{% endif %}
+              <span class="thread-time">{{ t.last_at|timeago }}</span>
+            </span>
+            <span class="thread-listing">{{ icon('tag', size=14) }} {{ t.listing_title }}</span>
+            <span class="thread-preview">{{ 'Siz: ' if t.last_from_me }}{{ t.last_body|truncate(110, true, '…') }}</span>
+          </span>
+          <span class="thread-right">
+            {% if t.listing_cover %}
+            <img class="thread-listing-img" src="{{ url_for('static', filename='uploads/' ~ (t.listing_cover|thumb)) }}" alt="" width="480" height="360" loading="lazy">
+            {% else %}
+            <span class="thread-listing-img thread-listing-ph">{{ icon('image', size=22) }}</span>
+            {% endif %}
+            {% if t.unread %}<span class="badge badge-amber">{{ t.unread }} yeni mesaj</span>{% endif %}
+          </span>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty">
+        <span class="empty-icon">{{ icon('message', size=30) }}</span>
+        <h3>Henüz mesajınız yok</h3>
+        <p>Bir ilanla ilgileniyorsanız ilan detay sayfasındaki “Satıcıya Mesaj Gönder” formunu kullanabilirsiniz.</p>
+        <a class="btn btn-amber" href="{{ url_for('main.search') }}">{{ icon('search', size=18) }} İlanlara Göz At</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

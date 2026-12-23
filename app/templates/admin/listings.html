@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/_pagination.html" import render_pagination %}
+{% block title %}İlan Yönetimi — Yönetim Paneli | {{ site.name }}{% endblock %}
+{% block main_class %}site-main admin-main{% endblock %}
+{% block page_id %}admin{% endblock %}
+
+{% set status_labels = {'active': 'Yayında', 'passive': 'Yayından kaldırıldı', 'sold': 'Satıldı', 'rejected': 'Reddedildi'} %}
+
+{% block content %}
+<div class="container container-wide">
+  <div class="page-head page-head-row">
+    <div>
+      <span class="eyebrow">Yönetim</span>
+      <h1>İlan Yönetimi</h1>
+      <p>İlanları inceleyin; vitrine alın, yayından kaldırın, reddedin veya silin.</p>
+    </div>
+  </div>
+
+  {% include "admin/_nav.html" %}
+
+  <div class="tabs tabs-sm">
+    {% for key, flt in filters.items() %}
+    <a class="tab{{ ' is-active' if durum == key }}" href="{{ url_for('admin.listings', durum=key, q=q or none) }}">{{ flt[0] }} <span class="n">{{ counts[key] }}</span></a>
+    {% endfor %}
+  </div>
+
+  <form class="admin-search" method="get" action="{{ url_for('admin.listings') }}">
+    <input type="hidden" name="durum" value="{{ durum }}">
+    <div class="input-group">
+      {{ icon('search', cls='ig-icon', size=17) }}
+      <input class="input" type="search" name="q" value="{{ q }}" placeholder="İlan no, başlık ara…" aria-label="İlan ara">
+    </div>
+    <button class="btn btn-navy" type="submit">Ara</button>
+    {% if q %}<a class="btn btn-ghost" href="{{ url_for('admin.listings', durum=durum) }}">Temizle</a>{% endif %}
+    <span class="muted admin-search-count">{{ pagination.total }} ilan</span>
+  </form>
+
+  {% if items %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>İlan</th>
+          <th>Satıcı</th>
+          <th>Fiyat</th>
+          <th>Durum</th>
+          <th>İstatistik</th>
+          <th>Tarih</th>
+          <th>İşlemler</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for l in items %}
+        <tr>
+          <td>
+            <div class="table-listing">
+              {% if l.cover %}
+              <img class="thumb-sm" src="{{ url_for('static', filename='uploads/' ~ (l.cover|thumb)) }}" alt="" width="480" height="360" loading="lazy">
+              {% else %}
+              <span class="thumb-sm thumb-ph">{{ icon('image', size=20) }}</span>
+              {% endif %}
+              <div>
+                <a class="table-link" href="{{ url_for('main.listing_detail', listing_id=l.id) }}" target="_blank" rel="noopener">#{{ l.id }} · {{ l.title }}</a>
+                <div class="table-sub">{{ l.category_name }} · {{ l.city_name }}</div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div>{{ l.store_name if l.is_store and l.store_name else l.seller_name }}</div>
+            <div class="table-sub">{{ 'Mağaza' if l.is_store else 'Bireysel' }}</div>
+          </td>
+          <td class="nowrap"><strong>{{ l.price|tl }}</strong></td>
+          <td>
+            <div class="badge-row">
+              <span class="badge badge-{{ l.status }}">{{ status_labels.get(l.status, l.status) }}</span>
+              {% if l.is_featured %}<span class="badge badge-featured">{{ icon('crown', size=12) }} Vitrin</span>{% endif %}
+              {% if l.is_urgent %}<span class="badge badge-urgent">{{ icon('bolt', size=11) }} Acil</span>{% endif %}
+            </div>
+          </td>
+          <td class="nowrap">
+            <span title="Görüntülenme">{{ icon('eye', size=14) }} {{ l.views }}</span>
+            <span title="Favori">{{ icon('heart', size=14) }} {{ l.fav_count }}</span>
+          </td>
+          <td class="nowrap">{{ l.created_at|trdate }}</td>
+          <td>
+            <div class="row-actions">
+              <a class="btn btn-outline btn-xs" href="{{ url_for('main.listing_detail', listing_id=l.id) }}" target="_blank" rel="noopener">{{ icon('external', size=13) }} Gör</a>
+              <a class="btn btn-outline btn-xs" href="{{ url_for('listings.edit', listing_id=l.id) }}">{{ icon('edit', size=13) }} Düzenle</a>
+
+              <form method="post" action="{{ url_for('admin.listing_action', listing_id=l.id) }}">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                <input type="hidden" name="next" value="{{ request.full_path }}">
+                {% if l.is_featured %}
+                <input type="hidden" name="islem" value="feature_off">
+                <button class="btn btn-xs btn-outline" type="submit">{{ icon('crown', size=13) }} Vitrinden çıkar</button>
+                {% else %}
+                <input type="hidden" name="islem" value="feature_on">
+                <button class="btn btn-xs btn-amber" type="submit">{{ icon('crown', size=13) }} Vitrine al</button>
+                {% endif %}
+              </form>
+
+              <form method="post" action="{{ url_for('admin.listing_action', listing_id=l.id) }}">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                <input type="hidden" name="next" value="{{ request.full_path }}">
+                {% if l.is_urgent %}
+                <input type="hidden" name="islem" value="urgent_off">
+                <button class="btn btn-xs btn-outline" type="submit">{{ icon('bolt', size=12) }} Acil kaldır</button>
+                {% else %}
+                <input type="hidden" name="islem" value="urgent_on">
+                <button class="btn btn-xs btn-outline" type="submit">{{ icon('bolt', size=12) }} Acil ekle</button>
+                {% endif %}
+              </form>
+
+              {% if l.status == 'active' %}
+              <form method="post" action="{{ url_for('admin.listing_action', listing_id=l.id) }}" data-confirm="#{{ l.id }} numaralı ilan yayından kaldırılsın mı?">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                <input type="hidden" name="next" value="{{ request.full_path }}">
+                <input type="hidden" name="islem" value="passive">
+                <button class="btn btn-xs btn-outline" type="submit">{{ icon('ban', size=13) }} Yayından kaldır</button>
+              </form>
+              <form method="post" action="{{ url_for('admin.listing_action', listing_id=l.id) }}" data-confirm="#{{ l.id }} numaralı ilan reddedilsin mi?">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                <input type="hidden" name="next" value="{{ request.full_path }}">
+                <input type="hidden" name="islem" value="reject">
+                <button class="btn btn-xs btn-danger" type="submit">{{ icon('x', size=13) }} Reddet</button>
+              </form>
+              {% else %}
+              <form method="post" action="{{ url_for('admin.listing_action', listing_id=l.id) }}">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                <input type="hidden" name="next" value="{{ request.full_path }}">
+                <input type="hidden" name="islem" value="activate">
+                <button class="btn btn-xs btn-success" type="submit">{{ icon('check', size=13) }} Yayına al</button>
+              </form>
+              {% endif %}
+
+              <form method="post" action="{{ url_for('admin.listing_action', listing_id=l.id) }}" data-confirm="#{{ l.id }} numaralı ilan ve fotoğrafları kalıcı olarak silinsin mi?">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                <input type="hidden" name="next" value="{{ request.full_path }}">
+                <input type="hidden" name="islem" value="delete">
+                <button class="btn btn-xs btn-danger" type="submit">{{ icon('trash', size=13) }} Sil</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {{ render_pagination(pagination) }}
+  {% else %}
+  <div class="empty">
+    <span class="empty-icon">{{ icon('list', size=30) }}</span>
+    <h3>Bu filtreye uygun ilan bulunamadı</h3>
+    <p>Farklı bir durum sekmesi seçin ya da arama kelimesini değiştirin.</p>
+    <a class="btn btn-outline" href="{{ url_for('admin.listings') }}">Tüm ilanları göster</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

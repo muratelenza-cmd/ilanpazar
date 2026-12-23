@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}İlan Ver — Kategori Seç — {{ site.name }}{% endblock %}
+{% block page_id %}listing-new{% endblock %}
+
+{% block content %}
+<div class="container">
+  <nav class="crumbs" aria-label="Sayfa yolu">
+    <a href="{{ url_for('main.home') }}">Ana Sayfa</a>
+    <span class="crumb-sep">{{ icon('chevron-right', size=14) }}</span>
+    <span class="crumb-current">İlan Ver</span>
+  </nav>
+
+  <div class="page-head">
+    <h1>Hangi kategoride ilan vermek istiyorsun?</h1>
+    <p>Doğru kategoriyi seçmek ilanının doğru alıcılara ulaşmasını sağlar. Kategori seçtikten sonra ilan bilgilerini girebilirsin.</p>
+  </div>
+
+  <ol class="steps">
+    <li class="is-active"><span>1</span> Kategori seç</li>
+    <li><span>2</span> İlan bilgileri ve fotoğraflar</li>
+    <li><span>3</span> Yayınla</li>
+  </ol>
+
+  <div class="picker">
+    {% for root in tree %}
+    <section class="picker-root">
+      <h2><span class="icon-chip sm">{{ icon(root.icon or 'tag', size=18) }}</span> {{ root.name }}</h2>
+      <div class="picker-groups">
+        {% for g in root.groups %}
+        <div class="picker-group">
+          {% if g.label %}<h3>{{ g.label }}</h3>{% endif %}
+          <div class="picker-links">
+            {% for leaf in g.leaves %}
+            <a class="picker-link" href="{{ url_for('listings.create', cat=leaf.id) }}">{{ leaf.name }} {{ icon('chevron-right', size=15) }}</a>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}Şikayetler — Yönetim Paneli | {{ site.name }}{% endblock %}
+{% block main_class %}site-main admin-main{% endblock %}
+{% block page_id %}admin{% endblock %}
+
+{% set status_labels = {'active': 'Yayında', 'passive': 'Yayından kaldırıldı', 'sold': 'Satıldı', 'rejected': 'Reddedildi'} %}
+
+{% block content %}
+<div class="container container-wide">
+  <div class="page-head page-head-row">
+    <div>
+      <span class="eyebrow">Yönetim</span>
+      <h1>Şikayetler</h1>
+      <p>Kullanıcıların bildirdiği ilanları inceleyin; uygun değilse kapatın, sorunluysa ilanı yayından kaldırın veya silin.</p>
+    </div>
+  </div>
+
+  {% include "admin/_nav.html" %}
+
+  <h2 class="admin-section-title">{{ icon('flag', size=19) }} Açık Şikayetler <span class="count-pill">{{ open_reports|length }}</span></h2>
+
+  {% if open_reports %}
+  <div class="report-list">
+    {% for r in open_reports %}
+    <article class="report-card">
+      <div class="report-head">
+        <div class="report-head-main">
+          <span class="badge badge-urgent">{{ r.reason }}</span>
+          <a class="report-listing" href="{{ url_for('main.listing_detail', listing_id=r.listing_id) }}" target="_blank" rel="noopener">#{{ r.listing_id }} · {{ r.listing_title }} {{ icon('external', size=14) }}</a>
+          <span class="badge badge-{{ r.listing_status }}">{{ status_labels.get(r.listing_status, r.listing_status) }}</span>
+        </div>
+        <span class="muted">{{ r.created_at|trdatetime }} · Şikayet No #{{ r.id }}</span>
+      </div>
+      <div class="report-meta">
+        <span>{{ icon('user', size=15) }} Şikayet eden: <strong>{{ r.reporter_name or 'Silinmiş kullanıcı' }}</strong></span>
+        <span>{{ icon('store', size=15) }} İlan sahibi: <strong>{{ r.seller_name }}</strong></span>
+      </div>
+      {% if r.note %}
+      <p class="report-note">{{ icon('message', size=15) }} “{{ r.note }}”</p>
+      {% endif %}
+      <div class="report-actions">
+        <form method="post" action="{{ url_for('admin.report_action', report_id=r.id) }}">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <input type="hidden" name="next" value="{{ request.full_path }}">
+          <input type="hidden" name="islem" value="resolve">
+          <button class="btn btn-sm btn-outline" type="submit">{{ icon('check', size=15) }} Uygun değil — şikayeti kapat</button>
+        </form>
+        <form method="post" action="{{ url_for('admin.report_action', report_id=r.id) }}" data-confirm="#{{ r.listing_id }} numaralı ilan yayından kaldırılsın mı?">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <input type="hidden" name="next" value="{{ request.full_path }}">
+          <input type="hidden" name="islem" value="remove_listing">
+          <button class="btn btn-sm btn-danger" type="submit">{{ icon('ban', size=15) }} İlanı yayından kaldır</button>
+        </form>
+        <form method="post" action="{{ url_for('admin.report_action', report_id=r.id) }}" data-confirm="#{{ r.listing_id }} numaralı ilan kalıcı olarak silinsin mi?">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <input type="hidden" name="next" value="{{ request.full_path }}">
+          <input type="hidden" name="islem" value="delete_listing">
+          <button class="btn btn-sm btn-danger" type="submit">{{ icon('trash', size=15) }} İlanı sil</button>
+        </form>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">
+    <span class="empty-icon">{{ icon('shield-check', size=30) }}</span>
+    <h3>Açık şikayet yok</h3>
+    <p>Tüm şikayetler incelenip kapatılmış. Harika iş!</p>
+  </div>
+  {% endif %}
+
+  {% if closed_reports %}
+  <h2 class="admin-section-title">{{ icon('check', size=19) }} Sonuçlanan Şikayetler</h2>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>#</th><th>İlan</th><th>Neden</th><th>Şikayet eden</th><th>İlan Durumu</th><th>Tarih</th></tr>
+      </thead>
+      <tbody>
+        {% for r in closed_reports %}
+        <tr>
+          <td>#{{ r.id }}</td>
+          <td><a class="table-link" href="{{ url_for('main.listing_detail', listing_id=r.listing_id) }}" target="_blank" rel="noopener">#{{ r.listing_id }} · {{ r.listing_title }}</a></td>
+          <td>{{ r.reason }}</td>
+          <td>{{ r.reporter_name or '—' }}</td>
+          <td><span class="badge badge-{{ r.listing_status }}">{{ status_labels.get(r.listing_status, r.listing_status) }}</span></td>
+          <td class="nowrap">{{ r.created_at|trdate }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

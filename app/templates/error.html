@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}{{ code }} — {{ title }} | {{ site.name }}{% endblock %}
+{% block page_id %}error{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="error-page">
+    <span class="error-code">{{ code }}</span>
+    <h1>{{ title }}</h1>
+    <p>{{ text }}</p>
+    <div class="error-actions">
+      <a class="btn btn-amber btn-lg" href="{{ url_for('main.home') }}">{{ icon('home', size=19) }} Ana Sayfaya Dön</a>
+      <a class="btn btn-outline btn-lg" href="{{ url_for('main.search') }}">{{ icon('search', size=19) }} İlan Ara</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

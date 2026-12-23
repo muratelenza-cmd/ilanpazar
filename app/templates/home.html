@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/_card.html" import listing_card %}
+{% block title %}{{ site.name }} — {{ site.tagline }}{% endblock %}
+{% block page_id %}home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow-pill"><span class="pulse"></span> {{ site.tagline }}</span>
+      <h1>Aradığın her şey, <span>tek platformda</span></h1>
+      <p class="hero-lead">Vasıta, emlak, elektronik, ev eşyası ve daha fazlası… İhtiyacın olanı binlerce ilan arasından saniyeler içinde bul ya da kendi ilanını ücretsiz yayınla.</p>
+
+      <form class="hero-search" action="{{ url_for('main.search') }}" method="get" role="search">
+        <div class="hs-field hs-q">
+          {{ icon('search', size=20) }}
+          <input type="search" name="q" maxlength="100" placeholder="Kelime, marka ya da model ara…" aria-label="Kelime ile ara">
+        </div>
+        <div class="hs-field hs-cat">
+          {{ icon('grid', size=17) }}
+          <select name="cat" aria-label="Kategori">
+            <option value="">Tüm Kategoriler</option>
+            {% for root in nav_categories %}
+            <option value="{{ root.id }}">{{ root.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="hs-field hs-city">
+          {{ icon('map-pin', size=18) }}
+          <select name="city" aria-label="Şehir">
+            <option value="">Tüm Türkiye</option>
+            {% for c in cities %}
+            <option value="{{ c.id }}">{{ c.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <button class="btn btn-amber btn-lg hero-search-btn" type="submit">{{ icon('search', size=19) }} Ara</button>
+      </form>
+
+      <div class="hero-quick">
+        <span>Popüler:</span>
+        <a href="{{ url_for('main.search', q='otomobil') }}">Otomobil</a>
+        <a href="{{ url_for('main.search', q='satılık daire') }}">Satılık daire</a>
+        <a href="{{ url_for('main.search', q='iphone') }}">iPhone</a>
+        <a href="{{ url_for('main.search', q='bisiklet') }}">Bisiklet</a>
+        <a href="{{ url_for('main.search', q='iş makinesi') }}">İş makinesi</a>
+      </div>
+
+      <div class="hero-stats">
+        <div><strong>{{ stats.listings }}<span class="plus">+</span></strong><span>aktif ilan</span></div>
+        <div><strong>{{ stats.stores }}</strong><span>mağaza vitrini</span></div>
+        <div><strong>{{ stats.cities }}</strong><span>şehirde ilan</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      {% if featured %}
+      {% set top = featured[0] %}
+      <a class="hero-card" href="{{ url_for('main.listing_detail', listing_id=top.id) }}">
+        <div class="hero-card-img">
+          {% if top.cover %}
+          <img src="{{ url_for('static', filename='uploads/' ~ top.cover) }}" alt="{{ top.title }}" width="1200" height="900">
+          {% endif %}
+          <span class="card-badges">
+            {% if top.is_featured %}<span class="badge badge-featured">{{ icon('crown', size=13) }} Vitrin</span>{% endif %}
+            {% if top.is_urgent %}<span class="badge badge-urgent">{{ icon('bolt', size=12) }} Acil</span>{% endif %}
+          </span>
+        </div>
+        <div class="hero-card-body">
+          <div class="card-cat">{{ top.category_name }}</div>
+          <strong>{{ top.title }}</strong>
+          <div class="hero-card-foot">
+            <span class="card-price">{{ top.price|tl }}</span>
+            <span class="hero-card-loc">{{ icon('map-pin', size=14) }} {{ top.city_name }}</span>
+          </div>
+        </div>
+      </a>
+      <div class="hero-float hero-float-1">{{ icon('shield-check', size=18) }} <span><strong>Güvenli alışveriş</strong> ipuçlarıyla</span></div>
+      <div class="hero-float hero-float-2">{{ icon('camera', size=18) }} <span><strong>Ücretsiz ilan</strong> dakikalar içinde</span></div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Kategoriler</span>
+        <h2 class="section-title">Popüler kategoriler</h2>
+      </div>
+      <a class="link-more" href="{{ url_for('main.search') }}">Tüm ilanları gör {{ icon('arrow-right', size=16) }}</a>
+    </div>
+    <div class="cat-grid">
+      {% for cat in popular %}
+      <article class="cat-tile">
+        <div class="cat-tile-head">
+          <span class="icon-chip">{{ icon(cat.icon or 'tag', size=22) }}</span>
+          <div>
+            <h3><a href="{{ url_for('main.search', cat=cat.id) }}">{{ cat.name }}</a></h3>
+            <span class="cat-count">{{ cat.count }} ilan</span>
+          </div>
+        </div>
+        <div class="cat-links">
+          {% for ch in cat.children[:5] %}
+          <a class="cat-link" href="{{ url_for('main.search', cat=ch.id) }}">{{ ch.name }}{% if ch.count %} <em>{{ ch.count }}</em>{% endif %}</a>
+          {% endfor %}
+          {% if cat.children|length > 5 %}
+          <a class="cat-link cat-link-more" href="{{ url_for('main.search', cat=cat.id) }}">+{{ cat.children|length - 5 }} kategori</a>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Öne çıkanlar</span>
+        <h2 class="section-title">Vitrin ilanları</h2>
+      </div>
+      <a class="link-more" href="{{ url_for('main.search') }}">Tümünü gör {{ icon('arrow-right', size=16) }}</a>
+    </div>
+    {% if featured %}
+    <div class="grid grid-4">
+      {% for item in featured %}
+      {{ listing_card(item) }}
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty">
+      <span class="empty-icon">{{ icon('image', size=30) }}</span>
+      <h3>Henüz ilan yok</h3>
+      <p>İlk ilanı sen vererek başla.</p>
+      <a class="btn btn-amber" href="{{ url_for('listings.create') }}">{{ icon('plus', size=18) }} İlan Ver</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container two-col">
+    <div class="panel panel-flush">
+      <div class="panel-head">
+        <h2>{{ icon('bolt', size=19) }} Acil İlanlar</h2>
+        <a class="link-more" href="{{ url_for('main.search') }}">Tümünü gör {{ icon('arrow-right', size=15) }}</a>
+      </div>
+      {% if urgent %}
+      <div class="urgent-list">
+        {% for item in urgent %}
+        <a class="mini-card" href="{{ url_for('main.listing_detail', listing_id=item.id) }}">
+          <span class="mini-card-img">
+            {% if item.cover %}<img src="{{ url_for('static', filename='uploads/' ~ (item.cover|thumb)) }}" alt="{{ item.title }}" loading="lazy" width="480" height="360">{% endif %}
+            <span class="badge badge-urgent">{{ icon('bolt', size=11) }} Acil</span>
+          </span>
+          <span class="mini-card-body">
+            <span class="mini-card-cat">{{ item.category_name }}</span>
+            <strong>{{ item.title }}</strong>
+            <span class="mini-card-meta">{{ icon('map-pin', size=13) }} {{ item.city_name }}{% if item.district_name %} · {{ item.district_name }}{% endif %} <i>•</i> {{ item.created_at|timeago }}</span>
+            <span class="mini-card-price">{{ item.price|tl }}</span>
+          </span>
+          <span class="mini-card-arrow">{{ icon('chevron-right', size=18) }}</span>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="muted">Şu anda acil ilan bulunmuyor.</p>
+      {% endif %}
+    </div>
+
+    <div class="panel panel-flush">
+      <div class="panel-head">
+        <h2>{{ icon('store', size=19) }} Öne Çıkan Mağazalar</h2>
+        <a class="link-more" href="{{ url_for('main.stores') }}">Tümü {{ icon('arrow-right', size=15) }}</a>
+      </div>
+      <div class="store-list">
+        {% for st in stores %}
+        <a class="store-mini" href="{{ url_for('main.store_detail', slug=st.store_slug) }}">
+          {% if st.store_logo %}
+          <img class="store-logo" src="{{ url_for('static', filename='uploads/' ~ st.store_logo) }}" alt="{{ st.store_name }}" width="240" height="240" loading="lazy">
+          {% else %}
+          <span class="store-logo store-logo-ph">{{ st.store_name[:1]|upper }}</span>
+          {% endif %}
+          <span class="store-mini-body">
+            <strong>{{ st.store_name }}</strong>
+            <span class="store-mini-loc">{{ icon('map-pin', size=13) }} {{ st.city_name or 'Türkiye' }}</span>
+            <span class="store-mini-about">{{ st.store_about }}</span>
+          </span>
+          <span class="store-mini-count"><strong>{{ st.listing_count }}</strong><span>ilan</span></span>
+        </a>
+        {% else %}
+        <p class="muted">Henüz mağaza vitrini yok.</p>
+        {% endfor %}
+      </div>
+      {% if current_user and not current_user.is_store %}
+      <div class="store-cta">
+        <span>{{ icon('store', size=18) }} Kendi mağazanı aç, vitrininle öne çık.</span>
+        <a class="btn btn-outline btn-sm" href="{{ url_for('account.store') }}">Mağaza Aç</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Taze ilanlar</span>
+        <h2 class="section-title">Yeni eklenenler</h2>
+      </div>
+      <a class="link-more" href="{{ url_for('main.search', sort='date_desc') }}">Tümünü gör {{ icon('arrow-right', size=16) }}</a>
+    </div>
+    {% if latest %}
+    <div class="grid grid-4">
+      {% for item in latest %}
+      {{ listing_card(item) }}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <span class="eyebrow light">Ücretsiz üyelik</span>
+        <h2>Elindeki eşyayı dakikalar içinde satışa çıkar</h2>
+        <p>Fotoğraflarını yükle, birkaç bilgi gir; ilanın anında binlerce alıcının karşısına çıksın. İstersen ücretsiz mağaza vitrini aç, tüm ilanlarını tek sayfada topla.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-amber btn-lg" href="{{ url_for('listings.create') }}">{{ icon('plus', size=19) }} Hemen İlan Ver</a>
+        {% if not current_user %}
+        <a class="btn btn-ghost-light btn-lg" href="{{ url_for('auth.register') }}">Ücretsiz Üye Ol</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}Mağaza Vitrinleri — {{ site.name }}{% endblock %}
+{% block page_id %}stores{% endblock %}
+
+{% block content %}
+<div class="container">
+  <nav class="crumbs" aria-label="Sayfa yolu">
+    <a href="{{ url_for('main.home') }}">Ana Sayfa</a>
+    <span class="crumb-sep">{{ icon('chevron-right', size=14) }}</span>
+    <span class="crumb-current">Mağazalar</span>
+  </nav>
+
+  <div class="page-head page-head-row">
+    <div>
+      <h1>Mağaza Vitrinleri</h1>
+      <p>Kurumsal satıcıların tüm ilanlarını tek sayfada bulabileceğiniz mağaza vitrinleri.</p>
+    </div>
+    {% if current_user and not current_user.is_store %}
+    <a class="btn btn-amber" href="{{ url_for('account.store') }}">{{ icon('store', size=18) }} Ücretsiz Mağaza Aç</a>
+    {% elif not current_user %}
+    <a class="btn btn-amber" href="{{ url_for('auth.register') }}">{{ icon('store', size=18) }} Ücretsiz Mağaza Aç</a>
+    {% endif %}
+  </div>
+
+  {% if stores %}
+  <div class="store-grid">
+    {% for st in stores %}
+    <a class="store-card" href="{{ url_for('main.store_detail', slug=st.store_slug) }}">
+      <div class="store-card-top">
+        {% if st.store_logo %}
+        <img class="store-card-logo" src="{{ url_for('static', filename='uploads/' ~ st.store_logo) }}" alt="{{ st.store_name }}" width="240" height="240" loading="lazy">
+        {% else %}
+        <span class="store-card-logo store-logo-ph">{{ st.store_name[:1]|upper }}</span>
+        {% endif %}
+        <span class="store-card-badge">{{ icon('store', size=13) }} Mağaza</span>
+      </div>
+      <div class="store-card-body">
+        <h3>{{ st.store_name }}</h3>
+        <span class="store-card-loc">{{ icon('map-pin', size=14) }} {{ st.city_name or 'Türkiye' }}</span>
+        <p>{{ st.store_about }}</p>
+        <div class="store-card-foot">
+          <span><strong>{{ st.listing_count }}</strong> aktif ilan</span>
+          <span class="link-more">Vitrini gör {{ icon('arrow-right', size=15) }}</span>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">
+    <span class="empty-icon">{{ icon('store', size=32) }}</span>
+    <h3>Henüz mağaza vitrini açılmadı</h3>
+    <p>İlk mağaza vitrinini açan siz olun; ilanlarınız tek sayfada toplansın.</p>
+    <a class="btn btn-amber" href="{{ url_for('account.store') }}">{{ icon('store', size=18) }} Mağaza Aç</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

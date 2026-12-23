@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}Yardım ve Güvenli Alışveriş — {{ site.name }}{% endblock %}
+{% block page_id %}help{% endblock %}
+
+{% block content %}
+<div class="container help-page">
+  <nav class="crumbs" aria-label="Sayfa yolu">
+    <a href="{{ url_for('main.home') }}">Ana Sayfa</a>
+    <span class="crumb-sep">{{ icon('chevron-right', size=14) }}</span>
+    <span class="crumb-current">Yardım</span>
+  </nav>
+
+  <div class="page-head">
+    <h1>Yardım Merkezi</h1>
+    <p>{{ site.name }} ile ilgili merak ettikleriniz, güvenli alışveriş ipuçları ve ilan verme adımları.</p>
+  </div>
+
+  <div class="help-grid">
+    <section class="panel" id="guvenli">
+      <h2>{{ icon('shield-check', size=19) }} Güvenli Alışveriş İpuçları</h2>
+      <ul class="help-list">
+        <li><strong>Yüz yüze görüşün:</strong> Ödemeden önce ürünü mutlaka yerinde inceleyin ve test edin.</li>
+        <li><strong>Ön ödeme yapmayın:</strong> Kapora, havale veya hediye kartı talepleri dolandırıcılık işareti olabilir.</li>
+        <li><strong>Banka bilgilerinizi paylaşmayın:</strong> Hiç kimseye şifre, SMS doğrulama kodu veya kart bilgisi vermeyin.</li>
+        <li><strong>Fiyatı kontrol edin:</strong> Piyasanın çok altındaki fiyatlar cazip görünse de dikkatli olun.</li>
+        <li><strong>Şüpheli ilanı bildirin:</strong> İlan detayındaki “Bu ilanı şikayet et” bağlantısını kullanın.</li>
+        <li><strong>Belge isteyin:</strong> Araç ve gayrimenkul alımlarında ruhsat, tapu gibi resmî belgeleri mutlaka kontrol edin.</li>
+      </ul>
+    </section>
+
+    <section class="panel" id="ilan-verme">
+      <h2>{{ icon('edit', size=19) }} Nasıl İlan Veririm?</h2>
+      <ol class="help-list help-ol">
+        <li>Sağ üstteki <strong>“İlan Ver”</strong> butonuna tıklayın ve ürününüze uygun kategoriyi seçin.</li>
+        <li>Başlık, açıklama, fiyat ve kategoriye özel özellikleri doldurun; şehir ve ilçenizi seçin.</li>
+        <li>En az bir, en fazla {{ max_images }} fotoğraf ekleyin. İlk fotoğraf kapak olarak gösterilir.</li>
+        <li><strong>“İlanı Yayınla”</strong> butonuna bastığınızda ilanınız anında yayına alınır.</li>
+        <li>İsterseniz ilan detayından <strong>Vitrin</strong> ({{ pack_featured_price|tl }}) veya <strong>Acil</strong> ({{ pack_urgent_price|tl }}) paketlerini etkinleştirerek daha fazla kişiye ulaşın.</li>
+      </ol>
+      <p class="hint">İlanlarınızı <strong>Hesabım › İlanlarım</strong> bölümünden düzenleyebilir, satıldı olarak işaretleyebilir veya kaldırabilirsiniz.</p>
+    </section>
+
+    <section class="panel" id="sss">
+      <h2>{{ icon('info', size=19) }} Sık Sorulan Sorular</h2>
+      <details class="faq">
+        <summary>İlan vermek ücretli mi?</summary>
+        <p>Hayır. İlan vermek ve üye olmak tamamen ücretsizdir. Vitrin ve Acil paketleri isteğe bağlıdır.</p>
+      </details>
+      <details class="faq">
+        <summary>İlanımı nasıl öne çıkarabilirim?</summary>
+        <p>İlan detayındaki “Vitrine çıkar” veya “Acil yap” butonlarını kullanabilirsiniz. Vitrin ilanlar ana sayfadaki öne çıkanlar arasında, Acil ilanlar ise “Acil İlanlar” bölümünde listelenir.</p>
+      </details>
+      <details class="faq">
+        <summary>Mağaza vitrini nedir, nasıl açılır?</summary>
+        <p>Mağaza vitrini, tüm ilanlarınızı tek bir sayfada toplayan kurumsal profilinizdir. Hesabınızdaki <strong>Mağaza Vitrinim</strong> sayfasından logo, afiş ve açıklama ekleyerek ücretsiz açabilirsiniz.</p>
+      </details>
+      <details class="faq">
+        <summary>Telefon numaram herkese görünür mü?</summary>
+        <p>Hayır. Telefon numaranız “Telefonu Göster” butonuna basan üye olmuş kullanıcılara gösterilir.</p>
+      </details>
+      <details class="faq">
+        <summary>İlanım neden yayından kaldırılır?</summary>
+        <p>Kurallara aykırı, yanıltıcı veya yasaklı ürün içeren ilanlar şikayet üzerine yöneticiler tarafından yayından kaldırılabilir. Düzenledikten sonra ilanınızı yeniden yayınlayabilirsiniz.</p>
+      </details>
+    </section>
+
+    <div class="stack-col">
+      <section class="panel" id="uyelik">
+        <h2>{{ icon('user', size=19) }} Üyelik ve Kurallar</h2>
+        <p class="help-text">Üye olarak yürürlükteki mevzuata ve ahlak kurallarına uygun davranmayı, yanıltıcı bilgi paylaşmamayı, başkalarının haklarını ihlal etmemeyi kabul etmiş olursunuz. Yasaklı ürün ve hizmetlere ait ilanlar yayından kaldırılır; tekrarı hâlinde hesap askıya alınabilir.</p>
+      </section>
+      <section class="side-card">
+        <h3>{{ icon('mail', size=18) }} Bize Ulaşın</h3>
+        <p class="help-text">Sorularınız ve önerileriniz için destek ekibimize e-posta ile ulaşabilirsiniz.</p>
+        <a class="btn btn-navy btn-block" href="mailto:{{ site.email }}">{{ icon('mail', size=17) }} {{ site.email }}</a>
+        <p class="hint">Bu bir demo projedir; e-posta adresi gerçek bir destek hattına bağlı değildir.</p>
+      </section>
+      <section class="side-card">
+        <h3>{{ icon('tag', size=18) }} Hızlı Bağlantılar</h3>
+        <div class="help-links">
+          <a href="{{ url_for('listings.create') }}">{{ icon('plus', size=16) }} İlan Ver</a>
+          <a href="{{ url_for('main.stores') }}">{{ icon('store', size=16) }} Mağaza Vitrinleri</a>
+          <a href="{{ url_for('account.dashboard') }}">{{ icon('grid', size=16) }} Hesabım</a>
+          <a href="{{ url_for('account.messages') }}">{{ icon('message', size=16) }} Mesajlarım</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

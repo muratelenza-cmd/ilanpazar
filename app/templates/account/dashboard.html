@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}Hesabım — {{ site.name }}{% endblock %}
+{% block page_id %}account{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="account-layout">
+    {% include "account/_nav.html" %}
+
+    <div class="account-main">
+      <div class="page-head">
+        <h1>Merhaba, {{ current_user.name.split()[0] }}</h1>
+        <p>Hesabına genel bir bakış. Buradan ilanlarını, mesajlarını ve favorilerini yönetebilirsin.</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-icon">{{ icon('list', size=22) }}</span>
+          <strong>{{ status_counts.get('active', 0) }}</strong>
+          <span>Yayındaki ilan</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">{{ icon('eye', size=22) }}</span>
+          <strong>{{ totals.views }}</strong>
+          <span>Toplam görüntülenme</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">{{ icon('heart', size=22) }}</span>
+          <strong>{{ fav_count }}</strong>
+          <span>Favorideki ilan</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">{{ icon('message', size=22) }}</span>
+          <strong>{{ unread }}</strong>
+          <span>Okunmamış mesaj</span>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <a class="btn btn-amber" href="{{ url_for('listings.create') }}">{{ icon('plus', size=18) }} Yeni İlan Ver</a>
+        <a class="btn btn-outline" href="{{ url_for('account.messages') }}">{{ icon('message', size=18) }} Mesajlarım</a>
+        <a class="btn btn-outline" href="{{ url_for('account.store') }}">{{ icon('store', size=18) }} {{ 'Mağaza Vitrinim' if current_user.is_store else 'Mağaza Aç' }}</a>
+        <a class="btn btn-outline" href="{{ url_for('account.favorites') }}">{{ icon('heart', size=18) }} Favorilerim</a>
+      </div>
+
+      <div class="dash-grid">
+        <section class="panel panel-flush">
+          <div class="panel-head">
+            <h2>{{ icon('list', size=18) }} Son İlanların</h2>
+            <a class="link-more" href="{{ url_for('account.listings') }}">Tümü {{ icon('arrow-right', size=15) }}</a>
+          </div>
+          {% if recent_listings %}
+          <div class="mini-list">
+            {% for l in recent_listings %}
+            <div class="mini-row">
+              {% if l.cover %}
+              <img class="mini-row-img" src="{{ url_for('static', filename='uploads/' ~ (l.cover|thumb)) }}" alt="" width="480" height="360" loading="lazy">
+              {% else %}
+              <span class="mini-row-img mini-row-ph">{{ icon('image', size=22) }}</span>
+              {% endif %}
+              <div class="mini-row-body">
+                <a class="mini-row-title" href="{{ url_for('main.listing_detail', listing_id=l.id) }}">{{ l.title }}</a>
+                <div class="mini-row-meta">
+                  <span class="badge badge-{{ l.status }}">{{ {'active': 'Yayında', 'passive': 'Yayından kaldırıldı', 'sold': 'Satıldı', 'rejected': 'Reddedildi'}.get(l.status, l.status) }}</span>
+                  <span>{{ l.price|tl }}</span>
+                  <span>{{ icon('eye', size=13) }} {{ l.views }}</span>
+                </div>
+              </div>
+              <a class="btn btn-outline btn-sm" href="{{ url_for('listings.edit', listing_id=l.id) }}">{{ icon('edit', size=15) }} Düzenle</a>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="empty empty-sm">
+            <span class="empty-icon">{{ icon('list', size=26) }}</span>
+            <h3>Henüz ilanın yok</h3>
+            <p>İlk ilanını birkaç dakikada ücretsiz yayınla.</p>
+            <a class="btn btn-amber" href="{{ url_for('listings.create') }}">{{ icon('plus', size=17) }} İlan Ver</a>
+          </div>
+          {% endif %}
+        </section>
+
+        <section class="panel panel-flush">
+          <div class="panel-head">
+            <h2>{{ icon('message', size=18) }} Son Mesajlar</h2>
+            <a class="link-more" href="{{ url_for('account.messages') }}">Tümü {{ icon('arrow-right', size=15) }}</a>
+          </div>
+          {% if threads %}
+          <div class="mini-list">
+            {% for t in threads %}
+            <a class="mini-row mini-row-link{{ ' is-unread' if t.unread }}" href="{{ url_for('account.conversation', listing_id=t.listing_id, other_id=t.other_id) }}">
+              <span class="avatar sm">{{ t.other_name[:1]|upper }}</span>
+              <span class="mini-row-body">
+                <strong class="mini-row-title">{{ t.other_name }}</strong>
+                <span class="mini-row-sub">{{ t.listing_title|truncate(34, true, '…') }}</span>
+                <span class="mini-row-preview">{{ t.last_body|truncate(52, true, '…') }}</span>
+              </span>
+              <span class="mini-row-side">
+                <span class="mini-time">{{ t.last_at|timeago }}</span>
+                {% if t.unread %}<span class="badge badge-amber">{{ t.unread }} yeni</span>{% endif %}
+              </span>
+            </a>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="empty empty-sm">
+            <span class="empty-icon">{{ icon('message', size=26) }}</span>
+            <h3>Henüz mesajın yok</h3>
+            <p>İlanlardaki “Satıcıya Mesaj Gönder” formuyla iletişime geçebilirsin.</p>
+          </div>
+          {% endif %}
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

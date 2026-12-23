@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/_card.html" import listing_card %}
+{% block title %}Favorilerim — {{ site.name }}{% endblock %}
+{% block page_id %}favorites{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="account-layout">
+    {% include "account/_nav.html" %}
+
+    <div class="account-main">
+      <div class="page-head">
+        <h1>Favorilerim</h1>
+        <p>Beğendiğin ilanları burada sakla; fiyat değişimlerini ve ilan durumlarını kolayca takip et.</p>
+      </div>
+
+      {% if items %}
+      <div class="grid grid-3" id="fav-grid">
+        {% for item in items %}
+        {{ listing_card(item) }}
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty">
+        <span class="empty-icon">{{ icon('heart', size=30) }}</span>
+        <h3>Henüz favori ilanınız yok</h3>
+        <p>İlan kartlarındaki kalp simgesine tıklayarak beğendiğiniz ilanları buraya ekleyebilirsiniz.</p>
+        <a class="btn btn-amber" href="{{ url_for('main.search') }}">{{ icon('search', size=18) }} İlanlara Göz At</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

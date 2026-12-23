@@ -1,0 +1,10 @@
+{% from "partials/icons.html" import icon %}
+<nav class="account-nav" aria-label="Hesap menüsü">
+  <a class="{{ 'is-active' if request.endpoint == 'account.dashboard' }}" href="{{ url_for('account.dashboard') }}">{{ icon('grid', size=18) }} <span>Genel Bakış</span></a>
+  <a class="{{ 'is-active' if request.endpoint == 'account.listings' }}" href="{{ url_for('account.listings') }}">{{ icon('list', size=18) }} <span>İlanlarım</span></a>
+  <a class="{{ 'is-active' if request.endpoint == 'account.favorites' }}" href="{{ url_for('account.favorites') }}">{{ icon('heart', size=18) }} <span>Favorilerim</span>{% if fav_count %}<span class="nav-count">{{ fav_count }}</span>{% endif %}</a>
+  <a class="{{ 'is-active' if request.endpoint in ('account.messages', 'account.conversation') }}" href="{{ url_for('account.messages') }}">{{ icon('message', size=18) }} <span>Mesajlarım</span>{% if unread_count %}<span class="nav-count amber">{{ unread_count }}</span>{% endif %}</a>
+  <a class="{{ 'is-active' if request.endpoint == 'account.saved_searches' }}" href="{{ url_for('account.saved_searches') }}">{{ icon('search', size=18) }} <span>Kayıtlı Aramalarım</span></a>
+  <a class="{{ 'is-active' if request.endpoint == 'account.store' }}" href="{{ url_for('account.store') }}">{{ icon('store', size=18) }} <span>Mağaza Vitrinim</span></a>
+  <a class="{{ 'is-active' if request.endpoint == 'account.profile' }}" href="{{ url_for('account.profile') }}">{{ icon('user', size=18) }} <span>Profilim</span></a>
+</nav>

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}{{ other_name }} ile mesajlar — {{ site.name }}{% endblock %}
+{% block page_id %}messages{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="account-layout">
+    {% include "account/_nav.html" %}
+
+    <div class="account-main">
+      <div class="page-head page-head-row">
+        <div>
+          <h1>{{ other_name }}</h1>
+          <p>{{ icon('tag', size=15) }} <a href="{{ url_for('main.listing_detail', listing_id=listing.id) }}">{{ listing.title }}</a></p>
+        </div>
+        <a class="btn btn-outline" href="{{ url_for('account.messages') }}">{{ icon('arrow-left', size=17) }} Mesajlarım</a>
+      </div>
+
+      <div class="chat-layout">
+        <div class="chat">
+          <div class="chat-head">
+            {% if listing.cover %}
+            <img class="chat-listing-img" src="{{ url_for('static', filename='uploads/' ~ (listing.cover|thumb)) }}" alt="" width="480" height="360">
+            {% else %}
+            <span class="chat-listing-img chat-listing-ph">{{ icon('image', size=20) }}</span>
+            {% endif %}
+            <div class="chat-head-body">
+              <a class="chat-head-title" href="{{ url_for('main.listing_detail', listing_id=listing.id) }}">{{ listing.title }}</a>
+              <span class="chat-head-price">{{ listing.price|tl }} · {{ listing.category_name }}</span>
+            </div>
+            <span class="badge badge-{{ listing.status }}">{{ {'active': 'Yayında', 'passive': 'Yayından kaldırıldı', 'sold': 'Satıldı', 'rejected': 'Reddedildi'}.get(listing.status, listing.status) }}</span>
+          </div>
+
+          <div class="chat-body" id="chat-body">
+            {% for m in messages %}
+            <div class="bubble {{ 'me' if m.sender_id == current_user.id else 'other' }}">
+              <span class="bubble-text">{{ m.body }}</span>
+              <span class="bubble-time">{{ m.created_at|trdatetime }}</span>
+            </div>
+            {% else %}
+            <p class="muted chat-empty">Bu sohbette henüz mesaj yok. İlk mesajı siz yazın.</p>
+            {% endfor %}
+          </div>
+
+          <form class="chat-form" method="post" action="{{ url_for('account.conversation', listing_id=listing.id, other_id=other.id) }}">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <textarea class="input" name="body" rows="2" maxlength="1500" required placeholder="{{ other_name }} kişisine mesajınızı yazın…" aria-label="Mesajınız"></textarea>
+            <button class="btn btn-amber" type="submit">{{ icon('send', size=17) }} Gönder</button>
+          </form>
+        </div>
+
+        <aside class="side-stack">
+          <div class="side-card">
+            <h3>{{ icon('user', size=18) }} Karşı taraf</h3>
+            <div class="seller">
+              {% if other.store_logo %}
+              <img class="seller-logo" src="{{ url_for('static', filename='uploads/' ~ other.store_logo) }}" alt="" width="240" height="240">
+              {% else %}
+              <span class="seller-avatar sm">{{ other_name[:1]|upper }}</span>
+              {% endif %}
+              <div class="seller-info">
+                <span class="seller-name">{{ other_name }}</span>
+                {% if other.is_store %}<span class="badge badge-store">{{ icon('store', size=12) }} Mağaza</span>{% endif %}
+              </div>
+            </div>
+            {% if other.is_store and other.store_slug %}
+            <a class="btn btn-outline btn-block btn-sm" href="{{ url_for('main.store_detail', slug=other.store_slug) }}">{{ icon('store', size=16) }} Mağaza vitrinini gör</a>
+            {% endif %}
+          </div>
+          <div class="side-card safety">
+            <h3>{{ icon('shield-check', size=18) }} Güvenli Alışveriş İpuçları</h3>
+            <ul>
+              <li>Ödemeden önce ürünü mutlaka yerinde görün.</li>
+              <li>Banka bilgisi, doğrulama kodu veya şifre paylaşmayın.</li>
+              <li>Şüpheli durumlarda yazışmayı sonlandırıp bizi bilgilendirin.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

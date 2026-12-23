@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}Mağaza Vitrinim — {{ site.name }}{% endblock %}
+{% block page_id %}account{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="account-layout">
+    {% include "account/_nav.html" %}
+
+    <div class="account-main">
+      <div class="page-head page-head-row">
+        <div>
+          <h1>{{ 'Mağaza Vitrinim' if user.is_store else 'Mağaza Vitrini Aç' }}</h1>
+          <p>Mağaza vitrini, tüm ilanlarını tek bir sayfada toplayan ücretsiz bir kurumsal sayfadır. Logo, afiş ve mağaza bilgilerinle alıcılarda güven oluştur.</p>
+        </div>
+        {% if user.is_store and user.store_slug %}
+        <a class="btn btn-navy" href="{{ url_for('main.store_detail', slug=user.store_slug) }}">{{ icon('store', size=18) }} Vitrini Görüntüle</a>
+        {% endif %}
+      </div>
+
+      {% if not user.is_store %}
+      <div class="notice notice-info">
+        {{ icon('info', size=18) }}
+        <span>Henüz bir mağaza vitrinin yok. Aşağıdaki formu doldurup kaydettiğinde vitrinin otomatik olarak açılır ve ilanların bu sayfada listelenir.</span>
+      </div>
+      {% endif %}
+
+      {% if errors.images %}
+      <div class="alert alert-error" role="alert">{{ icon('alert', size=18) }} <span>{{ errors.images }}</span></div>
+      {% endif %}
+
+      <form method="post" enctype="multipart/form-data" action="{{ url_for('account.store') }}" novalidate id="store-form">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+        <div class="dash-grid">
+          <section class="panel form-panel">
+            <h2>{{ icon('store', size=19) }} Mağaza Bilgileri</h2>
+            <div class="field">
+              <label for="store_name">Mağaza adı <span class="req">*</span></label>
+              <input class="input{{ ' is-invalid' if errors.store_name }}" type="text" id="store_name" name="store_name" maxlength="70" required
+                     placeholder="Örn. Boğaz Otomotiv" value="{{ user.store_name or '' }}">
+              {% if errors.store_name %}<p class="field-error">{{ icon('alert', size=15) }} {{ errors.store_name }}</p>{% else %}<p class="hint">Vitrin adresin bu isimden üretilir: /magaza/mağaza-adi</p>{% endif %}
+            </div>
+            <div class="field">
+              <label for="store_about">Mağaza açıklaması <span class="req">*</span></label>
+              <textarea class="input{{ ' is-invalid' if errors.store_about }}" id="store_about" name="store_about" rows="5" minlength="20" maxlength="800"
+                        required data-count placeholder="Mağazanızın ne sattığını, kaç yıldır hizmet verdiğini, garanti ve teslimat koşullarını anlatın…">{{ user.store_about or '' }}</textarea>
+              <div class="field-foot">
+                {% if errors.store_about %}<p class="field-error">{{ icon('alert', size=15) }} {{ errors.store_about }}</p>{% else %}<span class="hint">En az 20, en fazla 800 karakter.</span>{% endif %}
+                <span class="char-count" data-count-for="store_about"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="store_phone">Mağaza telefonu <span class="req">*</span></label>
+              <div class="input-group">
+                {{ icon('phone', cls='ig-icon', size=17) }}
+                <input class="input{{ ' is-invalid' if errors.store_phone }}" type="tel" id="store_phone" name="store_phone" maxlength="30" required
+                       placeholder="0212 555 00 00" value="{{ user.store_phone or '' }}">
+              </div>
+              {% if errors.store_phone %}<p class="field-error">{{ icon('alert', size=15) }} {{ errors.store_phone }}</p>{% else %}<p class="hint">Vitrin sayfanda görünür.</p>{% endif %}
+            </div>
+
+            {% if not user.is_store %}
+            <div class="field">
+              <label class="check-line">
+                <input type="checkbox" name="store_terms" value="1" {{ 'checked' if errors.store_terms and request.form.get('store_terms') }} required>
+                <span>Mağaza vitrininin ücretsiz olduğunu, yalnızca kendi ilanlarımın listeleneceğini ve yürürlükteki mevzuata uygun davranacağımı kabul ediyorum.</span>
+              </label>
+              {% if errors.store_terms %}<p class="field-error">{{ icon('alert', size=15) }} {{ errors.store_terms }}</p>{% endif %}
+            </div>
+            {% endif %}
+          </section>
+
+          <div class="stack-col">
+            <section class="panel form-panel">
+              <h2>{{ icon('image', size=19) }} Mağaza Logosu</h2>
+              {% if user.store_logo %}
+              <img class="store-logo-preview" src="{{ url_for('static', filename='uploads/' ~ user.store_logo) }}" alt="Mağaza logosu" width="240" height="240">
+              {% else %}
+              <div class="store-logo-preview store-logo-empty">{{ icon('store', size=30) }}<span>Logo eklenmedi</span></div>
+              {% endif %}
+              <div class="field">
+                <label for="logo">Yeni logo yükle</label>
+                <input class="input input-file" type="file" id="logo" name="logo" accept="image/jpeg,image/png,image/webp">
+                <p class="hint">Kare görsel önerilir (örn. 400×400). Otomatik olarak 240×240'a sığdırılır, en fazla 3 MB.</p>
+              </div>
+              {% if user.store_logo %}
+              <label class="check-line"><input type="checkbox" name="remove_logo" value="1"> Mevcut logoyu kaldır</label>
+              {% endif %}
+            </section>
+
+            <section class="panel form-panel">
+              <h2>{{ icon('camera', size=19) }} Mağaza Afişi</h2>
+              {% if user.store_banner %}
+              <img class="store-banner-preview" src="{{ url_for('static', filename='uploads/' ~ user.store_banner) }}" alt="Mağaza afişi" width="1200" height="320">
+              {% else %}
+              <div class="store-banner-preview store-banner-empty">{{ icon('image', size=28) }}<span>Afiş eklenmedi</span></div>
+              {% endif %}
+              <div class="field">
+                <label for="banner">Yeni afiş yükle</label>
+                <input class="input input-file" type="file" id="banner" name="banner" accept="image/jpeg,image/png,image/webp">
+                <p class="hint">Geniş görsel önerilir (1200×320 oranı). Otomatik kırpılır, en fazla 3 MB.</p>
+              </div>
+              {% if user.store_banner %}
+              <label class="check-line"><input type="checkbox" name="remove_banner" value="1"> Mevcut afişi kaldır</label>
+              {% endif %}
+            </section>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-amber btn-lg" type="submit">{{ icon('check', size=19) }} {{ 'Mağaza Bilgilerini Kaydet' if user.is_store else 'Mağazayı Aç' }}</button>
+          {% if user.is_store and user.store_slug %}
+          <a class="btn btn-ghost btn-lg" href="{{ url_for('main.store_detail', slug=user.store_slug) }}">Vazgeç</a>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

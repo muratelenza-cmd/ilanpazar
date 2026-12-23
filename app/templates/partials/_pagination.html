@@ -1,0 +1,36 @@
+{% from "partials/icons.html" import icon %}
+{% macro render_pagination(pagination) %}
+{% if pagination.pages > 1 %}
+<nav class="pagination" aria-label="Sayfalar">
+  {% if pagination.has_prev %}
+  <a class="page-btn" href="{{ url_with(page=pagination.page - 1) }}" aria-label="Önceki sayfa">{{ icon('chevron-left', size=17) }}</a>
+  {% else %}
+  <span class="page-btn is-disabled" aria-hidden="true">{{ icon('chevron-left', size=17) }}</span>
+  {% endif %}
+
+  {% if pagination.numbers and pagination.numbers[0] > 1 %}
+  <a class="page-btn" href="{{ url_with(page=1) }}">1</a>
+  {% if pagination.numbers[0] > 2 %}<span class="page-gap">…</span>{% endif %}
+  {% endif %}
+
+  {% for p in pagination.numbers %}
+  {% if p == pagination.page %}
+  <span class="page-btn is-active" aria-current="page">{{ p }}</span>
+  {% else %}
+  <a class="page-btn" href="{{ url_with(page=p) }}">{{ p }}</a>
+  {% endif %}
+  {% endfor %}
+
+  {% if pagination.numbers and pagination.numbers[-1] < pagination.pages %}
+  {% if pagination.numbers[-1] < pagination.pages - 1 %}<span class="page-gap">…</span>{% endif %}
+  <a class="page-btn" href="{{ url_with(page=pagination.pages) }}">{{ pagination.pages }}</a>
+  {% endif %}
+
+  {% if pagination.has_next %}
+  <a class="page-btn" href="{{ url_with(page=pagination.page + 1) }}" aria-label="Sonraki sayfa">{{ icon('chevron-right', size=17) }}</a>
+  {% else %}
+  <span class="page-btn is-disabled" aria-hidden="true">{{ icon('chevron-right', size=17) }}</span>
+  {% endif %}
+</nav>
+{% endif %}
+{% endmacro %}

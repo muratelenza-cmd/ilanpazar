@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/_card.html" import listing_card %}
+{% from "partials/_pagination.html" import render_pagination %}
+
+{% if cat %}
+  {% set page_title = cat.name ~ ' ilanları' %}
+{% elif filters.q %}
+  {% set page_title = '“' ~ filters.q ~ '” için ilanlar' %}
+{% elif city %}
+  {% set page_title = city.name ~ ' ilanları' %}
+{% else %}
+  {% set page_title = 'Tüm ilanlar' %}
+{% endif %}
+{% block title %}{{ page_title }} — {{ site.name }}{% endblock %}
+{% block page_id %}search{% endblock %}
+
+{% block content %}
+<div class="container">
+  <nav class="crumbs" aria-label="Sayfa yolu">
+    <a href="{{ url_for('main.home') }}">Ana Sayfa</a>
+    {% for node in path %}
+    <span class="crumb-sep">{{ icon('chevron-right', size=14) }}</span>
+    {% if loop.last %}
+    <span class="crumb-current">{{ node.name }}</span>
+    {% else %}
+    <a href="{{ url_for('main.search', cat=node.id) }}">{{ node.name }}</a>
+    {% endif %}
+    {% endfor %}
+    {% if not path %}
+    <span class="crumb-sep">{{ icon('chevron-right', size=14) }}</span>
+    <span class="crumb-current">{{ page_title }}</span>
+    {% endif %}
+  </nav>
+
+  <div class="page-head search-head">
+    <div>
+      <h1>{{ page_title }}</h1>
+      <p>{{ total }} ilan bulundu{% if city %} · {{ city.name }}{% if district %} / {{ district.name }}{% endif %}{% endif %}</p>
+    </div>
+  </div>
+
+  {% if subcats %}
+  <div class="subcat-bar">
+    <span class="subcat-label">{{ icon('folder', size=16) }} Alt kategoriler:</span>
+    {% for ch in subcats %}
+    <a class="chip chip-plain" href="{{ url_with(cat=ch.id) }}">{{ ch.name }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="search-layout">
+    <aside class="filters-card">
+      <details class="filters" id="filters" open>
+        <summary class="filters-summary">{{ icon('sliders', size=18) }} Filtreler <span class="filters-sum-chevron">{{ icon('chevron-down', size=18) }}</span></summary>
+        <form class="filter-form" method="get" action="{{ url_for('main.search') }}" id="filter-form">
+          {% if filters.sort != 'default' %}
+          <input type="hidden" name="sort" value="{{ filters.sort }}">
+          {% endif %}
+
+          <div class="filter-group">
+            <h3>Kelime ile ara</h3>
+            <div class="input-group">
+              {{ icon('search', cls='ig-icon', size=17) }}
+              <input class="input" type="search" name="q" maxlength="100" value="{{ filters.q }}" placeholder="Kelime, marka, model…" aria-label="Kelime ile ara">
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Kategori</h3>
+            {% if cat %}
+            <div class="filter-cat-selected">
+              <span>{{ icon('folder', size=16) }} {{ cat.name }}</span>
+              <a class="filter-cat-clear" href="{{ url_without('cat') }}" title="Kategori filtresini kaldır">{{ icon('x', size=15) }}</a>
+            </div>
+            <input type="hidden" name="cat" value="{{ cat.id }}">
+            {% else %}
+            <div class="filter-cats">
+              {% for root in nav_categories %}
+              <a class="cat-link" href="{{ url_with(cat=root.id) }}">{{ root.name }}</a>
+              {% endfor %}
+            </div>
+            {% endif %}
+          </div>
+
+          <div class="filter-group">
+            <h3>Konum</h3>
+            <div class="field-sm">
+              <select class="input" name="city" id="filter-city" data-district-target="#filter-district"
+                      data-selected-district="{{ filters.district or '' }}" aria-label="Şehir">
+                <option value="">Tüm Türkiye</option>
+                {% for c in cities %}
+                <option value="{{ c.id }}" {{ 'selected' if filters.city == c.id }}>{{ c.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="field-sm">
+              <select class="input" name="district" id="filter-district" aria-label="İlçe">
+                <option value="">Tüm ilçeler</option>
+                {% if filters.city %}
+                  {% for d in districts_map.get(filters.city, []) %}
+                  <option value="{{ d.id }}" {{ 'selected' if filters.district == d.id }}>{{ d.name }}</option>
+                  {% endfor %}
+                {% endif %}
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Fiyat aralığı (TL)</h3>
+            <div class="range-row">
+              <input class="input" type="number" name="price_min" min="0" step="1" inputmode="numeric" placeholder="En az"
+                     value="{{ num(filters.price_min) if filters.price_min is not none else '' }}" aria-label="En az fiyat">
+              <span>–</span>
+              <input class="input" type="number" name="price_max" min="0" step="1" inputmode="numeric" placeholder="En çok"
+                     value="{{ num(filters.price_max) if filters.price_max is not none else '' }}" aria-label="En çok fiyat">
+            </div>
+          </div>
+
+          {% if filters.attr_defs %}
+          <div class="filter-group">
+            <h3>Kategori özellikleri</h3>
+            {% for attr in filters.attr_defs %}
+            <div class="attr-filter">
+              <label for="f-{{ attr.key }}">{{ attr.label }}</label>
+              {% if attr.type == 'select' %}
+              <select class="input" name="attr_{{ attr.key }}" id="f-{{ attr.key }}">
+                <option value="">Tümü</option>
+                {% for opt in attr.options %}
+                <option value="{{ opt }}" {{ 'selected' if filters.attrs.get(attr.key) == opt }}>{{ opt }}</option>
+                {% endfor %}
+              </select>
+              {% else %}
+              {% set rng = filters.ranges.get(attr.key) %}
+              <div class="range-row">
+                <input class="input" type="number" step="any" min="0" name="attr_{{ attr.key }}_min" placeholder="En az"
+                       value="{{ num(rng[0]) if rng and rng[0] is not none else '' }}" aria-label="{{ attr.label }} en az">
+                <span>–</span>
+                <input class="input" type="number" step="any" min="0" name="attr_{{ attr.key }}_max" placeholder="En çok"
+                       value="{{ num(rng[1]) if rng and rng[1] is not none else '' }}" aria-label="{{ attr.label }} en çok">
+              </div>
+              {% if attr.unit %}<span class="hint">Birim: {{ attr.unit }}</span>{% endif %}
+              {% endif %}
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <div class="filter-actions">
+            <button class="btn btn-navy btn-block" type="submit">{{ icon('sliders', size=17) }} Filtrele</button>
+            <a class="btn btn-ghost btn-block" href="{{ url_for('main.search') }}">Filtreleri temizle</a>
+          </div>
+        </form>
+      </details>
+
+      {% if current_user %}
+      <form class="save-search" method="post" action="{{ url_for('account.save_search') }}" id="kayitli-arama">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <input type="hidden" name="query" value="{{ current_query }}">
+        <input type="hidden" name="next" value="{{ request.full_path }}">
+        <h3>{{ icon('star', size=16) }} Bu aramayı kaydet</h3>
+        <p class="hint">Yeni ilanlar eklendiğinde bu filtreleri tek tıkla aç.</p>
+        <div class="save-search-row">
+          <input class="input" type="text" name="name" maxlength="80" placeholder="Arama adı (ör. İstanbul daire)" aria-label="Arama adı" required>
+          <button class="btn btn-amber" type="submit">Kaydet</button>
+        </div>
+      </form>
+      {% endif %}
+    </aside>
+
+    <section class="results">
+      <div class="results-bar">
+        <span class="results-count"><strong>{{ total }}</strong> ilan listeleniyor{% if pagination.pages > 1 %} · Sayfa {{ pagination.page }} / {{ pagination.pages }}{% endif %}</span>
+        <form class="sort-form" method="get" action="{{ url_for('main.search') }}">
+          {% if filters.q %}<input type="hidden" name="q" value="{{ filters.q }}">{% endif %}
+          {% if filters.cat %}<input type="hidden" name="cat" value="{{ filters.cat }}">{% endif %}
+          {% if filters.city %}<input type="hidden" name="city" value="{{ filters.city }}">{% endif %}
+          {% if filters.district %}<input type="hidden" name="district" value="{{ filters.district }}">{% endif %}
+          {% if filters.price_min is not none %}<input type="hidden" name="price_min" value="{{ num(filters.price_min) }}">{% endif %}
+          {% if filters.price_max is not none %}<input type="hidden" name="price_max" value="{{ num(filters.price_max) }}">{% endif %}
+          {% for key, value in filters.attrs.items() %}<input type="hidden" name="attr_{{ key }}" value="{{ value }}">{% endfor %}
+          {% for key, rng in filters.ranges.items() %}
+            {% if rng[0] is not none %}<input type="hidden" name="attr_{{ key }}_min" value="{{ num(rng[0]) }}">{% endif %}
+            {% if rng[1] is not none %}<input type="hidden" name="attr_{{ key }}_max" value="{{ num(rng[1]) }}">{% endif %}
+          {% endfor %}
+          <label for="sort-select">Sırala:</label>
+          <select class="input" name="sort" id="sort-select" data-autosubmit>
+            {% for value, label in sort_options %}
+            <option value="{{ value }}" {{ 'selected' if filters.sort == value }}>{{ label }}</option>
+            {% endfor %}
+          </select>
+          <button class="btn btn-outline btn-sm" type="submit">Uygula</button>
+        </form>
+      </div>
+
+      {% if chips %}
+      <div class="chip-row">
+        {% for chip in chips %}
+        <span class="chip">{{ chip.label }} <a class="chip-x" href="{{ chip.remove }}" aria-label="Filtreyi kaldır">{{ icon('x', size=13) }}</a></span>
+        {% endfor %}
+        <a class="chip-clear" href="{{ url_for('main.search') }}">Tümünü temizle</a>
+      </div>
+      {% endif %}
+
+      {% if items %}
+      <div class="grid grid-3">
+        {% for item in items %}
+        {{ listing_card(item) }}
+        {% endfor %}
+      </div>
+      {{ render_pagination(pagination) }}
+      {% else %}
+      <div class="empty">
+        <span class="empty-icon">{{ icon('search', size=32) }}</span>
+        <h3>Aradığınız kriterlere uygun ilan bulunamadı</h3>
+        <p>Filtreleri gevşetmeyi ya da farklı kelimelerle aramayı deneyin.</p>
+        <div class="empty-actions">
+          <a class="btn btn-navy" href="{{ url_for('main.search') }}">Tüm ilanlara göz at</a>
+          {% if chips %}<a class="btn btn-outline" href="{{ url_for('main.search') }}">Filtreleri temizle</a>{% endif %}
+        </div>
+      </div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+
+<script type="application/json" id="districts-data">{{ districts_map|tojson }}</script>
+{% endblock %}

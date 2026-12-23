@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% set editing = mode == 'edit' %}
+{% block title %}{{ 'İlanı Düzenle' if editing else 'İlan Ver' }} — {{ cat.name }} | {{ site.name }}{% endblock %}
+{% block page_id %}{{ 'listing-edit' if editing else 'listing-new' }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <nav class="crumbs" aria-label="Sayfa yolu">
+    <a href="{{ url_for('main.home') }}">Ana Sayfa</a>
+    {% for node in path %}
+    <span class="crumb-sep">{{ icon('chevron-right', size=14) }}</span>
+    <a href="{{ url_for('main.search', cat=node.id) }}">{{ node.name }}</a>
+    {% endfor %}
+    <span class="crumb-sep">{{ icon('chevron-right', size=14) }}</span>
+    <span class="crumb-current">{{ 'İlanı Düzenle' if editing else 'İlan Ver' }}</span>
+  </nav>
+
+  <div class="page-head">
+    <h1>{{ 'İlanı Düzenle' if editing else 'İlan Ver' }}</h1>
+    <p>Kategori: <strong>{{ cat.name }}</strong>{% if not editing %} · <a href="{{ url_for('listings.create') }}">Kategoriyi değiştir</a>{% endif %}</p>
+  </div>
+
+  {% if editing %}
+  <ol class="steps">
+    <li class="is-done"><span>{{ icon('check', size=15) }}</span> Kategori seçildi</li>
+    <li class="is-active"><span>2</span> İlan bilgilerini güncelle</li>
+    <li><span>3</span> Kaydet</li>
+  </ol>
+  {% else %}
+  <ol class="steps">
+    <li class="is-done"><span>{{ icon('check', size=15) }}</span> Kategori seçildi</li>
+    <li class="is-active"><span>2</span> İlan bilgileri ve fotoğraflar</li>
+    <li><span>3</span> Yayınla</li>
+  </ol>
+  {% endif %}
+
+  {% if errors %}
+  <div class="form-errors" role="alert">
+    <strong>{{ icon('alert', size=18) }} Form gönderilemedi. Lütfen şu alanları kontrol edin:</strong>
+    <ul>
+      {% for field, msg in errors.items() %}
+      <li>{{ msg }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" id="listing-form" novalidate
+        action="{{ url_for('listings.edit', listing_id=listing.id) if editing else url_for('listings.create', cat=cat.id) }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+    <div class="form-layout">
+      <div class="form-main">
+        <section class="panel form-panel">
+          <h2>{{ icon('edit', size=19) }} İlan Bilgileri</h2>
+          <div class="field">
+            <label for="title">İlan başlığı <span class="req">*</span></label>
+            <input class="input{{ ' is-invalid' if errors.title }}" type="text" id="title" name="title" maxlength="90"
+                   data-count required placeholder="Örn. 2021 BMW 320i M Sport — Hatasız, bakımlı" value="{{ values.title }}">
+            <div class="field-foot">
+              {% if errors.title %}<p class="field-error">{{ icon('alert', size=15) }} {{ errors.title }}</p>{% else %}<span class="hint">Marka, model ve öne çıkan özelliği yazın.</span>{% endif %}
+              <span class="char-count" data-count-for="title"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="description">Açıklama <span class="req">*</span></label>
+            <textarea class="input{{ ' is-invalid' if errors.description }}" id="description" name="description" rows="8" maxlength="4000"
+                      data-count required placeholder="Ürünün durumu, özellikleri, neden satıldığı, takas durumu gibi bilgileri ekleyin…">{{ values.description }}</textarea>
+            <div class="field-foot">
+              {% if errors.description %}<p class="field-error">{{ icon('alert', size=15) }} {{ errors.description }}</p>{% else %}<span class="hint">En az 20 karakter. Alıcının merak edeceği detaylara yer verin.</span>{% endif %}
+              <span class="char-count" data-count-for="description"></span>
+            </div>
+          </div>
+
+          <div class="field field-narrow">
+            <label for="price">Fiyat <span class="req">*</span></label>
+            <div class="input-group">
+              <input class="input{{ ' is-invalid' if errors.price }}" type="text" id="price" name="price" inputmode="decimal"
+                     required placeholder="Örn. 450000" value="{{ values.price }}">
+              <span class="ig-suffix">TL</span>
+            </div>
+            {% if errors.price %}<p class="field-error">{{ icon('alert', size=15) }} {{ errors.price }}</p>{% else %}<p class="hint">Sadece sayı girin; binlik ayırıcı kullanabilirsiniz (örn. 450.000).</p>{% endif %}
+          </div>
+        </section>
+
+        {% if attrs %}
+        <section class="panel form-panel">
+          <h2>{{ icon('sliders', size=19) }} {{ cat.name }} Özellikleri</h2>
+          <div class="form-grid">
+            {% for a in attrs %}
+            {% set field = 'attr_' ~ a.key %}
+            {% set val = values.attrs.get(a.key, '') or '' %}
+            <div class="field">
+              <label for="{{ field }}">{{ a.label }}{% if a.required %} <span class="req">*</span>{% endif %}</label>
+              {% if a.type == 'select' %}
+              <select class="input{{ ' is-invalid' if errors.get(field) }}" id="{{ field }}" name="{{ field }}" {{ 'required' if a.required }}>
+                <option value="">Seçiniz…</option>
+                {% for opt in a.options %}
+                <option value="{{ opt }}" {{ 'selected' if val|string == opt }}>{{ opt }}</option>
+                {% endfor %}
+              </select>
+              {% elif a.type == 'number' %}
+              <div class="input-group">
+                <input class="input{{ ' is-invalid' if errors.get(field) }}" type="number" step="any" min="0" id="{{ field }}" name="{{ field }}"
+                       value="{{ val }}" {{ 'required' if a.required }} placeholder="0">
+                {% if a.unit %}<span class="ig-suffix">{{ a.unit }}</span>{% endif %}
+              </div>
+              {% else %}
+              <input class="input{{ ' is-invalid' if errors.get(field) }}" type="text" id="{{ field }}" name="{{ field }}"
+                     maxlength="120" value="{{ val }}" {{ 'required' if a.required }}>
+              {% endif %}
+              {% if errors.get(field) %}<p class="field-error">{{ icon('alert', size=15) }} {{ errors.get(field) }}</p>{% endif %}
+            </div>
+            {% endfor %}
+          </div>
+        </section>
+        {% endif %}
+
+        <section class="panel form-panel">
+          <h2>{{ icon('map-pin', size=19) }} Konum</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label for="city_id">Şehir <span class="req">*</span></label>
+              <select class="input{{ ' is-invalid' if errors.city_id }}" id="city_id" name="city_id" required
+                      data-district-target="#district_id" data-selected-district="{{ values.district_id }}">
+                <option value="">Şehir seçin…</option>
+                {% for c in cities %}
+                <option value="{{ c.id }}" {{ 'selected' if values.city_id|string == c.id|string }}>{{ c.name }}</option>
+                {% endfor %}
+              </select>
+              {% if errors.city_id %}<p class="field-error">{{ icon('alert', size=15) }} {{ errors.city_id }}</p>{% endif %}
+            </div>
+            <div class="field">
+              <label for="district_id">İlçe</label>
+              <select class="input{{ ' is-invalid' if errors.district_id }}" id="district_id" name="district_id">
+                <option value="">İlçe seçin (isteğe bağlı)</option>
+                {% set cid = values.city_id|int %}
+                {% for d in districts_map.get(cid, []) %}
+                <option value="{{ d.id }}" {{ 'selected' if values.district_id|string == d.id|string }}>{{ d.name }}</option>
+                {% endfor %}
+              </select>
+              {% if errors.district_id %}<p class="field-error">{{ icon('alert', size=15) }} {{ errors.district_id }}</p>{% endif %}
+            </div>
+          </div>
+        </section>
+
+        <section class="panel form-panel">
+          <h2>{{ icon('camera', size=19) }} Fotoğraflar</h2>
+
+          {% if images %}
+          <div class="field">
+            <label>Mevcut fotoğraflar</label>
+            <div class="existing-photos">
+              {% for im in images %}
+              <label class="existing-photo" title="Kaldırmak için işaretleyin">
+                <img src="{{ url_for('static', filename='uploads/' ~ (im.filename|thumb)) }}" alt="Fotoğraf {{ loop.index }}" width="480" height="360" loading="lazy">
+                {% if loop.first %}<span class="cover-tag">Kapak</span>{% endif %}
+                <span class="remove-flag"><input type="checkbox" name="remove_photo" value="{{ im.id }}"> Kaldır</span>
+              </label>
+              {% endfor %}
+            </div>
+            <p class="hint">Kaldırmak istediğiniz fotoğrafları işaretleyin; işlem kaydettiğinizde uygulanır.</p>
+          </div>
+          {% endif %}
+
+          <div class="field">
+            <label for="photo-input">{{ 'Yeni fotoğraf ekle' if images else 'İlan fotoğrafları' }} {% if not images %}<span class="req">*</span>{% endif %}</label>
+            <div class="dropzone" id="dropzone">
+              {{ icon('upload', size=28) }}
+              <strong>Fotoğraf seçmek için tıklayın</strong>
+              <span>ya da fotoğrafları buraya sürükleyip bırakın</span>
+              <small>JPG, PNG veya WEBP · en az 200×150 piksel · her biri en fazla 6 MB · toplam en fazla {{ max_images }} fotoğraf</small>
+              <input class="dropzone-input" type="file" id="photo-input" name="photos" accept="image/jpeg,image/png,image/webp" multiple
+                     data-max="{{ max_images }}" data-existing="{{ images|length }}">
+            </div>
+            <p class="hint">İlk fotoğraf ilan kapağı olarak kullanılır. Yatay (4:3) fotoğraflar en iyi sonucu verir.</p>
+            <div class="photo-preview" id="photo-preview" aria-live="polite"></div>
+            {% if errors.photos %}<p class="field-error">{{ icon('alert', size=15) }} {{ errors.photos }}</p>{% endif %}
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button class="btn btn-amber btn-lg" type="submit" id="submit-btn">
+            {{ icon('check', size=19) }} {{ 'Değişiklikleri Kaydet' if editing else 'İlanı Yayınla' }}
+          </button>
+          {% if editing %}
+          <a class="btn btn-ghost btn-lg" href="{{ url_for('main.listing_detail', listing_id=listing.id) if listing.status == 'active' or not current_user.is_admin else url_for('admin.listings') }}">Vazgeç</a>
+          {% else %}
+          <a class="btn btn-ghost btn-lg" href="{{ url_for('listings.create') }}">Kategoriye dön</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <aside class="form-side">
+        <div class="side-card tips-card">
+          <h3>{{ icon('info', size=18) }} İyi Bir İlan İçin İpuçları</h3>
+          <ul class="tips-list">
+            <li><strong>Net fotoğraflar:</strong> Gün ışığında, farklı açılardan çekin; ilk fotoğraf ürünü tam göstersin.</li>
+            <li><strong>Açıklayıcı başlık:</strong> Marka, model ve en önemli özelliği başlığa yazın.</li>
+            <li><strong>Dürüst açıklama:</strong> Kusurları ve kullanım geçmişini belirtin, güven kazanın.</li>
+            <li><strong>Gerçekçi fiyat:</strong> Benzer ilanlara göz atarak rekabetçi bir fiyat belirleyin.</li>
+          </ul>
+        </div>
+        <div class="side-card">
+          <h3>{{ icon('tag', size=18) }} Seçilen Kategori</h3>
+          <p class="side-cat-name">{{ cat.name }}</p>
+          <p class="hint">Yol: {% for node in path %}{{ node.name }}{% if not loop.last %} → {% endif %}{% endfor %}</p>
+          <p class="hint">Yanlış kategorideyseniz <a href="{{ url_for('listings.create') }}">kategoriyi değiştirebilirsiniz</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </form>
+</div>
+
+<script type="application/json" id="districts-data">{{ districts_map|tojson }}</script>
+{% endblock %}

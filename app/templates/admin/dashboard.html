@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}Yönetim Paneli — {{ site.name }}{% endblock %}
+{% block main_class %}site-main admin-main{% endblock %}
+{% block page_id %}admin{% endblock %}
+
+{% set status_labels = {'active': 'Yayında', 'passive': 'Yayından kaldırıldı', 'sold': 'Satıldı', 'rejected': 'Reddedildi'} %}
+
+{% block content %}
+<div class="container container-wide">
+  <div class="page-head page-head-row">
+    <div>
+      <span class="eyebrow">Yönetim</span>
+      <h1>Yönetim Paneli</h1>
+      <p>Platformun genel durumu, son eklenen ilanlar ve üyeler.</p>
+    </div>
+    <a class="btn btn-outline" href="{{ url_for('main.home') }}">{{ icon('external', size=17) }} Siteyi Görüntüle</a>
+  </div>
+
+  {% include "admin/_nav.html" %}
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="stat-icon">{{ icon('users', size=22) }}</span>
+      <strong>{{ stats.users }}</strong>
+      <span>Toplam üye · {{ stats.stores }} mağaza · {{ stats.banned }} askıda</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">{{ icon('list', size=22) }}</span>
+      <strong>{{ stats.active }}</strong>
+      <span>Yayındaki ilan (toplam {{ stats.listings }})</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">{{ icon('crown', size=22) }}</span>
+      <strong>{{ stats.featured }}</strong>
+      <span>Vitrin ilanı</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">{{ icon('flag', size=22) }}</span>
+      <strong>{{ stats.pending_reports }}</strong>
+      <span>Açık şikayet</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">{{ icon('eye', size=22) }}</span>
+      <strong>{{ stats.views }}</strong>
+      <span>Toplam görüntülenme</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">{{ icon('message', size=22) }}</span>
+      <strong>{{ stats.messages }}</strong>
+      <span>Toplam mesaj</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">{{ icon('calendar', size=22) }}</span>
+      <strong>{{ stats.new_week }}</strong>
+      <span>Son 7 günde eklenen ilan</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">{{ icon('folder', size=22) }}</span>
+      <strong>{{ nav_categories|length }}</strong>
+      <span>Ana kategori</span>
+    </div>
+  </div>
+
+  <div class="dash-grid">
+    <section class="panel panel-flush">
+      <div class="panel-head">
+        <h2>{{ icon('list', size=18) }} Son Eklenen İlanlar</h2>
+        <a class="link-more" href="{{ url_for('admin.listings') }}">Tüm ilanlar {{ icon('arrow-right', size=15) }}</a>
+      </div>
+      <div class="table-wrap table-flush">
+        <table class="table">
+          <thead>
+            <tr><th>İlan</th><th>Kategori</th><th>Satıcı</th><th>Fiyat</th><th>Durum</th><th>Tarih</th></tr>
+          </thead>
+          <tbody>
+            {% for l in latest_listings %}
+            <tr>
+              <td><a class="table-link" href="{{ url_for('main.listing_detail', listing_id=l.id) }}" target="_blank" rel="noopener">#{{ l.id }} · {{ l.title }}</a></td>
+              <td>{{ l.category_name }}</td>
+              <td>{{ l.seller_name }}</td>
+              <td class="nowrap">{{ l.price|tl }}</td>
+              <td><span class="badge badge-{{ l.status }}">{{ status_labels.get(l.status, l.status) }}</span></td>
+              <td class="nowrap">{{ l.created_at|trdate }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="muted">Henüz ilan yok.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="stack-col">
+      <section class="panel panel-flush">
+        <div class="panel-head">
+          <h2>{{ icon('users', size=18) }} Son Üye Olanlar</h2>
+          <a class="link-more" href="{{ url_for('admin.users') }}">Tümü {{ icon('arrow-right', size=15) }}</a>
+        </div>
+        <div class="mini-list">
+          {% for u in latest_users %}
+          <div class="mini-row">
+            <span class="avatar sm">{{ u.name[:1]|upper }}</span>
+            <span class="mini-row-body">
+              <strong class="mini-row-title">{{ u.name }}</strong>
+              <span class="mini-row-sub">{{ u.email }} · {{ u.created_at|trdate }}</span>
+            </span>
+            <span class="mini-row-side">
+              {% if u.is_admin %}<span class="badge badge-admin">Yönetici</span>{% endif %}
+              {% if u.is_store %}<span class="badge badge-store">Mağaza</span>{% endif %}
+              {% if u.is_banned %}<span class="badge badge-rejected">Askıda</span>{% endif %}
+            </span>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>{{ icon('folder', size=18) }} En Çok İlanı Olan Kategoriler</h2>
+        {% if top_categories %}
+        {% set ns = namespace(max=1) %}
+        {% for r in top_categories %}{% if r.n > ns.max %}{% set ns.max = r.n %}{% endif %}{% endfor %}
+        <div class="bars">
+          {% for r in top_categories %}
+          <div class="bar-row">
+            <span class="bar-label">{{ r.name }}</span>
+            <span class="bar-track"><span class="bar-fill" style="width: {{ (r.n / ns.max * 100)|round(1) }}%"></span></span>
+            <span class="bar-value">{{ r.n }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="muted">Veri yok.</p>
+        {% endif %}
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

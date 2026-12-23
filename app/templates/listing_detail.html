@@ -1,0 +1,292 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/_card.html" import listing_card %}
+
+{% set status_labels = {'active': 'Yayında', 'passive': 'Yayından kaldırıldı', 'sold': 'Satıldı', 'rejected': 'Reddedildi'} %}
+{% block title %}{{ listing.title }} — {{ listing.city_name }} | {{ site.name }}{% endblock %}
+{% block description %}{{ listing.title }} — {{ listing.price|tl }}, {{ listing.city_name }}{% if listing.district_name %} {{ listing.district_name }}{% endif %}. {{ listing.description[:140] }}{% endblock %}
+{% block page_id %}detail{% endblock %}
+
+{% block content %}
+<div class="container">
+  <nav class="crumbs" aria-label="Sayfa yolu">
+    <a href="{{ url_for('main.home') }}">Ana Sayfa</a>
+    {% for node in path %}
+    <span class="crumb-sep">{{ icon('chevron-right', size=14) }}</span>
+    <a href="{{ url_for('main.search', cat=node.id) }}">{{ node.name }}</a>
+    {% endfor %}
+    <span class="crumb-sep">{{ icon('chevron-right', size=14) }}</span>
+    <span class="crumb-current">{{ listing.title|truncate(42, true, '…') }}</span>
+  </nav>
+
+  {% if listing.status != 'active' %}
+  <div class="notice notice-warn">
+    {{ icon('info', size=18) }}
+    <span>Bu ilan şu anda yayında değil: <strong>{{ status_labels.get(listing.status, listing.status) }}</strong>. Bu sayfayı yalnızca ilan sahibi ve yöneticiler görebilir.</span>
+  </div>
+  {% endif %}
+
+  <div class="detail-layout">
+    <div class="detail-main">
+      <div class="detail-head">
+        <div class="detail-badges">
+          {% if listing.is_featured %}<span class="badge badge-featured lg">{{ icon('crown', size=14) }} Vitrin İlan</span>{% endif %}
+          {% if listing.is_urgent %}<span class="badge badge-urgent lg">{{ icon('bolt', size=13) }} Acil</span>{% endif %}
+          <span class="badge badge-{{ listing.status }} lg">{{ status_labels.get(listing.status, listing.status) }}</span>
+        </div>
+        <h1 class="detail-title">{{ listing.title }}</h1>
+        <div class="detail-meta">
+          <span>{{ icon('folder', size=16) }} <a href="{{ url_for('main.search', cat=listing.category_id) }}">{{ listing.category_name }}</a></span>
+          <span>{{ icon('map-pin', size=16) }} {{ listing.city_name }}{% if listing.district_name %} / {{ listing.district_name }}{% endif %}</span>
+          <span>{{ icon('clock', size=16) }} {{ listing.created_at|timeago }}</span>
+          <span>{{ icon('eye', size=16) }} {{ listing.views }} görüntülenme</span>
+          <span>İlan No: <strong>#{{ listing.id }}</strong></span>
+        </div>
+      </div>
+
+      {% if is_owner or is_admin %}
+      <div class="owner-panel">
+        <div class="owner-title">{{ icon('settings', size=18) }} <strong>{{ 'İlan yönetimi' if is_owner else 'Yönetici işlemleri' }}</strong></div>
+        <div class="owner-actions">
+          <a class="btn btn-navy btn-sm" href="{{ url_for('listings.edit', listing_id=listing.id) }}">{{ icon('edit', size=16) }} Düzenle</a>
+          {% if is_admin %}
+          <a class="btn btn-outline btn-sm" href="{{ url_for('admin.listings', q=listing.id) }}">{{ icon('shield', size=16) }} Yönetim Paneli</a>
+          {% endif %}
+
+          {% if is_owner %}
+            {% if listing.status == 'active' %}
+            <form method="post" action="{{ url_for('listings.change_status', listing_id=listing.id) }}" data-confirm="İlan 'satıldı' olarak işaretlensin mi?">
+              <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+              <input type="hidden" name="status" value="sold">
+              <input type="hidden" name="next" value="{{ request.path }}">
+              <button class="btn btn-success btn-sm" type="submit">{{ icon('check', size=16) }} Satıldı olarak işaretle</button>
+            </form>
+            <form method="post" action="{{ url_for('listings.change_status', listing_id=listing.id) }}" data-confirm="İlan yayından kaldırılsın mı?">
+              <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+              <input type="hidden" name="status" value="passive">
+              <input type="hidden" name="next" value="{{ request.path }}">
+              <button class="btn btn-outline btn-sm" type="submit">{{ icon('ban', size=16) }} Yayından kaldır</button>
+            </form>
+            {% else %}
+            <form method="post" action="{{ url_for('listings.change_status', listing_id=listing.id) }}">
+              <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+              <input type="hidden" name="status" value="active">
+              <input type="hidden" name="next" value="{{ request.path }}">
+              <button class="btn btn-success btn-sm" type="submit">{{ icon('check', size=16) }} Yeniden yayınla</button>
+            </form>
+            {% endif %}
+
+            {% if listing.status == 'active' and not listing.is_featured %}
+            <form method="post" action="{{ url_for('listings.promote', listing_id=listing.id) }}" data-confirm="Vitrin paketi demo ödemesi onaylansın mı? ({{ pack_featured_price|tl }})">
+              <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+              <input type="hidden" name="paket" value="vitrin">
+              <input type="hidden" name="next" value="{{ request.path }}">
+              <button class="btn btn-amber btn-sm" type="submit">{{ icon('crown', size=16) }} Vitrine çıkar · {{ pack_featured_price|tl }}</button>
+            </form>
+            {% endif %}
+            {% if listing.status == 'active' and not listing.is_urgent %}
+            <form method="post" action="{{ url_for('listings.promote', listing_id=listing.id) }}" data-confirm="Acil paketi demo ödemesi onaylansın mı? ({{ pack_urgent_price|tl }})">
+              <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+              <input type="hidden" name="paket" value="acil">
+              <input type="hidden" name="next" value="{{ request.path }}">
+              <button class="btn btn-outline btn-sm" type="submit">{{ icon('bolt', size=15) }} Acil yap · {{ pack_urgent_price|tl }}</button>
+            </form>
+            {% endif %}
+          {% endif %}
+
+          <form method="post" action="{{ url_for('listings.delete', listing_id=listing.id) }}" data-confirm="İlan kalıcı olarak silinecek. Bu işlem geri alınamaz, emin misiniz?">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <button class="btn btn-danger btn-sm" type="submit">{{ icon('trash', size=16) }} Sil</button>
+          </form>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="gallery" data-gallery>
+        <div class="gallery-main">
+          {% if images %}
+          <img id="gallery-main-img" src="{{ url_for('static', filename='uploads/' ~ images[0].filename) }}"
+               alt="{{ listing.title }} — fotoğraf 1" width="1200" height="900">
+          {% if images|length > 1 %}
+          <button type="button" class="gallery-nav prev" data-gallery-prev aria-label="Önceki fotoğraf">{{ icon('chevron-left', size=24) }}</button>
+          <button type="button" class="gallery-nav next" data-gallery-next aria-label="Sonraki fotoğraf">{{ icon('chevron-right', size=24) }}</button>
+          {% endif %}
+          <span class="gallery-count" data-gallery-count>1 / {{ images|length }}</span>
+          {% else %}
+          <div class="gallery-noimg">{{ icon('image', size=44) }}<span>Bu ilanda fotoğraf bulunmuyor.</span></div>
+          {% endif %}
+        </div>
+        {% if images|length > 1 %}
+        <div class="gallery-thumbs" role="tablist" aria-label="İlan fotoğrafları">
+          {% for im in images %}
+          <button type="button" class="gallery-thumb{{ ' is-active' if loop.first }}" data-gallery-thumb
+                  data-src="{{ url_for('static', filename='uploads/' ~ im.filename) }}" aria-label="Fotoğraf {{ loop.index }}">
+            <img src="{{ url_for('static', filename='uploads/' ~ (im.filename|thumb)) }}" alt="" width="480" height="360" loading="lazy">
+          </button>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="panel">
+        <h2>{{ icon('list', size=19) }} İlan Açıklaması</h2>
+        <div class="desc">{{ listing.description }}</div>
+      </div>
+
+      {% if attrs %}
+      <div class="panel">
+        <h2>{{ icon('sliders', size=19) }} İlan Özellikleri</h2>
+        <div class="attr-grid">
+          {% for a in attrs %}
+          <div class="attr-item">
+            <span class="attr-label">{{ a.label }}</span>
+            <span class="attr-value">{{ a.value }}{% if a.unit %} {{ a.unit }}{% endif %}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="panel">
+        <h2>{{ icon('info', size=19) }} İlan Bilgileri</h2>
+        <div class="info-grid">
+          <div><span>İlan No</span><strong>#{{ listing.id }}</strong></div>
+          <div><span>Kategori</span><strong>{{ listing.category_name }}</strong></div>
+          <div><span>Konum</span><strong>{{ listing.city_name }}{% if listing.district_name %} / {{ listing.district_name }}{% endif %}</strong></div>
+          <div><span>İlan Tarihi</span><strong>{{ listing.created_at|trdatetime }}</strong></div>
+          <div><span>Görüntülenme</span><strong>{{ listing.views }}</strong></div>
+          <div><span>İlan Durumu</span><strong>{{ status_labels.get(listing.status, listing.status) }}</strong></div>
+        </div>
+      </div>
+
+      {% if similar %}
+      <section class="similar">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Bunlar da ilgini çekebilir</span>
+            <h2 class="section-title">Benzer İlanlar</h2>
+          </div>
+          <a class="link-more" href="{{ url_for('main.search', cat=listing.category_id) }}">Kategoridekilerin tümü {{ icon('arrow-right', size=16) }}</a>
+        </div>
+        <div class="grid grid-2">
+          {% for item in similar %}
+          {{ listing_card(item) }}
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+    </div>
+
+    <aside class="detail-side">
+      <div class="side-stack">
+        <div class="buy-card">
+          <div class="buy-label">İlan fiyatı</div>
+          <div class="buy-price">{{ listing.price|tl }}</div>
+
+          <div class="seller">
+            {% if seller.is_store and seller.store_logo %}
+            <img class="seller-logo" src="{{ url_for('static', filename='uploads/' ~ seller.store_logo) }}" alt="{{ seller.name }}" width="240" height="240">
+            {% else %}
+            <span class="seller-avatar">{{ seller.name[:1]|upper }}</span>
+            {% endif %}
+            <div class="seller-info">
+              {% if seller.is_store and seller.store_slug %}
+              <a class="seller-name" href="{{ url_for('main.store_detail', slug=seller.store_slug) }}">{{ seller.name }} {{ icon('external', size=14) }}</a>
+              {% else %}
+              <span class="seller-name">{{ seller.name }}</span>
+              {% endif %}
+              <div class="seller-tags">
+                {% if seller.is_store %}<span class="badge badge-store">{{ icon('store', size=12) }} Mağaza</span>{% endif %}
+                <span class="badge badge-soft">Üyelik: {{ seller.since|trdate }}</span>
+              </div>
+              <div class="seller-meta">{{ seller.listing_count }} aktif ilanı var</div>
+            </div>
+          </div>
+
+          <div class="buy-actions">
+            {% if is_owner %}
+            <div class="notice notice-info">{{ icon('info', size=17) }} <span>Bu ilan size ait. Gelen mesajları <a href="{{ url_for('account.messages') }}">Mesajlarım</a> bölümünden görebilirsiniz.</span></div>
+            {% elif current_user %}
+            <form data-phone-form data-url="{{ url_for('main.listing_phone', listing_id=listing.id) }}" id="phone-form">
+              <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+              <button class="btn btn-navy btn-lg btn-block" type="submit">{{ icon('phone', size=19) }} Telefonu Göster</button>
+            </form>
+            <div class="phone-revealed" id="seller-phone" hidden></div>
+            {% else %}
+            <a class="btn btn-navy btn-lg btn-block" href="{{ url_for('auth.login', next=request.path) }}">{{ icon('phone', size=19) }} Telefonu Görmek İçin Giriş Yap</a>
+            {% endif %}
+
+            <button type="button" class="btn btn-outline btn-block detail-fav{{ ' is-active' if is_fav }}" data-fav="{{ listing.id }}"
+                    data-label-off="Favorilere Ekle" data-label-on="Favorilerde" aria-pressed="{{ 'true' if is_fav else 'false' }}">
+              <span class="fav-off">{{ icon('heart', size=18) }}</span>
+              <span class="fav-on">{{ icon('heart_fill', size=18) }}</span>
+              <span class="fav-label">{{ 'Favorilerde' if is_fav else 'Favorilere Ekle' }}</span>
+            </button>
+
+            <button type="button" class="btn btn-outline btn-block" data-copy-url="{{ url_for('main.listing_detail', listing_id=listing.id, _external=True) }}">
+              {{ icon('share', size=18) }} İlanı Paylaş
+            </button>
+
+            {% if seller.is_store and seller.store_slug %}
+            <a class="btn btn-ghost btn-block" href="{{ url_for('main.store_detail', slug=seller.store_slug) }}">{{ icon('store', size=18) }} Mağaza Vitrinini Gör</a>
+            {% endif %}
+          </div>
+        </div>
+
+        {% if can_message %}
+        <div class="side-card msg-card">
+          <h3>{{ icon('message', size=18) }} Satıcıya Mesaj Gönder</h3>
+          <p class="hint">Sorularını doğrudan satıcıya ilet; yanıtlar Mesajlarım bölümüne düşer.</p>
+          <form method="post" action="{{ url_for('listings.send_message', listing_id=listing.id) }}">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <textarea class="input" name="body" rows="3" maxlength="1500" required minlength="5"
+                      placeholder="Merhaba, ilan hâlâ geçerli mi? Görmeye gelebilirim." aria-label="Mesajınız"></textarea>
+            <button class="btn btn-amber btn-block" type="submit">{{ icon('send', size=17) }} Mesajı Gönder</button>
+          </form>
+        </div>
+        {% elif not current_user %}
+        <div class="side-card msg-card">
+          <h3>{{ icon('message', size=18) }} Satıcıya Mesaj Gönder</h3>
+          <p class="hint">Mesaj göndermek ve telefon numarasını görmek için ücretsiz üye olun.</p>
+          <a class="btn btn-amber btn-block" href="{{ url_for('auth.login', next=request.path) }}">Giriş Yap</a>
+          <a class="btn btn-outline btn-block" href="{{ url_for('auth.register', next=request.path) }}">Ücretsiz Üye Ol</a>
+        </div>
+        {% endif %}
+
+        <div class="side-card safety">
+          <h3>{{ icon('shield-check', size=18) }} Güvenli Alışveriş İpuçları</h3>
+          <ul>
+            <li>Ödemeden önce ürünü mutlaka yerinde görün ve test edin.</li>
+            <li>Kapora, havale veya ön ödeme taleplerine karşı dikkatli olun.</li>
+            <li>Şüpheli ilanları “Şikayet Et” bağlantısıyla bize bildirin.</li>
+          </ul>
+          <a class="link-more" href="{{ url_for('main.help_page') }}#guvenli">Tüm ipuçlarını oku {{ icon('arrow-right', size=15) }}</a>
+        </div>
+
+        {% if current_user and not is_owner %}
+        <details class="report-box" id="sikayet">
+          <summary>{{ icon('flag', size=17) }} Bu ilanı şikayet et</summary>
+          <form method="post" action="{{ url_for('main.listing_report', listing_id=listing.id) }}">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <div class="field">
+              <label for="report-reason">Şikayet nedeni</label>
+              <select class="input" name="reason" id="report-reason" required>
+                <option value="">Seçiniz…</option>
+                {% for reason in report_reasons %}
+                <option value="{{ reason }}">{{ reason }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="field">
+              <label for="report-note">Açıklama <span class="muted">(isteğe bağlı)</span></label>
+              <textarea class="input" name="note" id="report-note" rows="3" maxlength="500" placeholder="İlanla ilgili şüphenizi kısaca anlatın…"></textarea>
+            </div>
+            <button class="btn btn-danger btn-sm btn-block" type="submit">{{ icon('flag', size=16) }} Şikayeti Gönder</button>
+          </form>
+        </details>
+        {% endif %}
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

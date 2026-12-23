@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}Ücretsiz Üye Ol — {{ site.name }}{% endblock %}
+{% block page_id %}register{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="container">
+    <div class="auth-card">
+      <aside class="auth-side">
+        <a class="logo logo-light" href="{{ url_for('main.home') }}">
+          <span class="logo-mark">{{ icon('tag', size=22) }}</span>
+          <span class="logo-text">{{ site.name }}</span>
+        </a>
+        <h2>Ücretsiz üye olun</h2>
+        <p>Saniyeler içinde hesabınızı oluşturun; ilan verin, favori ekleyin, satıcılarla mesajlaşın.</p>
+        <ul class="auth-benefits">
+          <li>{{ icon('check', size=17) }} İlan vermek tamamen ücretsiz</li>
+          <li>{{ icon('check', size=17) }} Favori listesi ve kayıtlı aramalar</li>
+          <li>{{ icon('check', size=17) }} Satıcılarla güvenli mesajlaşma</li>
+          <li>{{ icon('check', size=17) }} Dilediğinizde mağaza vitrini açma</li>
+        </ul>
+      </aside>
+
+      <div class="auth-form">
+        <h1>Üye Ol</h1>
+        <p class="auth-sub">Bilgilerinizi girerek ücretsiz hesabınızı oluşturun.</p>
+
+        <form method="post" action="{{ url_for('auth.register') }}" novalidate>
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+
+          <div class="field">
+            <label for="name">Ad soyad <span class="req">*</span></label>
+            <input class="input{{ ' is-invalid' if errors.name }}" type="text" id="name" name="name" autocomplete="name"
+                   maxlength="80" required placeholder="Örn. Ahmet Yılmaz" value="{{ form.name }}">
+            {% if errors.name %}<p class="field-error">{{ icon('alert', size=15) }} {{ errors.name }}</p>{% endif %}
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="email">E-posta adresi <span class="req">*</span></label>
+              <input class="input{{ ' is-invalid' if errors.email }}" type="email" id="email" name="email" autocomplete="email"
+                     maxlength="120" required placeholder="ornek@eposta.com" value="{{ form.email }}">
+              {% if errors.email %}<p class="field-error">{{ icon('alert', size=15) }} {{ errors.email }}</p>{% endif %}
+            </div>
+            <div class="field">
+              <label for="phone">Telefon <span class="muted">(isteğe bağlı)</span></label>
+              <input class="input{{ ' is-invalid' if errors.phone }}" type="tel" id="phone" name="phone" autocomplete="tel"
+                     maxlength="30" placeholder="05XX XXX XX XX" value="{{ form.phone }}">
+              {% if errors.phone %}<p class="field-error">{{ icon('alert', size=15) }} {{ errors.phone }}</p>{% endif %}
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="city_id">Şehir <span class="muted">(isteğe bağlı)</span></label>
+              <select class="input{{ ' is-invalid' if errors.city_id }}" id="city_id" name="city_id"
+                      data-district-target="#district_id" data-selected-district="{{ form.district_id }}">
+                <option value="">Şehir seçin…</option>
+                {% for c in cities %}
+                <option value="{{ c.id }}" {{ 'selected' if form.city_id|string == c.id|string }}>{{ c.name }}</option>
+                {% endfor %}
+              </select>
+              {% if errors.city_id %}<p class="field-error">{{ icon('alert', size=15) }} {{ errors.city_id }}</p>{% endif %}
+            </div>
+            <div class="field">
+              <label for="district_id">İlçe <span class="muted">(isteğe bağlı)</span></label>
+              <select class="input" id="district_id" name="district_id">
+                <option value="">İlçe seçin…</option>
+                {% set cid = form.city_id|int %}
+                {% for d in districts_map.get(cid, []) %}
+                <option value="{{ d.id }}" {{ 'selected' if form.district_id|string == d.id|string }}>{{ d.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="password">Şifre <span class="req">*</span></label>
+              <input class="input{{ ' is-invalid' if errors.password }}" type="password" id="password" name="password"
+                     autocomplete="new-password" minlength="6" required placeholder="En az 6 karakter">
+              {% if errors.password %}<p class="field-error">{{ icon('alert', size=15) }} {{ errors.password }}</p>{% else %}<p class="hint">En az 6 karakter olmalı.</p>{% endif %}
+            </div>
+            <div class="field">
+              <label for="password2">Şifre (tekrar) <span class="req">*</span></label>
+              <input class="input{{ ' is-invalid' if errors.password2 }}" type="password" id="password2" name="password2"
+                     autocomplete="new-password" minlength="6" required placeholder="Şifrenizi tekrar girin">
+              {% if errors.password2 %}<p class="field-error">{{ icon('alert', size=15) }} {{ errors.password2 }}</p>{% endif %}
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="check-line">
+              <input type="checkbox" name="terms" value="1" {{ 'checked' if form.get('terms') }} required>
+              <span><a href="{{ url_for('main.help_page') }}#uyelik" target="_blank" rel="noopener">Üyelik sözleşmesi</a> ve kişisel verilerin işlenmesine ilişkin aydınlatma metnini okudum, kabul ediyorum.</span>
+            </label>
+            {% if errors.terms %}<p class="field-error">{{ icon('alert', size=15) }} {{ errors.terms }}</p>{% endif %}
+          </div>
+
+          <button class="btn btn-amber btn-lg btn-block" type="submit">{{ icon('user', size=18) }} Ücretsiz Üye Ol</button>
+        </form>
+
+        <p class="auth-alt">Zaten üye misiniz? <a href="{{ url_for('auth.login', next=next_url) }}">Giriş yapın</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

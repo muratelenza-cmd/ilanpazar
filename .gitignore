@@ -1,0 +1,21 @@
+# Python / sanal ortam
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Yerel veritabanı, oturum anahtarı ve yüklenen görseller
+# (python run.py seed komutuyla yeniden üretilir)
+instance/
+app/static/uploads/
+
+# Ortam değişkenleri ve editör dosyaları
+.env
+.idea/
+.vscode/
+*.log
+Thumbs.db
+.DS_Store

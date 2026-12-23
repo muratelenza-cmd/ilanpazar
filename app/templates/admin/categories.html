@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}Kategori Yönetimi — Yönetim Paneli | {{ site.name }}{% endblock %}
+{% block main_class %}site-main admin-main{% endblock %}
+{% block page_id %}admin{% endblock %}
+
+{% block content %}
+<div class="container container-wide">
+  <div class="page-head page-head-row">
+    <div>
+      <span class="eyebrow">Yönetim</span>
+      <h1>Kategori Yönetimi</h1>
+      <p>Kategorileri yayına alın ya da yayından kaldırın; yeni alt kategori ekleyin.</p>
+    </div>
+  </div>
+
+  {% include "admin/_nav.html" %}
+
+  <section class="panel cat-add-panel">
+    <h2>{{ icon('plus', size=19) }} Yeni Kategori Ekle</h2>
+    <form class="cat-add-form" method="post" action="{{ url_for('admin.category_add') }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <div class="field">
+        <label for="parent_id">Üst kategori <span class="req">*</span></label>
+        <select class="input" id="parent_id" name="parent_id" required>
+          <option value="">Seçiniz…</option>
+          {% for p in parents %}
+          <option value="{{ p.id }}">{{ p.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="cat_name">Kategori adı <span class="req">*</span></label>
+        <input class="input" type="text" id="cat_name" name="name" maxlength="50" required placeholder="Örn. Drone & FPV">
+      </div>
+      <button class="btn btn-navy" type="submit">{{ icon('plus', size=17) }} Kategori Ekle</button>
+    </form>
+    <p class="hint">Yeni eklenen kategoriler ilan verme ekranında hemen görünür. Yeni kategorilere özel özellik (marka, model vb.) tanımı eklenmez; ilan formunda yalnızca başlık, açıklama, fiyat, konum ve fotoğraflar sorulur. Üst kategori olarak yalnızca alt kategorisi olan ya da hiç ilanı bulunmayan kategoriler seçilebilir.</p>
+  </section>
+
+  <div class="cat-admin-list">
+    {% for root in tree %}
+    <article class="cat-admin{{ ' is-passive' if not root.is_active }}">
+      <header class="cat-admin-head">
+        <div class="cat-admin-title">
+          <span class="icon-chip sm">{{ icon(root.icon or 'tag', size=18) }}</span>
+          <div>
+            <h2>{{ root.name }} {% if not root.is_active %}<span class="badge badge-passive">Yayında değil</span>{% endif %}</h2>
+            <span class="cat-admin-sub">/{{ root.slug }} · {{ counts.get(root.id, 0) }} ilan (alt kategoriler dâhil)</span>
+          </div>
+        </div>
+        <form method="post" action="{{ url_for('admin.category_toggle', cat_id=root.id) }}">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <button class="btn btn-sm {{ 'btn-success' if not root.is_active else 'btn-outline' }}" type="submit">
+            {{ icon('check' if not root.is_active else 'ban', size=15) }} {{ 'Yayına al' if not root.is_active else 'Yayından kaldır' }}
+          </button>
+        </form>
+      </header>
+      <div class="table-wrap table-flush">
+        <table class="table table-sm">
+          <thead>
+            <tr><th>Alt kategori</th><th>Kısa ad (slug)</th><th>Doğrudan ilan</th><th>Toplam ilan</th><th>Özellik</th><th>Durum</th><th></th></tr>
+          </thead>
+          <tbody>
+            {% for ch in root.children %}
+            <tr class="{{ 'row-passive' if not ch.is_active }}">
+              <td><strong>{{ ch.name }}</strong></td>
+              <td class="muted">/{{ ch.slug }}</td>
+              <td>{{ direct.get(ch.id, 0) }}</td>
+              <td>{{ counts.get(ch.id, 0) }}</td>
+              <td>{{ attr_counts.get(ch.id, 0) }}</td>
+              <td>
+                {% if ch.is_active %}<span class="badge badge-active">Yayında</span>
+                {% else %}<span class="badge badge-passive">Kapalı</span>{% endif %}
+              </td>
+              <td class="text-right">
+                <form method="post" action="{{ url_for('admin.category_toggle', cat_id=ch.id) }}">
+                  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                  <button class="btn btn-xs {{ 'btn-success' if not ch.is_active else 'btn-outline' }}" type="submit">
+                    {{ icon('check' if not ch.is_active else 'ban', size=13) }} {{ 'Yayına al' if not ch.is_active else 'Kapat' }}
+                  </button>
+                </form>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="muted">Bu kategorinin alt kategorisi yok.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
