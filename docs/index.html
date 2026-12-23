@@ -1,0 +1,1436 @@
+
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İlanPazar — Türkiye&#39;nin yeni ilan platformu</title>
+  <meta name="description" content="Vasıta, emlak, ikinci el alışveriş ve daha fazlası. Ücretsiz ilan ver, mağaza aç, milyonlarca alıcıya ulaş.">
+  <meta name="csrf-token" content="fhRK8RX6JbUJyOpuU4-xgvYhYYxd1C96n3Bx4eA9yCw">
+  <meta name="login-url" content="/giris">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 64 64&#x27;%3E%3Crect width=&#x27;64&#x27; height=&#x27;64&#x27; rx=&#x27;16&#x27; fill=&#x27;%23ffb703&#x27;/%3E%3Ctext x=&#x27;32&#x27; y=&#x27;46&#x27; font-size=&#x27;40&#x27; font-weight=&#x27;800&#x27; text-anchor=&#x27;middle&#x27; fill=&#x27;%2314213d&#x27; font-family=&#x27;Segoe UI,Arial&#x27;%3E%C4%B0%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="static/css/style.css">
+<link rel="stylesheet" href="./static/css/static.css">
+</head>
+<body data-page="home" data-logged-in="0">
+<a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+<header class="site-header">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-note"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4.5 6v6c0 4.6 3.2 7.8 7.5 9 4.3-1.2 7.5-4.4 7.5-9V6L12 3Z"/></svg> Türkiye&#39;nin yeni ilan platformu</span>
+      <nav class="topbar-links" aria-label="Hızlı bağlantılar">
+        <a href="yardim/">Yardım</a>
+        <a href="magaza/">Mağazalar</a>
+        
+      </nav>
+    </div>
+  </div>
+
+  <div class="header-main">
+    <div class="container header-inner">
+      <a class="logo" href="./" aria-label="İlanPazar ana sayfa">
+        <span class="logo-mark"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-7 7a1.4 1.4 0 0 1-2 0l-8-8.6Z"/><circle cx="8" cy="8" r="1.4"/></svg></span>
+        <span class="logo-text">İlanPazar</span>
+      </a>
+
+      <form class="header-search" action="ara.html" method="get" role="search">
+        <svg class="icon hs-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+        <input type="search" name="q" maxlength="100" placeholder="Ne arıyorsun? Örn. otomobil, daire, telefon"
+               aria-label="İlan ara" value="">
+        <button class="btn btn-amber" type="submit">Ara</button>
+      </form>
+
+      <div class="header-actions">
+        <a class="btn btn-amber header-cta" href="ilan-ver/"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>İlan Ver</span></a>
+        
+        
+        <a class="btn btn-ghost header-login" href="giris.html">Giriş Yap</a>
+        <a class="btn btn-navy header-register" href="kayit.html">Üye Ol</a>
+        
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar" aria-label="Kategoriler">
+    <div class="container nav-inner">
+      <details class="mega-wrap">
+        <summary class="mega-btn"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg> <span>Tüm Kategoriler</span> <svg class="icon chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="mega-panel">
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="ara.html?cat=1">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16v-5l2-4.5A2 2 0 0 1 7.8 5h8.4a2 2 0 0 1 1.8 1.5L20 11v5h-2M6 16H4"/><path d="M6 16h12"/><circle cx="7" cy="16.5" r="1.6"/><circle cx="17" cy="16.5" r="1.6"/></svg></span>
+              <span>Vasıta</span>
+            </a>
+            <ul>
+              
+              <li><a href="ara.html?cat=2">Otomobil</a></li>
+              
+              <li><a href="ara.html?cat=3">SUV &amp; Arazi Aracı</a></li>
+              
+              <li><a href="ara.html?cat=4">Ticari Araç</a></li>
+              
+              <li><a href="ara.html?cat=5">Motosiklet</a></li>
+              
+              <li><a href="ara.html?cat=6">Klasik Araç</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="ara.html?cat=7">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span>
+              <span>Emlak</span>
+            </a>
+            <ul>
+              
+              <li><a href="ara.html?cat=8">Konut</a></li>
+              
+              <li><a href="ara.html?cat=13">İş Yeri</a></li>
+              
+              <li><a href="ara.html?cat=17">Arsa</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="ara.html?cat=21">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+              <span>İkinci El &amp; Sıfır</span>
+            </a>
+            <ul>
+              
+              <li><a href="ara.html?cat=22">Cep Telefonu</a></li>
+              
+              <li><a href="ara.html?cat=25">Bilgisayar &amp; Elektronik</a></li>
+              
+              <li><a href="ara.html?cat=30">Ev &amp; Yaşam</a></li>
+              
+              <li><a href="ara.html?cat=33">Giyim &amp; Aksesuar</a></li>
+              
+              <li><a href="ara.html?cat=37">Hobi &amp; Oyuncak</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="ara.html?cat=41">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg></span>
+              <span>Yedek Parça &amp; Aksesuar</span>
+            </a>
+            <ul>
+              
+              <li><a href="ara.html?cat=42">Otomotiv Ekipmanları</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="ara.html?cat=46">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="16" r="3.2"/><circle cx="18" cy="17.5" r="2.2"/><path d="M10.2 16h5.6M4 12V7h5l1.6 5M13 12l1.2-5H19v7"/></svg></span>
+              <span>İş Makineleri &amp; Sanayi</span>
+            </a>
+            <ul>
+              
+              <li><a href="ara.html?cat=47">İş Makineleri</a></li>
+              
+              <li><a href="ara.html?cat=48">Tarım Makineleri</a></li>
+              
+              <li><a href="ara.html?cat=49">Sanayi &amp; Üretim</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="ara.html?cat=50">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6.5" r="1.8"/><circle cx="15.5" cy="7.5" r="1.8"/><circle cx="18.5" cy="11.5" r="1.8"/><path d="M8 17.5c0-2.4 2-4.5 4.3-4.5s4.2 2.1 4.2 4.5c0 1.6-1.2 2.5-2.6 2.5-.8 0-1.2-.4-1.8-.4s-1 .4-1.8.4C9 20 8 19.1 8 17.5Z"/></svg></span>
+              <span>Hayvanlar Alemi</span>
+            </a>
+            <ul>
+              
+              <li><a href="ara.html?cat=51">Evcil Hayvanlar</a></li>
+              
+              <li><a href="ara.html?cat=56">Çiftlik Hayvanları</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="ara.html?cat=60">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3 12.5h18"/></svg></span>
+              <span>İş İlanları</span>
+            </a>
+            <ul>
+              
+              <li><a href="ara.html?cat=61">Satış &amp; Pazarlama</a></li>
+              
+              <li><a href="ara.html?cat=62">Eğitim &amp; Öğretmenlik</a></li>
+              
+              <li><a href="ara.html?cat=63">Bilişim &amp; Yazılım</a></li>
+              
+              <li><a href="ara.html?cat=64">Sağlık</a></li>
+              
+              <li><a href="ara.html?cat=65">Turizm &amp; Otelcilik</a></li>
+              
+              <li><a href="ara.html?cat=66">Lojistik &amp; Depo</a></li>
+              
+              <li><a href="ara.html?cat=67">İnşaat &amp; Teknik</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="ara.html?cat=68">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg></span>
+              <span>Özel Ders</span>
+            </a>
+            <ul>
+              
+              <li><a href="ara.html?cat=69">İlköğretim &amp; LGS</a></li>
+              
+              <li><a href="ara.html?cat=70">YKS &amp; Üniversite</a></li>
+              
+              <li><a href="ara.html?cat=71">Yabancı Dil</a></li>
+              
+              <li><a href="ara.html?cat=72">Yazılım &amp; Tasarım</a></li>
+              
+              <li><a href="ara.html?cat=73">Müzik</a></li>
+              
+              <li><a href="ara.html?cat=74">Spor &amp; Sanat</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="ara.html?cat=75">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M5 12H2.8c.5 4.6 4.2 8 9.2 8s8.7-3.4 9.2-8H19M8 10h8"/></svg></span>
+              <span>Deniz Araçları</span>
+            </a>
+            <ul>
+              
+              <li><a href="ara.html?cat=76">Yat</a></li>
+              
+              <li><a href="ara.html?cat=77">Tekne</a></li>
+              
+              <li><a href="ara.html?cat=78">Jet Ski &amp; Su Sporları</a></li>
+              
+              
+            </ul>
+          </div>
+          
+        </div>
+      </details>
+      <div class="nav-links">
+        
+        <a class="nav-link" href="ara.html?cat=1">Vasıta</a>
+        
+        <a class="nav-link" href="ara.html?cat=7">Emlak</a>
+        
+        <a class="nav-link" href="ara.html?cat=21">İkinci El &amp; Sıfır</a>
+        
+        <a class="nav-link" href="ara.html?cat=41">Yedek Parça &amp; Aksesuar</a>
+        
+        <a class="nav-link" href="ara.html?cat=46">İş Makineleri &amp; Sanayi</a>
+        
+        <a class="nav-link" href="ara.html?cat=50">Hayvanlar Alemi</a>
+        
+        <a class="nav-link" href="ara.html?cat=60">İş İlanları</a>
+        
+        <a class="nav-link" href="ara.html?cat=68">Özel Ders</a>
+        
+        <a class="nav-link" href="ara.html?cat=75">Deniz Araçları</a>
+        
+      </div>
+      <a class="nav-mobile-search" href="ara.html" aria-label="Ara"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg></a>
+    </div>
+  </nav>
+</header>
+
+<main class="site-main" id="icerik">
+  
+  
+  
+  
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow-pill"><span class="pulse"></span> Türkiye&#39;nin yeni ilan platformu</span>
+      <h1>Aradığın her şey, <span>tek platformda</span></h1>
+      <p class="hero-lead">Vasıta, emlak, elektronik, ev eşyası ve daha fazlası… İhtiyacın olanı binlerce ilan arasından saniyeler içinde bul ya da kendi ilanını ücretsiz yayınla.</p>
+
+      <form class="hero-search" action="ara.html" method="get" role="search">
+        <div class="hs-field hs-q">
+          <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+          <input type="search" name="q" maxlength="100" placeholder="Kelime, marka ya da model ara…" aria-label="Kelime ile ara">
+        </div>
+        <div class="hs-field hs-cat">
+          <svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+          <select name="cat" aria-label="Kategori">
+            <option value="">Tüm Kategoriler</option>
+            
+            <option value="1">Vasıta</option>
+            
+            <option value="7">Emlak</option>
+            
+            <option value="21">İkinci El &amp; Sıfır</option>
+            
+            <option value="41">Yedek Parça &amp; Aksesuar</option>
+            
+            <option value="46">İş Makineleri &amp; Sanayi</option>
+            
+            <option value="50">Hayvanlar Alemi</option>
+            
+            <option value="60">İş İlanları</option>
+            
+            <option value="68">Özel Ders</option>
+            
+            <option value="75">Deniz Araçları</option>
+            
+          </select>
+        </div>
+        <div class="hs-field hs-city">
+          <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg>
+          <select name="city" aria-label="Şehir">
+            <option value="">Tüm Türkiye</option>
+            
+            <option value="1">Adana</option>
+            
+            <option value="2">Adıyaman</option>
+            
+            <option value="3">Afyonkarahisar</option>
+            
+            <option value="68">Aksaray</option>
+            
+            <option value="5">Amasya</option>
+            
+            <option value="6">Ankara</option>
+            
+            <option value="7">Antalya</option>
+            
+            <option value="75">Ardahan</option>
+            
+            <option value="8">Artvin</option>
+            
+            <option value="9">Aydın</option>
+            
+            <option value="4">Ağrı</option>
+            
+            <option value="10">Balıkesir</option>
+            
+            <option value="74">Bartın</option>
+            
+            <option value="72">Batman</option>
+            
+            <option value="69">Bayburt</option>
+            
+            <option value="11">Bilecik</option>
+            
+            <option value="12">Bingöl</option>
+            
+            <option value="13">Bitlis</option>
+            
+            <option value="14">Bolu</option>
+            
+            <option value="15">Burdur</option>
+            
+            <option value="16">Bursa</option>
+            
+            <option value="20">Denizli</option>
+            
+            <option value="21">Diyarbakır</option>
+            
+            <option value="81">Düzce</option>
+            
+            <option value="22">Edirne</option>
+            
+            <option value="23">Elazığ</option>
+            
+            <option value="24">Erzincan</option>
+            
+            <option value="25">Erzurum</option>
+            
+            <option value="26">Eskişehir</option>
+            
+            <option value="27">Gaziantep</option>
+            
+            <option value="28">Giresun</option>
+            
+            <option value="29">Gümüşhane</option>
+            
+            <option value="30">Hakkâri</option>
+            
+            <option value="31">Hatay</option>
+            
+            <option value="32">Isparta</option>
+            
+            <option value="76">Iğdır</option>
+            
+            <option value="46">Kahramanmaraş</option>
+            
+            <option value="78">Karabük</option>
+            
+            <option value="70">Karaman</option>
+            
+            <option value="36">Kars</option>
+            
+            <option value="37">Kastamonu</option>
+            
+            <option value="38">Kayseri</option>
+            
+            <option value="79">Kilis</option>
+            
+            <option value="41">Kocaeli</option>
+            
+            <option value="42">Konya</option>
+            
+            <option value="43">Kütahya</option>
+            
+            <option value="39">Kırklareli</option>
+            
+            <option value="71">Kırıkkale</option>
+            
+            <option value="40">Kırşehir</option>
+            
+            <option value="44">Malatya</option>
+            
+            <option value="45">Manisa</option>
+            
+            <option value="47">Mardin</option>
+            
+            <option value="33">Mersin</option>
+            
+            <option value="48">Muğla</option>
+            
+            <option value="49">Muş</option>
+            
+            <option value="50">Nevşehir</option>
+            
+            <option value="51">Niğde</option>
+            
+            <option value="52">Ordu</option>
+            
+            <option value="80">Osmaniye</option>
+            
+            <option value="53">Rize</option>
+            
+            <option value="54">Sakarya</option>
+            
+            <option value="55">Samsun</option>
+            
+            <option value="56">Siirt</option>
+            
+            <option value="57">Sinop</option>
+            
+            <option value="58">Sivas</option>
+            
+            <option value="59">Tekirdağ</option>
+            
+            <option value="60">Tokat</option>
+            
+            <option value="61">Trabzon</option>
+            
+            <option value="62">Tunceli</option>
+            
+            <option value="64">Uşak</option>
+            
+            <option value="65">Van</option>
+            
+            <option value="77">Yalova</option>
+            
+            <option value="66">Yozgat</option>
+            
+            <option value="67">Zonguldak</option>
+            
+            <option value="17">Çanakkale</option>
+            
+            <option value="18">Çankırı</option>
+            
+            <option value="19">Çorum</option>
+            
+            <option value="34">İstanbul</option>
+            
+            <option value="35">İzmir</option>
+            
+            <option value="63">Şanlıurfa</option>
+            
+            <option value="73">Şırnak</option>
+            
+          </select>
+        </div>
+        <button class="btn btn-amber btn-lg hero-search-btn" type="submit"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg> Ara</button>
+      </form>
+
+      <div class="hero-quick">
+        <span>Popüler:</span>
+        <a href="ara.html?q=otomobil">Otomobil</a>
+        <a href="ara.html?q=sat%C4%B1l%C4%B1k+daire">Satılık daire</a>
+        <a href="ara.html?q=iphone">iPhone</a>
+        <a href="ara.html?q=bisiklet">Bisiklet</a>
+        <a href="ara.html?q=i%C5%9F+makinesi">İş makinesi</a>
+      </div>
+
+      <div class="hero-stats">
+        <div><strong>92<span class="plus">+</span></strong><span>aktif ilan</span></div>
+        <div><strong>4</strong><span>mağaza vitrini</span></div>
+        <div><strong>10</strong><span>şehirde ilan</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      
+      
+      <a class="hero-card" href="ilan/1/">
+        <div class="hero-card-img">
+          
+          <img src="static/uploads/l_seed0000.jpg" alt="2021 BMW 320i M Sport — Hatasız, Boyasız, Takasa Uygun" width="1200" height="900">
+          
+          <span class="card-badges">
+            <span class="badge badge-featured"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 18h16M4.5 15.5 3 7.5l5 3.5 4-6 4 6 5-3.5-1.5 8H4.5Z"/></svg> Vitrin</span>
+            
+          </span>
+        </div>
+        <div class="hero-card-body">
+          <div class="card-cat">Otomobil</div>
+          <strong>2021 BMW 320i M Sport — Hatasız, Boyasız, Takasa Uygun</strong>
+          <div class="hero-card-foot">
+            <span class="card-price">2.485.000 TL</span>
+            <span class="hero-card-loc"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg> İstanbul</span>
+          </div>
+        </div>
+      </a>
+      <div class="hero-float hero-float-1"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4.5 6v6c0 4.6 3.2 7.8 7.5 9 4.3-1.2 7.5-4.4 7.5-9V6L12 3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg> <span><strong>Güvenli alışveriş</strong> ipuçlarıyla</span></div>
+      <div class="hero-float hero-float-2"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/></svg> <span><strong>Ücretsiz ilan</strong> dakikalar içinde</span></div>
+      
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Kategoriler</span>
+        <h2 class="section-title">Popüler kategoriler</h2>
+      </div>
+      <a class="link-more" href="ara.html">Tüm ilanları gör <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="cat-grid">
+      
+      <article class="cat-tile">
+        <div class="cat-tile-head">
+          <span class="icon-chip"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16v-5l2-4.5A2 2 0 0 1 7.8 5h8.4a2 2 0 0 1 1.8 1.5L20 11v5h-2M6 16H4"/><path d="M6 16h12"/><circle cx="7" cy="16.5" r="1.6"/><circle cx="17" cy="16.5" r="1.6"/></svg></span>
+          <div>
+            <h3><a href="ara.html?cat=1">Vasıta</a></h3>
+            <span class="cat-count">20 ilan</span>
+          </div>
+        </div>
+        <div class="cat-links">
+          
+          <a class="cat-link" href="ara.html?cat=2">Otomobil <em>9</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=3">SUV &amp; Arazi Aracı <em>3</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=4">Ticari Araç <em>2</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=5">Motosiklet <em>5</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=6">Klasik Araç <em>1</em></a>
+          
+          
+        </div>
+      </article>
+      
+      <article class="cat-tile">
+        <div class="cat-tile-head">
+          <span class="icon-chip"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span>
+          <div>
+            <h3><a href="ara.html?cat=7">Emlak</a></h3>
+            <span class="cat-count">19 ilan</span>
+          </div>
+        </div>
+        <div class="cat-links">
+          
+          <a class="cat-link" href="ara.html?cat=8">Konut <em>12</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=13">İş Yeri <em>4</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=17">Arsa <em>3</em></a>
+          
+          
+        </div>
+      </article>
+      
+      <article class="cat-tile">
+        <div class="cat-tile-head">
+          <span class="icon-chip"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+          <div>
+            <h3><a href="ara.html?cat=21">İkinci El &amp; Sıfır</a></h3>
+            <span class="cat-count">23 ilan</span>
+          </div>
+        </div>
+        <div class="cat-links">
+          
+          <a class="cat-link" href="ara.html?cat=22">Cep Telefonu <em>6</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=25">Bilgisayar &amp; Elektronik <em>7</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=30">Ev &amp; Yaşam <em>4</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=33">Giyim &amp; Aksesuar <em>3</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=37">Hobi &amp; Oyuncak <em>3</em></a>
+          
+          
+        </div>
+      </article>
+      
+      <article class="cat-tile">
+        <div class="cat-tile-head">
+          <span class="icon-chip"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg></span>
+          <div>
+            <h3><a href="ara.html?cat=41">Yedek Parça &amp; Aksesuar</a></h3>
+            <span class="cat-count">3 ilan</span>
+          </div>
+        </div>
+        <div class="cat-links">
+          
+          <a class="cat-link" href="ara.html?cat=42">Otomotiv Ekipmanları <em>3</em></a>
+          
+          
+        </div>
+      </article>
+      
+      <article class="cat-tile">
+        <div class="cat-tile-head">
+          <span class="icon-chip"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="16" r="3.2"/><circle cx="18" cy="17.5" r="2.2"/><path d="M10.2 16h5.6M4 12V7h5l1.6 5M13 12l1.2-5H19v7"/></svg></span>
+          <div>
+            <h3><a href="ara.html?cat=46">İş Makineleri &amp; Sanayi</a></h3>
+            <span class="cat-count">4 ilan</span>
+          </div>
+        </div>
+        <div class="cat-links">
+          
+          <a class="cat-link" href="ara.html?cat=47">İş Makineleri <em>2</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=48">Tarım Makineleri <em>1</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=49">Sanayi &amp; Üretim <em>1</em></a>
+          
+          
+        </div>
+      </article>
+      
+      <article class="cat-tile">
+        <div class="cat-tile-head">
+          <span class="icon-chip"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6.5" r="1.8"/><circle cx="15.5" cy="7.5" r="1.8"/><circle cx="18.5" cy="11.5" r="1.8"/><path d="M8 17.5c0-2.4 2-4.5 4.3-4.5s4.2 2.1 4.2 4.5c0 1.6-1.2 2.5-2.6 2.5-.8 0-1.2-.4-1.8-.4s-1 .4-1.8.4C9 20 8 19.1 8 17.5Z"/></svg></span>
+          <div>
+            <h3><a href="ara.html?cat=50">Hayvanlar Alemi</a></h3>
+            <span class="cat-count">7 ilan</span>
+          </div>
+        </div>
+        <div class="cat-links">
+          
+          <a class="cat-link" href="ara.html?cat=51">Evcil Hayvanlar <em>5</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=56">Çiftlik Hayvanları <em>2</em></a>
+          
+          
+        </div>
+      </article>
+      
+      <article class="cat-tile">
+        <div class="cat-tile-head">
+          <span class="icon-chip"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3 12.5h18"/></svg></span>
+          <div>
+            <h3><a href="ara.html?cat=60">İş İlanları</a></h3>
+            <span class="cat-count">7 ilan</span>
+          </div>
+        </div>
+        <div class="cat-links">
+          
+          <a class="cat-link" href="ara.html?cat=61">Satış &amp; Pazarlama <em>1</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=62">Eğitim &amp; Öğretmenlik <em>1</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=63">Bilişim &amp; Yazılım <em>2</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=64">Sağlık</a>
+          
+          <a class="cat-link" href="ara.html?cat=65">Turizm &amp; Otelcilik <em>1</em></a>
+          
+          
+          <a class="cat-link cat-link-more" href="ara.html?cat=60">+2 kategori</a>
+          
+        </div>
+      </article>
+      
+      <article class="cat-tile">
+        <div class="cat-tile-head">
+          <span class="icon-chip"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg></span>
+          <div>
+            <h3><a href="ara.html?cat=68">Özel Ders</a></h3>
+            <span class="cat-count">5 ilan</span>
+          </div>
+        </div>
+        <div class="cat-links">
+          
+          <a class="cat-link" href="ara.html?cat=69">İlköğretim &amp; LGS <em>1</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=70">YKS &amp; Üniversite <em>1</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=71">Yabancı Dil <em>1</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=72">Yazılım &amp; Tasarım <em>1</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=73">Müzik <em>1</em></a>
+          
+          
+          <a class="cat-link cat-link-more" href="ara.html?cat=68">+1 kategori</a>
+          
+        </div>
+      </article>
+      
+      <article class="cat-tile">
+        <div class="cat-tile-head">
+          <span class="icon-chip"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M5 12H2.8c.5 4.6 4.2 8 9.2 8s8.7-3.4 9.2-8H19M8 10h8"/></svg></span>
+          <div>
+            <h3><a href="ara.html?cat=75">Deniz Araçları</a></h3>
+            <span class="cat-count">4 ilan</span>
+          </div>
+        </div>
+        <div class="cat-links">
+          
+          <a class="cat-link" href="ara.html?cat=76">Yat <em>1</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=77">Tekne <em>2</em></a>
+          
+          <a class="cat-link" href="ara.html?cat=78">Jet Ski &amp; Su Sporları <em>1</em></a>
+          
+          
+        </div>
+      </article>
+      
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Öne çıkanlar</span>
+        <h2 class="section-title">Vitrin ilanları</h2>
+      </div>
+      <a class="link-more" href="ara.html">Tümünü gör <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+    </div>
+    
+    <div class="grid grid-4">
+      
+      
+<article class="card listing-card" data-listing="1">
+  <a class="card-media" href="ilan/1/" aria-label="2021 BMW 320i M Sport — Hatasız, Boyasız, Takasa Uygun">
+    
+    <img src="static/uploads/t_seed0000.jpg" alt="2021 BMW 320i M Sport — Hatasız, Boyasız, Takasa Uygun" loading="lazy" width="480" height="360">
+    
+    <span class="card-badges">
+      <span class="badge badge-featured"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 18h16M4.5 15.5 3 7.5l5 3.5 4-6 4 6 5-3.5-1.5 8H4.5Z"/></svg> Vitrin</span>
+      
+      
+    </span>
+  </a>
+  <button type="button" class="fav-btn" data-fav="1"
+          aria-pressed="false" aria-label="Favorilere ekle veya çıkar" title="Favorilere ekle">
+    <span class="fav-off"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+    <span class="fav-on"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+  </button>
+  <div class="card-body">
+    <div class="card-cat">Otomobil</div>
+    <h3 class="card-title"><a href="ilan/1/">2021 BMW 320i M Sport — Hatasız, Boyasız, Takasa Uygun</a></h3>
+    <div class="card-loc"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span>İstanbul · Ümraniye</span></div>
+    <div class="card-foot">
+      <span class="card-price">2.485.000 TL</span>
+      <span class="card-time"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 5 saat önce</span>
+    </div>
+  </div>
+</article>
+
+      
+      
+<article class="card listing-card" data-listing="40">
+  <a class="card-media" href="ilan/40/" aria-label="iPhone 15 Pro Max 256 GB — Kutulu, Garantili">
+    
+    <img src="static/uploads/t_seed0390.jpg" alt="iPhone 15 Pro Max 256 GB — Kutulu, Garantili" loading="lazy" width="480" height="360">
+    
+    <span class="card-badges">
+      <span class="badge badge-featured"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 18h16M4.5 15.5 3 7.5l5 3.5 4-6 4 6 5-3.5-1.5 8H4.5Z"/></svg> Vitrin</span>
+      
+      
+    </span>
+  </a>
+  <button type="button" class="fav-btn" data-fav="40"
+          aria-pressed="false" aria-label="Favorilere ekle veya çıkar" title="Favorilere ekle">
+    <span class="fav-off"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+    <span class="fav-on"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+  </button>
+  <div class="card-body">
+    <div class="card-cat">Akıllı Telefon</div>
+    <h3 class="card-title"><a href="ilan/40/">iPhone 15 Pro Max 256 GB — Kutulu, Garantili</a></h3>
+    <div class="card-loc"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span>Ankara · Çankaya</span></div>
+    <div class="card-foot">
+      <span class="card-price">62.500 TL</span>
+      <span class="card-time"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 6 saat önce</span>
+    </div>
+  </div>
+</article>
+
+      
+      
+<article class="card listing-card" data-listing="15">
+  <a class="card-media" href="ilan/15/" aria-label="2023 Honda PCX 125 — Sıfır Ayarında, Garantili">
+    
+    <img src="static/uploads/t_seed0140.jpg" alt="2023 Honda PCX 125 — Sıfır Ayarında, Garantili" loading="lazy" width="480" height="360">
+    
+    <span class="card-badges">
+      <span class="badge badge-featured"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 18h16M4.5 15.5 3 7.5l5 3.5 4-6 4 6 5-3.5-1.5 8H4.5Z"/></svg> Vitrin</span>
+      
+      
+    </span>
+  </a>
+  <button type="button" class="fav-btn" data-fav="15"
+          aria-pressed="false" aria-label="Favorilere ekle veya çıkar" title="Favorilere ekle">
+    <span class="fav-off"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+    <span class="fav-on"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+  </button>
+  <div class="card-body">
+    <div class="card-cat">Motosiklet</div>
+    <h3 class="card-title"><a href="ilan/15/">2023 Honda PCX 125 — Sıfır Ayarında, Garantili</a></h3>
+    <div class="card-loc"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span>İzmir · Bornova</span></div>
+    <div class="card-foot">
+      <span class="card-price">178.500 TL</span>
+      <span class="card-time"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 8 saat önce</span>
+    </div>
+  </div>
+</article>
+
+      
+      
+<article class="card listing-card" data-listing="46">
+  <a class="card-media" href="ilan/46/" aria-label="MacBook Air M2 13&#34; 16 GB / 512 GB SSD — Kutulu">
+    
+    <img src="static/uploads/t_seed0450.jpg" alt="MacBook Air M2 13&#34; 16 GB / 512 GB SSD — Kutulu" loading="lazy" width="480" height="360">
+    
+    <span class="card-badges">
+      <span class="badge badge-featured"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 18h16M4.5 15.5 3 7.5l5 3.5 4-6 4 6 5-3.5-1.5 8H4.5Z"/></svg> Vitrin</span>
+      
+      
+    </span>
+  </a>
+  <button type="button" class="fav-btn" data-fav="46"
+          aria-pressed="false" aria-label="Favorilere ekle veya çıkar" title="Favorilere ekle">
+    <span class="fav-off"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+    <span class="fav-on"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+  </button>
+  <div class="card-body">
+    <div class="card-cat">Dizüstü Bilgisayar</div>
+    <h3 class="card-title"><a href="ilan/46/">MacBook Air M2 13&#34; 16 GB / 512 GB SSD — Kutulu</a></h3>
+    <div class="card-loc"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span>Ankara · Çankaya</span></div>
+    <div class="card-foot">
+      <span class="card-price">44.900 TL</span>
+      <span class="card-time"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 16 saat önce</span>
+    </div>
+  </div>
+</article>
+
+      
+      
+<article class="card listing-card" data-listing="11">
+  <a class="card-media" href="ilan/11/" aria-label="2021 Volvo XC60 B4 Inscription — Hibrit, 4x4">
+    
+    <img src="static/uploads/t_seed0100.jpg" alt="2021 Volvo XC60 B4 Inscription — Hibrit, 4x4" loading="lazy" width="480" height="360">
+    
+    <span class="card-badges">
+      <span class="badge badge-featured"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 18h16M4.5 15.5 3 7.5l5 3.5 4-6 4 6 5-3.5-1.5 8H4.5Z"/></svg> Vitrin</span>
+      
+      
+    </span>
+  </a>
+  <button type="button" class="fav-btn" data-fav="11"
+          aria-pressed="false" aria-label="Favorilere ekle veya çıkar" title="Favorilere ekle">
+    <span class="fav-off"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+    <span class="fav-on"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+  </button>
+  <div class="card-body">
+    <div class="card-cat">SUV &amp; Arazi Aracı</div>
+    <h3 class="card-title"><a href="ilan/11/">2021 Volvo XC60 B4 Inscription — Hibrit, 4x4</a></h3>
+    <div class="card-loc"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span>İstanbul · Ümraniye</span></div>
+    <div class="card-foot">
+      <span class="card-price">2.750.000 TL</span>
+      <span class="card-time"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 18 saat önce</span>
+    </div>
+  </div>
+</article>
+
+      
+      
+<article class="card listing-card" data-listing="66">
+  <a class="card-media" href="ilan/66/" aria-label="2018 Hidromek 102S Ekskavatör — Bakımlı, 6.850 Saat">
+    
+    <img src="static/uploads/t_seed0650.jpg" alt="2018 Hidromek 102S Ekskavatör — Bakımlı, 6.850 Saat" loading="lazy" width="480" height="360">
+    
+    <span class="card-badges">
+      <span class="badge badge-featured"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 18h16M4.5 15.5 3 7.5l5 3.5 4-6 4 6 5-3.5-1.5 8H4.5Z"/></svg> Vitrin</span>
+      
+      
+    </span>
+  </a>
+  <button type="button" class="fav-btn" data-fav="66"
+          aria-pressed="false" aria-label="Favorilere ekle veya çıkar" title="Favorilere ekle">
+    <span class="fav-off"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+    <span class="fav-on"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+  </button>
+  <div class="card-body">
+    <div class="card-cat">İş Makineleri</div>
+    <h3 class="card-title"><a href="ilan/66/">2018 Hidromek 102S Ekskavatör — Bakımlı, 6.850 Saat</a></h3>
+    <div class="card-loc"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span>Adana · Çukurova</span></div>
+    <div class="card-foot">
+      <span class="card-price">2.450.000 TL</span>
+      <span class="card-time"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 1 gün önce</span>
+    </div>
+  </div>
+</article>
+
+      
+      
+<article class="card listing-card" data-listing="21">
+  <a class="card-media" href="ilan/21/" aria-label="Ataşehir&#39;de Site İçinde 3+1 Lüks Daire — Açık Mutfak">
+    
+    <img src="static/uploads/t_seed0200.jpg" alt="Ataşehir&#39;de Site İçinde 3+1 Lüks Daire — Açık Mutfak" loading="lazy" width="480" height="360">
+    
+    <span class="card-badges">
+      <span class="badge badge-featured"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 18h16M4.5 15.5 3 7.5l5 3.5 4-6 4 6 5-3.5-1.5 8H4.5Z"/></svg> Vitrin</span>
+      
+      
+    </span>
+  </a>
+  <button type="button" class="fav-btn" data-fav="21"
+          aria-pressed="false" aria-label="Favorilere ekle veya çıkar" title="Favorilere ekle">
+    <span class="fav-off"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+    <span class="fav-on"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+  </button>
+  <div class="card-body">
+    <div class="card-cat">Satılık Daire</div>
+    <h3 class="card-title"><a href="ilan/21/">Ataşehir&#39;de Site İçinde 3+1 Lüks Daire — Açık Mutfak</a></h3>
+    <div class="card-loc"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span>İstanbul · Ataşehir</span></div>
+    <div class="card-foot">
+      <span class="card-price">6.850.000 TL</span>
+      <span class="card-time"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 22 saat önce</span>
+    </div>
+  </div>
+</article>
+
+      
+      
+<article class="card listing-card" data-listing="78">
+  <a class="card-media" href="ilan/78/" aria-label="Kıdemli Backend Geliştirici (Python) — Hibrit Çalışma">
+    
+    <img src="static/uploads/t_seed0770.jpg" alt="Kıdemli Backend Geliştirici (Python) — Hibrit Çalışma" loading="lazy" width="480" height="360">
+    
+    <span class="card-badges">
+      <span class="badge badge-featured"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 18h16M4.5 15.5 3 7.5l5 3.5 4-6 4 6 5-3.5-1.5 8H4.5Z"/></svg> Vitrin</span>
+      
+      
+    </span>
+  </a>
+  <button type="button" class="fav-btn" data-fav="78"
+          aria-pressed="false" aria-label="Favorilere ekle veya çıkar" title="Favorilere ekle">
+    <span class="fav-off"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+    <span class="fav-on"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+  </button>
+  <div class="card-body">
+    <div class="card-cat">Bilişim &amp; Yazılım</div>
+    <h3 class="card-title"><a href="ilan/78/">Kıdemli Backend Geliştirici (Python) — Hibrit Çalışma</a></h3>
+    <div class="card-loc"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span>Ankara · Çankaya</span></div>
+    <div class="card-foot">
+      <span class="card-price">95.000 TL</span>
+      <span class="card-time"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 1 gün önce</span>
+    </div>
+  </div>
+</article>
+
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container two-col">
+    <div class="panel panel-flush">
+      <div class="panel-head">
+        <h2><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 2 5 13.5h6l-1 8.5 9-12h-6.2l.7-8Z"/></svg> Acil İlanlar</h2>
+        <a class="link-more" href="ara.html">Tümünü gör <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+      </div>
+      
+      <div class="urgent-list">
+        
+        <a class="mini-card" href="ilan/43/">
+          <span class="mini-card-img">
+            <img src="static/uploads/t_seed0420.jpg" alt="iPhone 13 128 GB — Pil %89, Faturalı" loading="lazy" width="480" height="360">
+            <span class="badge badge-urgent"><svg class="icon " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 2 5 13.5h6l-1 8.5 9-12h-6.2l.7-8Z"/></svg> Acil</span>
+          </span>
+          <span class="mini-card-body">
+            <span class="mini-card-cat">Akıllı Telefon</span>
+            <strong>iPhone 13 128 GB — Pil %89, Faturalı</strong>
+            <span class="mini-card-meta"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg> İstanbul · Kadıköy <i>•</i> 3 saat önce</span>
+            <span class="mini-card-price">24.500 TL</span>
+          </span>
+          <span class="mini-card-arrow"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
+        </a>
+        
+        <a class="mini-card" href="ilan/51/">
+          <span class="mini-card-img">
+            <img src="static/uploads/t_seed0500.jpg" alt="PlayStation 5 Slim Digital + 2 Kol — Kutulu" loading="lazy" width="480" height="360">
+            <span class="badge badge-urgent"><svg class="icon " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 2 5 13.5h6l-1 8.5 9-12h-6.2l.7-8Z"/></svg> Acil</span>
+          </span>
+          <span class="mini-card-body">
+            <span class="mini-card-cat">Oyun Konsolu</span>
+            <strong>PlayStation 5 Slim Digital + 2 Kol — Kutulu</strong>
+            <span class="mini-card-meta"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg> İstanbul · Beşiktaş <i>•</i> 9 saat önce</span>
+            <span class="mini-card-price">19.750 TL</span>
+          </span>
+          <span class="mini-card-arrow"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
+        </a>
+        
+        <a class="mini-card" href="ilan/92/">
+          <span class="mini-card-img">
+            <img src="static/uploads/t_seed0910.jpg" alt="2018 Sea-Doo RXT-X 300 Jet Ski — 110 Saat" loading="lazy" width="480" height="360">
+            <span class="badge badge-urgent"><svg class="icon " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 2 5 13.5h6l-1 8.5 9-12h-6.2l.7-8Z"/></svg> Acil</span>
+          </span>
+          <span class="mini-card-body">
+            <span class="mini-card-cat">Jet Ski &amp; Su Sporları</span>
+            <strong>2018 Sea-Doo RXT-X 300 Jet Ski — 110 Saat</strong>
+            <span class="mini-card-meta"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg> Antalya · Kemer <i>•</i> 11 saat önce</span>
+            <span class="mini-card-price">685.000 TL</span>
+          </span>
+          <span class="mini-card-arrow"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
+        </a>
+        
+        <a class="mini-card" href="ilan/26/">
+          <span class="mini-card-img">
+            <img src="static/uploads/t_seed0250.jpg" alt="Beşiktaş Merkez&#39;de Eşyalı 1+1 Daire — Metroya 2 Dakika" loading="lazy" width="480" height="360">
+            <span class="badge badge-urgent"><svg class="icon " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 2 5 13.5h6l-1 8.5 9-12h-6.2l.7-8Z"/></svg> Acil</span>
+          </span>
+          <span class="mini-card-body">
+            <span class="mini-card-cat">Kiralık Daire</span>
+            <strong>Beşiktaş Merkez&#39;de Eşyalı 1+1 Daire — Metroya 2 Dakika</strong>
+            <span class="mini-card-meta"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg> İstanbul · Beşiktaş <i>•</i> 12 saat önce</span>
+            <span class="mini-card-price">28.000 TL</span>
+          </span>
+          <span class="mini-card-arrow"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
+        </a>
+        
+      </div>
+      
+    </div>
+
+    <div class="panel panel-flush">
+      <div class="panel-head">
+        <h2><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9.5 5.5 4.5h13L20 9.5M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5.5 12v8h13v-8M9.5 20v-5h5v5"/></svg> Öne Çıkan Mağazalar</h2>
+        <a class="link-more" href="magaza/">Tümü <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="store-list">
+        
+        <a class="store-mini" href="magaza/marmara-emlak/">
+          
+          <img class="store-logo" src="static/uploads/store_marmara-emlak_logo.jpg" alt="Marmara Emlak" width="240" height="240" loading="lazy">
+          
+          <span class="store-mini-body">
+            <strong>Marmara Emlak</strong>
+            <span class="store-mini-loc"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg> İstanbul</span>
+            <span class="store-mini-about">Anadolu Yakası&#39;nın güvenilir emlak ofisi. Satılık, kiralık konut ve iş yeri portföyümüzle 15 yıldır hizmetinizdeyiz.</span>
+          </span>
+          <span class="store-mini-count"><strong>8</strong><span>ilan</span></span>
+        </a>
+        
+        <a class="store-mini" href="magaza/teknomarket/">
+          
+          <img class="store-logo" src="static/uploads/store_teknomarket_logo.jpg" alt="TeknoMarket" width="240" height="240" loading="lazy">
+          
+          <span class="store-mini-body">
+            <strong>TeknoMarket</strong>
+            <span class="store-mini-loc"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg> Ankara</span>
+            <span class="store-mini-about">Sıfır ve yenilenmiş telefon, bilgisayar ve elektronik ürünler. Faturalı, garantili teslimat; aynı gün kargo.</span>
+          </span>
+          <span class="store-mini-count"><strong>7</strong><span>ilan</span></span>
+        </a>
+        
+        <a class="store-mini" href="magaza/bogaz-otomotiv/">
+          
+          <img class="store-logo" src="static/uploads/store_bogaz-otomotiv_logo.jpg" alt="Boğaz Otomotiv" width="240" height="240" loading="lazy">
+          
+          <span class="store-mini-body">
+            <strong>Boğaz Otomotiv</strong>
+            <span class="store-mini-loc"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg> İstanbul</span>
+            <span class="store-mini-about">2004&#39;ten bu yana İstanbul&#39;da ikinci el otomobil alım-satımı yapıyoruz. Tüm araçlarımız ekspertiz raporludur, takas ve kredi imkânı sunuyoruz.</span>
+          </span>
+          <span class="store-mini-count"><strong>5</strong><span>ilan</span></span>
+        </a>
+        
+        <a class="store-mini" href="magaza/ege-motosiklet/">
+          
+          <img class="store-logo" src="static/uploads/store_ege-motosiklet_logo.jpg" alt="Ege Motosiklet" width="240" height="240" loading="lazy">
+          
+          <span class="store-mini-body">
+            <strong>Ege Motosiklet</strong>
+            <span class="store-mini-loc"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg> İzmir</span>
+            <span class="store-mini-about">İzmir&#39;de motosiklet, scooter ve ekipman satışı. Bakımlı ikinci el motosikletler, kask ve aksesuar çeşitleri.</span>
+          </span>
+          <span class="store-mini-count"><strong>4</strong><span>ilan</span></span>
+        </a>
+        
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Taze ilanlar</span>
+        <h2 class="section-title">Yeni eklenenler</h2>
+      </div>
+      <a class="link-more" href="ara.html?sort=date_desc">Tümünü gör <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+    </div>
+    
+    <div class="grid grid-4">
+      
+      
+<article class="card listing-card" data-listing="43">
+  <a class="card-media" href="ilan/43/" aria-label="iPhone 13 128 GB — Pil %89, Faturalı">
+    
+    <img src="static/uploads/t_seed0420.jpg" alt="iPhone 13 128 GB — Pil %89, Faturalı" loading="lazy" width="480" height="360">
+    
+    <span class="card-badges">
+      
+      <span class="badge badge-urgent"><svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 2 5 13.5h6l-1 8.5 9-12h-6.2l.7-8Z"/></svg> Acil</span>
+      
+    </span>
+  </a>
+  <button type="button" class="fav-btn" data-fav="43"
+          aria-pressed="false" aria-label="Favorilere ekle veya çıkar" title="Favorilere ekle">
+    <span class="fav-off"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+    <span class="fav-on"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+  </button>
+  <div class="card-body">
+    <div class="card-cat">Akıllı Telefon</div>
+    <h3 class="card-title"><a href="ilan/43/">iPhone 13 128 GB — Pil %89, Faturalı</a></h3>
+    <div class="card-loc"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span>İstanbul · Kadıköy</span></div>
+    <div class="card-foot">
+      <span class="card-price">24.500 TL</span>
+      <span class="card-time"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 3 saat önce</span>
+    </div>
+  </div>
+</article>
+
+      
+      
+<article class="card listing-card" data-listing="70">
+  <a class="card-media" href="ilan/70/" aria-label="British Shorthair Yavru — Erkek, Tuvalet Eğitimli">
+    
+    <img src="static/uploads/t_seed0690.jpg" alt="British Shorthair Yavru — Erkek, Tuvalet Eğitimli" loading="lazy" width="480" height="360">
+    
+    <span class="card-badges">
+      
+      
+      
+    </span>
+  </a>
+  <button type="button" class="fav-btn" data-fav="70"
+          aria-pressed="false" aria-label="Favorilere ekle veya çıkar" title="Favorilere ekle">
+    <span class="fav-off"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+    <span class="fav-on"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+  </button>
+  <div class="card-body">
+    <div class="card-cat">Kedi</div>
+    <h3 class="card-title"><a href="ilan/70/">British Shorthair Yavru — Erkek, Tuvalet Eğitimli</a></h3>
+    <div class="card-loc"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span>İzmir · Karşıyaka</span></div>
+    <div class="card-foot">
+      <span class="card-price">8.500 TL</span>
+      <span class="card-time"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 4 saat önce</span>
+    </div>
+  </div>
+</article>
+
+      
+      
+<article class="card listing-card" data-listing="1">
+  <a class="card-media" href="ilan/1/" aria-label="2021 BMW 320i M Sport — Hatasız, Boyasız, Takasa Uygun">
+    
+    <img src="static/uploads/t_seed0000.jpg" alt="2021 BMW 320i M Sport — Hatasız, Boyasız, Takasa Uygun" loading="lazy" width="480" height="360">
+    
+    <span class="card-badges">
+      <span class="badge badge-featured"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 18h16M4.5 15.5 3 7.5l5 3.5 4-6 4 6 5-3.5-1.5 8H4.5Z"/></svg> Vitrin</span>
+      
+      
+    </span>
+  </a>
+  <button type="button" class="fav-btn" data-fav="1"
+          aria-pressed="false" aria-label="Favorilere ekle veya çıkar" title="Favorilere ekle">
+    <span class="fav-off"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+    <span class="fav-on"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+  </button>
+  <div class="card-body">
+    <div class="card-cat">Otomobil</div>
+    <h3 class="card-title"><a href="ilan/1/">2021 BMW 320i M Sport — Hatasız, Boyasız, Takasa Uygun</a></h3>
+    <div class="card-loc"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span>İstanbul · Ümraniye</span></div>
+    <div class="card-foot">
+      <span class="card-price">2.485.000 TL</span>
+      <span class="card-time"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 5 saat önce</span>
+    </div>
+  </div>
+</article>
+
+      
+      
+<article class="card listing-card" data-listing="40">
+  <a class="card-media" href="ilan/40/" aria-label="iPhone 15 Pro Max 256 GB — Kutulu, Garantili">
+    
+    <img src="static/uploads/t_seed0390.jpg" alt="iPhone 15 Pro Max 256 GB — Kutulu, Garantili" loading="lazy" width="480" height="360">
+    
+    <span class="card-badges">
+      <span class="badge badge-featured"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 18h16M4.5 15.5 3 7.5l5 3.5 4-6 4 6 5-3.5-1.5 8H4.5Z"/></svg> Vitrin</span>
+      
+      
+    </span>
+  </a>
+  <button type="button" class="fav-btn" data-fav="40"
+          aria-pressed="false" aria-label="Favorilere ekle veya çıkar" title="Favorilere ekle">
+    <span class="fav-off"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+    <span class="fav-on"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+  </button>
+  <div class="card-body">
+    <div class="card-cat">Akıllı Telefon</div>
+    <h3 class="card-title"><a href="ilan/40/">iPhone 15 Pro Max 256 GB — Kutulu, Garantili</a></h3>
+    <div class="card-loc"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span>Ankara · Çankaya</span></div>
+    <div class="card-foot">
+      <span class="card-price">62.500 TL</span>
+      <span class="card-time"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 6 saat önce</span>
+    </div>
+  </div>
+</article>
+
+      
+      
+<article class="card listing-card" data-listing="15">
+  <a class="card-media" href="ilan/15/" aria-label="2023 Honda PCX 125 — Sıfır Ayarında, Garantili">
+    
+    <img src="static/uploads/t_seed0140.jpg" alt="2023 Honda PCX 125 — Sıfır Ayarında, Garantili" loading="lazy" width="480" height="360">
+    
+    <span class="card-badges">
+      <span class="badge badge-featured"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 18h16M4.5 15.5 3 7.5l5 3.5 4-6 4 6 5-3.5-1.5 8H4.5Z"/></svg> Vitrin</span>
+      
+      
+    </span>
+  </a>
+  <button type="button" class="fav-btn" data-fav="15"
+          aria-pressed="false" aria-label="Favorilere ekle veya çıkar" title="Favorilere ekle">
+    <span class="fav-off"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+    <span class="fav-on"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+  </button>
+  <div class="card-body">
+    <div class="card-cat">Motosiklet</div>
+    <h3 class="card-title"><a href="ilan/15/">2023 Honda PCX 125 — Sıfır Ayarında, Garantili</a></h3>
+    <div class="card-loc"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span>İzmir · Bornova</span></div>
+    <div class="card-foot">
+      <span class="card-price">178.500 TL</span>
+      <span class="card-time"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 8 saat önce</span>
+    </div>
+  </div>
+</article>
+
+      
+      
+<article class="card listing-card" data-listing="51">
+  <a class="card-media" href="ilan/51/" aria-label="PlayStation 5 Slim Digital + 2 Kol — Kutulu">
+    
+    <img src="static/uploads/t_seed0500.jpg" alt="PlayStation 5 Slim Digital + 2 Kol — Kutulu" loading="lazy" width="480" height="360">
+    
+    <span class="card-badges">
+      
+      <span class="badge badge-urgent"><svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 2 5 13.5h6l-1 8.5 9-12h-6.2l.7-8Z"/></svg> Acil</span>
+      
+    </span>
+  </a>
+  <button type="button" class="fav-btn" data-fav="51"
+          aria-pressed="false" aria-label="Favorilere ekle veya çıkar" title="Favorilere ekle">
+    <span class="fav-off"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+    <span class="fav-on"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+  </button>
+  <div class="card-body">
+    <div class="card-cat">Oyun Konsolu</div>
+    <h3 class="card-title"><a href="ilan/51/">PlayStation 5 Slim Digital + 2 Kol — Kutulu</a></h3>
+    <div class="card-loc"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span>İstanbul · Beşiktaş</span></div>
+    <div class="card-foot">
+      <span class="card-price">19.750 TL</span>
+      <span class="card-time"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 9 saat önce</span>
+    </div>
+  </div>
+</article>
+
+      
+      
+<article class="card listing-card" data-listing="77">
+  <a class="card-media" href="ilan/77/" aria-label="Deneyimli Saha Satış Temsilcisi Aranıyor">
+    
+    <img src="static/uploads/t_seed0760.jpg" alt="Deneyimli Saha Satış Temsilcisi Aranıyor" loading="lazy" width="480" height="360">
+    
+    <span class="card-badges">
+      
+      
+      
+    </span>
+  </a>
+  <button type="button" class="fav-btn" data-fav="77"
+          aria-pressed="false" aria-label="Favorilere ekle veya çıkar" title="Favorilere ekle">
+    <span class="fav-off"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+    <span class="fav-on"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+  </button>
+  <div class="card-body">
+    <div class="card-cat">Satış &amp; Pazarlama</div>
+    <h3 class="card-title"><a href="ilan/77/">Deneyimli Saha Satış Temsilcisi Aranıyor</a></h3>
+    <div class="card-loc"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span>Ankara · Çankaya</span></div>
+    <div class="card-foot">
+      <span class="card-price">38.000 TL</span>
+      <span class="card-time"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 10 saat önce</span>
+    </div>
+  </div>
+</article>
+
+      
+      
+<article class="card listing-card" data-listing="92">
+  <a class="card-media" href="ilan/92/" aria-label="2018 Sea-Doo RXT-X 300 Jet Ski — 110 Saat">
+    
+    <img src="static/uploads/t_seed0910.jpg" alt="2018 Sea-Doo RXT-X 300 Jet Ski — 110 Saat" loading="lazy" width="480" height="360">
+    
+    <span class="card-badges">
+      
+      <span class="badge badge-urgent"><svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 2 5 13.5h6l-1 8.5 9-12h-6.2l.7-8Z"/></svg> Acil</span>
+      
+    </span>
+  </a>
+  <button type="button" class="fav-btn" data-fav="92"
+          aria-pressed="false" aria-label="Favorilere ekle veya çıkar" title="Favorilere ekle">
+    <span class="fav-off"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+    <span class="fav-on"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></span>
+  </button>
+  <div class="card-body">
+    <div class="card-cat">Jet Ski &amp; Su Sporları</div>
+    <h3 class="card-title"><a href="ilan/92/">2018 Sea-Doo RXT-X 300 Jet Ski — 110 Saat</a></h3>
+    <div class="card-loc"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span>Antalya · Kemer</span></div>
+    <div class="card-foot">
+      <span class="card-price">685.000 TL</span>
+      <span class="card-time"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 11 saat önce</span>
+    </div>
+  </div>
+</article>
+
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <span class="eyebrow light">Ücretsiz üyelik</span>
+        <h2>Elindeki eşyayı dakikalar içinde satışa çıkar</h2>
+        <p>Fotoğraflarını yükle, birkaç bilgi gir; ilanın anında binlerce alıcının karşısına çıksın. İstersen ücretsiz mağaza vitrini aç, tüm ilanlarını tek sayfada topla.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-amber btn-lg" href="ilan-ver/"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg> Hemen İlan Ver</a>
+        
+        <a class="btn btn-ghost-light btn-lg" href="kayit.html">Ücretsiz Üye Ol</a>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo logo-light" href="./">
+          <span class="logo-mark"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-7 7a1.4 1.4 0 0 1-2 0l-8-8.6Z"/><circle cx="8" cy="8" r="1.4"/></svg></span>
+          <span class="logo-text">İlanPazar</span>
+        </a>
+        <p class="footer-about">Vasıta, emlak, ikinci el alışveriş ve daha fazlası. Ücretsiz ilan ver, mağaza aç, milyonlarca alıcıya ulaş.</p>
+      </div>
+      <div>
+        <h4>Kategoriler</h4>
+        <ul>
+          
+          <li><a href="ara.html?cat=1">Vasıta</a></li>
+          
+          <li><a href="ara.html?cat=7">Emlak</a></li>
+          
+          <li><a href="ara.html?cat=21">İkinci El &amp; Sıfır</a></li>
+          
+          <li><a href="ara.html?cat=41">Yedek Parça &amp; Aksesuar</a></li>
+          
+          <li><a href="ara.html?cat=46">İş Makineleri &amp; Sanayi</a></li>
+          
+          <li><a href="ara.html?cat=50">Hayvanlar Alemi</a></li>
+          
+          <li><a href="magaza/">Mağaza Vitrinleri</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hesabım</h4>
+        <ul>
+          <li><a href="ilan-ver/">İlan Ver</a></li>
+          <li><a href="hesabim/">Hesabım</a></li>
+          <li><a href="hesabim/favoriler/">Favorilerim</a></li>
+          <li><a href="hesabim/mesajlar/">Mesajlarım</a></li>
+          <li><a href="hesabim/magaza/">Mağaza Vitrinim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Güvenli Alışveriş</h4>
+        <ul>
+          <li><a href="yardim/#guvenli">Güvenli alışveriş ipuçları</a></li>
+          <li><a href="yardim/#ilan-verme">Nasıl ilan veririm?</a></li>
+          <li><a href="yardim/#sss">Sık sorulan sorular</a></li>
+          <li><a href="mailto:destek@ilanpazar.demo">destek@ilanpazar.demo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 İlanPazar. Tüm hakları saklıdır.</span>
+      <span>Demo proje — ödeme akışı temsilidir, gerçek tahsilat yapılmaz.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="static/js/app.js" defer></script>
+
+<script>window.SITE_ROOT = "./";</script>
+<script src="./static/js/static-app.js" defer></script>
+</body>
+</html>

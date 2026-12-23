@@ -1,0 +1,28 @@
+/* Statik (GitHub Pages) sürüm için küçük eklemeler */
+.demo-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.demo-user .avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--amber, #ffb703);
+  color: #14213d;
+  font-weight: 800;
+}
+
+.demo-note {
+  margin: 16px 0 20px;
+}
+
+@media (max-width: 900px) {
+  .demo-user {
+    flex-wrap: wrap;
+  }
+}

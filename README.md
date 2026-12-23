@@ -37,10 +37,28 @@ Testler:
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-## Yayınlama (Render — ücretsiz)
+## Yayınlama
 
-Kod GitHub'da (`https://github.com/muratelenza-cmd/ilanpazar`) durur. GitHub Pages yalnızca statik
-siteler çalıştırdığı için Flask uygulaması orada açılmaz; ücretsiz canlı link için Render kullanılır:
+### GitHub Pages (statik HTML sürümü)
+
+Depo: `https://github.com/muratelenza-cmd/ilanpazar` · Canlı adres: **`https://muratelenza-cmd.github.io/ilanpazar/`**
+
+Sitenin tamamen statik bir kopyası `docs/` klasöründe HTML olarak durur ve GitHub Pages ile yayınlanır
+(Settings → Pages → Deploy from a branch → `main` / `/docs`). Arama, favoriler ve demo giriş tarayıcıda
+çalışır; sunucu gerektiren işlemler (ilan verme, kayıt, mesaj gönderme) statik sürümde kaydedilmez.
+
+`docs/` klasörünü yeniden üretmek için (Flask uygulaması ve demo verisi hazırken):
+
+```powershell
+.\.venv\Scripts\python.exe tools\build_static_site.py
+```
+
+Komut her sayfayı gerçek uygulamadan dışa aktarır, bağlantıları göreli yollara çevirir ve `docs/` içine yazar.
+Değişiklikleri commit edip push etmeniz yayına yansıtır (Pages 1-2 dakikada güncellenir).
+
+### Render (tam çalışan Flask sürümü, ücretsiz)
+
+Statik sürümün aksine gerçek veritabanına yazan tam sürüm için:
 
 1. [dashboard.render.com](https://dashboard.render.com) adresine GitHub hesabıyla giriş yapın.
 2. **New + → Blueprint** seçin, `ilanpazar` deposunu bağlayın; Render kökteki `render.yaml` dosyasını okur.
@@ -128,7 +146,9 @@ ilanpazar/
 ├─ bootstrap/
 │  └─ seed_images.zip     # hazır demo görselleri (Render'da anında kurulum için)
 ├─ tools/
-│  └─ build_seed_images.py  # seed görsellerini yeniden paketler
+│  ├─ build_seed_images.py  # seed görsellerini yeniden paketler
+│  └─ build_static_site.py  # GitHub Pages için docs/ (statik HTML) üretir
+├─ docs/                  # GitHub Pages'te yayınlanan statik site (build_static_site.py üretir)
 ├─ app/
 │  ├─ __init__.py         # app factory, Jinja filtreleri, CSRF, hata sayfaları
 │  ├─ schema.sql          # tablolar + indeksler

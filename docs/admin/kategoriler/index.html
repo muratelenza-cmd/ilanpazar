@@ -1,0 +1,1438 @@
+
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kategori Yönetimi — Yönetim Paneli | İlanPazar</title>
+  <meta name="description" content="Vasıta, emlak, ikinci el alışveriş ve daha fazlası. Ücretsiz ilan ver, mağaza aç, milyonlarca alıcıya ulaş.">
+  <meta name="csrf-token" content="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+  <meta name="login-url" content="/giris">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 64 64&#x27;%3E%3Crect width=&#x27;64&#x27; height=&#x27;64&#x27; rx=&#x27;16&#x27; fill=&#x27;%23ffb703&#x27;/%3E%3Ctext x=&#x27;32&#x27; y=&#x27;46&#x27; font-size=&#x27;40&#x27; font-weight=&#x27;800&#x27; text-anchor=&#x27;middle&#x27; fill=&#x27;%2314213d&#x27; font-family=&#x27;Segoe UI,Arial&#x27;%3E%C4%B0%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../static/css/style.css">
+<link rel="stylesheet" href="../../static/css/static.css">
+</head>
+<body data-page="admin" data-logged-in="1">
+<a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+<header class="site-header">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-note"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4.5 6v6c0 4.6 3.2 7.8 7.5 9 4.3-1.2 7.5-4.4 7.5-9V6L12 3Z"/></svg> Türkiye&#39;nin yeni ilan platformu</span>
+      <nav class="topbar-links" aria-label="Hızlı bağlantılar">
+        <a href="../../yardim/">Yardım</a>
+        <a href="../../magaza/">Mağazalar</a>
+        
+        <a href="../../hesabim/aramalar/">Kayıtlı Aramalarım</a>
+        
+      </nav>
+    </div>
+  </div>
+
+  <div class="header-main">
+    <div class="container header-inner">
+      <a class="logo" href="../../" aria-label="İlanPazar ana sayfa">
+        <span class="logo-mark"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-7 7a1.4 1.4 0 0 1-2 0l-8-8.6Z"/><circle cx="8" cy="8" r="1.4"/></svg></span>
+        <span class="logo-text">İlanPazar</span>
+      </a>
+
+      <form class="header-search" action="../../ara.html" method="get" role="search">
+        <svg class="icon hs-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+        <input type="search" name="q" maxlength="100" placeholder="Ne arıyorsun? Örn. otomobil, daire, telefon"
+               aria-label="İlan ara" value="">
+        <button class="btn btn-amber" type="submit">Ara</button>
+      </form>
+
+      <div class="header-actions">
+        <a class="btn btn-amber header-cta" href="../../ilan-ver/"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>İlan Ver</span></a>
+        
+        
+        <details class="user-menu">
+          <summary aria-label="Hesap menüsü">
+            <span class="avatar">S</span>
+            <span class="user-menu-name">Site Yöneticisi</span>
+            <svg class="icon chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="menu-pop">
+            <div class="menu-head">
+              <strong>Site Yöneticisi</strong>
+              <span>admin@ilanpazar.demo</span>
+              <span class="badge badge-admin">Yönetici</span>
+            </div>
+            <a href="../../hesabim/"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg> Hesabım</a>
+            <a href="../../hesabim/ilanlar/"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6.5h12M8 12h12M8 17.5h12M4 6.5h.01M4 12h.01M4 17.5h.01"/></svg> İlanlarım</a>
+            <a href="../../hesabim/favoriler/"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg> Favorilerim</a>
+            <a href="../../hesabim/mesajlar/"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5h16a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H9.5L5 20.5v-3.5H4a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1Z"/></svg> Mesajlarım</a>
+            <a href="../../hesabim/magaza/"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9.5 5.5 4.5h13L20 9.5M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5.5 12v8h13v-8M9.5 20v-5h5v5"/></svg> Mağaza Vitrinim</a>
+            <a href="../../hesabim/aramalar/"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg> Kayıtlı Aramalarım</a>
+            
+            <div class="menu-sep"></div>
+            <a href="../"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4.5 6v6c0 4.6 3.2 7.8 7.5 9 4.3-1.2 7.5-4.4 7.5-9V6L12 3Z"/></svg> Yönetim Paneli<span class="menu-count red">2</span></a>
+            
+            <div class="menu-sep"></div>
+            <form method="post" action="#cikis">
+              <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+              <button type="submit" class="menu-logout"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 4.5H6a1.5 1.5 0 0 0-1.5 1.5v12A1.5 1.5 0 0 0 6 19.5h4M15 8l4 4-4 4M19 12H9.5"/></svg> Çıkış Yap</button>
+            </form>
+          </div>
+        </details>
+        
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar" aria-label="Kategoriler">
+    <div class="container nav-inner">
+      <details class="mega-wrap">
+        <summary class="mega-btn"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg> <span>Tüm Kategoriler</span> <svg class="icon chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="mega-panel">
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="../../ara.html?cat=1">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16v-5l2-4.5A2 2 0 0 1 7.8 5h8.4a2 2 0 0 1 1.8 1.5L20 11v5h-2M6 16H4"/><path d="M6 16h12"/><circle cx="7" cy="16.5" r="1.6"/><circle cx="17" cy="16.5" r="1.6"/></svg></span>
+              <span>Vasıta</span>
+            </a>
+            <ul>
+              
+              <li><a href="../../ara.html?cat=2">Otomobil</a></li>
+              
+              <li><a href="../../ara.html?cat=3">SUV &amp; Arazi Aracı</a></li>
+              
+              <li><a href="../../ara.html?cat=4">Ticari Araç</a></li>
+              
+              <li><a href="../../ara.html?cat=5">Motosiklet</a></li>
+              
+              <li><a href="../../ara.html?cat=6">Klasik Araç</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="../../ara.html?cat=7">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span>
+              <span>Emlak</span>
+            </a>
+            <ul>
+              
+              <li><a href="../../ara.html?cat=8">Konut</a></li>
+              
+              <li><a href="../../ara.html?cat=13">İş Yeri</a></li>
+              
+              <li><a href="../../ara.html?cat=17">Arsa</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="../../ara.html?cat=21">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+              <span>İkinci El &amp; Sıfır</span>
+            </a>
+            <ul>
+              
+              <li><a href="../../ara.html?cat=22">Cep Telefonu</a></li>
+              
+              <li><a href="../../ara.html?cat=25">Bilgisayar &amp; Elektronik</a></li>
+              
+              <li><a href="../../ara.html?cat=30">Ev &amp; Yaşam</a></li>
+              
+              <li><a href="../../ara.html?cat=33">Giyim &amp; Aksesuar</a></li>
+              
+              <li><a href="../../ara.html?cat=37">Hobi &amp; Oyuncak</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="../../ara.html?cat=41">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg></span>
+              <span>Yedek Parça &amp; Aksesuar</span>
+            </a>
+            <ul>
+              
+              <li><a href="../../ara.html?cat=42">Otomotiv Ekipmanları</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="../../ara.html?cat=46">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="16" r="3.2"/><circle cx="18" cy="17.5" r="2.2"/><path d="M10.2 16h5.6M4 12V7h5l1.6 5M13 12l1.2-5H19v7"/></svg></span>
+              <span>İş Makineleri &amp; Sanayi</span>
+            </a>
+            <ul>
+              
+              <li><a href="../../ara.html?cat=47">İş Makineleri</a></li>
+              
+              <li><a href="../../ara.html?cat=48">Tarım Makineleri</a></li>
+              
+              <li><a href="../../ara.html?cat=49">Sanayi &amp; Üretim</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="../../ara.html?cat=50">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6.5" r="1.8"/><circle cx="15.5" cy="7.5" r="1.8"/><circle cx="18.5" cy="11.5" r="1.8"/><path d="M8 17.5c0-2.4 2-4.5 4.3-4.5s4.2 2.1 4.2 4.5c0 1.6-1.2 2.5-2.6 2.5-.8 0-1.2-.4-1.8-.4s-1 .4-1.8.4C9 20 8 19.1 8 17.5Z"/></svg></span>
+              <span>Hayvanlar Alemi</span>
+            </a>
+            <ul>
+              
+              <li><a href="../../ara.html?cat=51">Evcil Hayvanlar</a></li>
+              
+              <li><a href="../../ara.html?cat=56">Çiftlik Hayvanları</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="../../ara.html?cat=60">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3 12.5h18"/></svg></span>
+              <span>İş İlanları</span>
+            </a>
+            <ul>
+              
+              <li><a href="../../ara.html?cat=61">Satış &amp; Pazarlama</a></li>
+              
+              <li><a href="../../ara.html?cat=62">Eğitim &amp; Öğretmenlik</a></li>
+              
+              <li><a href="../../ara.html?cat=63">Bilişim &amp; Yazılım</a></li>
+              
+              <li><a href="../../ara.html?cat=64">Sağlık</a></li>
+              
+              <li><a href="../../ara.html?cat=65">Turizm &amp; Otelcilik</a></li>
+              
+              <li><a href="../../ara.html?cat=66">Lojistik &amp; Depo</a></li>
+              
+              <li><a href="../../ara.html?cat=67">İnşaat &amp; Teknik</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="../../ara.html?cat=68">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg></span>
+              <span>Özel Ders</span>
+            </a>
+            <ul>
+              
+              <li><a href="../../ara.html?cat=69">İlköğretim &amp; LGS</a></li>
+              
+              <li><a href="../../ara.html?cat=70">YKS &amp; Üniversite</a></li>
+              
+              <li><a href="../../ara.html?cat=71">Yabancı Dil</a></li>
+              
+              <li><a href="../../ara.html?cat=72">Yazılım &amp; Tasarım</a></li>
+              
+              <li><a href="../../ara.html?cat=73">Müzik</a></li>
+              
+              <li><a href="../../ara.html?cat=74">Spor &amp; Sanat</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="../../ara.html?cat=75">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M5 12H2.8c.5 4.6 4.2 8 9.2 8s8.7-3.4 9.2-8H19M8 10h8"/></svg></span>
+              <span>Deniz Araçları</span>
+            </a>
+            <ul>
+              
+              <li><a href="../../ara.html?cat=76">Yat</a></li>
+              
+              <li><a href="../../ara.html?cat=77">Tekne</a></li>
+              
+              <li><a href="../../ara.html?cat=78">Jet Ski &amp; Su Sporları</a></li>
+              
+              
+            </ul>
+          </div>
+          
+        </div>
+      </details>
+      <div class="nav-links">
+        
+        <a class="nav-link" href="../../ara.html?cat=1">Vasıta</a>
+        
+        <a class="nav-link" href="../../ara.html?cat=7">Emlak</a>
+        
+        <a class="nav-link" href="../../ara.html?cat=21">İkinci El &amp; Sıfır</a>
+        
+        <a class="nav-link" href="../../ara.html?cat=41">Yedek Parça &amp; Aksesuar</a>
+        
+        <a class="nav-link" href="../../ara.html?cat=46">İş Makineleri &amp; Sanayi</a>
+        
+        <a class="nav-link" href="../../ara.html?cat=50">Hayvanlar Alemi</a>
+        
+        <a class="nav-link" href="../../ara.html?cat=60">İş İlanları</a>
+        
+        <a class="nav-link" href="../../ara.html?cat=68">Özel Ders</a>
+        
+        <a class="nav-link" href="../../ara.html?cat=75">Deniz Araçları</a>
+        
+      </div>
+      <a class="nav-mobile-search" href="../../ara.html" aria-label="Ara"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg></a>
+    </div>
+  </nav>
+</header>
+
+<main class="site-main admin-main" id="icerik">
+  
+  
+  
+  
+<div class="container container-wide">
+  <div class="page-head page-head-row">
+    <div>
+      <span class="eyebrow">Yönetim</span>
+      <h1>Kategori Yönetimi</h1>
+      <p>Kategorileri yayına alın ya da yayından kaldırın; yeni alt kategori ekleyin.</p>
+    </div>
+  </div>
+
+  
+<nav class="tabs admin-tabs" aria-label="Yönetim menüsü">
+  <a class="tab" href="../"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg> Genel Bakış</a>
+  <a class="tab" href="../ilanlar/"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6.5h12M8 12h12M8 17.5h12M4 6.5h.01M4 12h.01M4 17.5h.01"/></svg> İlanlar</a>
+  <a class="tab" href="../kullanicilar/"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.8c2 .7 3.3 2.5 3.6 5.2"/></svg> Kullanıcılar</a>
+  <a class="tab" href="../sikayetler/"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4.5h12l-2 4 2 4H5"/></svg> Şikayetler <span class="n n-red">2</span></a>
+  <a class="tab is-active" href="./"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-11Z"/></svg> Kategoriler</a>
+</nav>
+
+  <section class="panel cat-add-panel">
+    <h2><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg> Yeni Kategori Ekle</h2>
+    <form class="cat-add-form" method="post" action="#demo">
+      <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+      <div class="field">
+        <label for="parent_id">Üst kategori <span class="req">*</span></label>
+        <select class="input" id="parent_id" name="parent_id" required>
+          <option value="">Seçiniz…</option>
+          
+          <option value="1">Vasıta</option>
+          
+          <option value="2">Vasıta → Otomobil</option>
+          
+          <option value="3">Vasıta → SUV &amp; Arazi Aracı</option>
+          
+          <option value="4">Vasıta → Ticari Araç</option>
+          
+          <option value="5">Vasıta → Motosiklet</option>
+          
+          <option value="6">Vasıta → Klasik Araç</option>
+          
+          <option value="7">Emlak</option>
+          
+          <option value="8">Emlak → Konut</option>
+          
+          <option value="13">Emlak → İş Yeri</option>
+          
+          <option value="17">Emlak → Arsa</option>
+          
+          <option value="21">İkinci El &amp; Sıfır</option>
+          
+          <option value="22">İkinci El &amp; Sıfır → Cep Telefonu</option>
+          
+          <option value="25">İkinci El &amp; Sıfır → Bilgisayar &amp; Elektronik</option>
+          
+          <option value="30">İkinci El &amp; Sıfır → Ev &amp; Yaşam</option>
+          
+          <option value="33">İkinci El &amp; Sıfır → Giyim &amp; Aksesuar</option>
+          
+          <option value="37">İkinci El &amp; Sıfır → Hobi &amp; Oyuncak</option>
+          
+          <option value="41">Yedek Parça &amp; Aksesuar</option>
+          
+          <option value="42">Yedek Parça &amp; Aksesuar → Otomotiv Ekipmanları</option>
+          
+          <option value="46">İş Makineleri &amp; Sanayi</option>
+          
+          <option value="47">İş Makineleri &amp; Sanayi → İş Makineleri</option>
+          
+          <option value="48">İş Makineleri &amp; Sanayi → Tarım Makineleri</option>
+          
+          <option value="49">İş Makineleri &amp; Sanayi → Sanayi &amp; Üretim</option>
+          
+          <option value="50">Hayvanlar Alemi</option>
+          
+          <option value="51">Hayvanlar Alemi → Evcil Hayvanlar</option>
+          
+          <option value="56">Hayvanlar Alemi → Çiftlik Hayvanları</option>
+          
+          <option value="60">İş İlanları</option>
+          
+          <option value="61">İş İlanları → Satış &amp; Pazarlama</option>
+          
+          <option value="62">İş İlanları → Eğitim &amp; Öğretmenlik</option>
+          
+          <option value="63">İş İlanları → Bilişim &amp; Yazılım</option>
+          
+          <option value="64">İş İlanları → Sağlık</option>
+          
+          <option value="65">İş İlanları → Turizm &amp; Otelcilik</option>
+          
+          <option value="66">İş İlanları → Lojistik &amp; Depo</option>
+          
+          <option value="67">İş İlanları → İnşaat &amp; Teknik</option>
+          
+          <option value="68">Özel Ders</option>
+          
+          <option value="69">Özel Ders → İlköğretim &amp; LGS</option>
+          
+          <option value="70">Özel Ders → YKS &amp; Üniversite</option>
+          
+          <option value="71">Özel Ders → Yabancı Dil</option>
+          
+          <option value="72">Özel Ders → Yazılım &amp; Tasarım</option>
+          
+          <option value="73">Özel Ders → Müzik</option>
+          
+          <option value="74">Özel Ders → Spor &amp; Sanat</option>
+          
+          <option value="75">Deniz Araçları</option>
+          
+          <option value="76">Deniz Araçları → Yat</option>
+          
+          <option value="77">Deniz Araçları → Tekne</option>
+          
+          <option value="78">Deniz Araçları → Jet Ski &amp; Su Sporları</option>
+          
+        </select>
+      </div>
+      <div class="field">
+        <label for="cat_name">Kategori adı <span class="req">*</span></label>
+        <input class="input" type="text" id="cat_name" name="name" maxlength="50" required placeholder="Örn. Drone & FPV">
+      </div>
+      <button class="btn btn-navy" type="submit"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg> Kategori Ekle</button>
+    </form>
+    <p class="hint">Yeni eklenen kategoriler ilan verme ekranında hemen görünür. Yeni kategorilere özel özellik (marka, model vb.) tanımı eklenmez; ilan formunda yalnızca başlık, açıklama, fiyat, konum ve fotoğraflar sorulur. Üst kategori olarak yalnızca alt kategorisi olan ya da hiç ilanı bulunmayan kategoriler seçilebilir.</p>
+  </section>
+
+  <div class="cat-admin-list">
+    
+    <article class="cat-admin">
+      <header class="cat-admin-head">
+        <div class="cat-admin-title">
+          <span class="icon-chip sm"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16v-5l2-4.5A2 2 0 0 1 7.8 5h8.4a2 2 0 0 1 1.8 1.5L20 11v5h-2M6 16H4"/><path d="M6 16h12"/><circle cx="7" cy="16.5" r="1.6"/><circle cx="17" cy="16.5" r="1.6"/></svg></span>
+          <div>
+            <h2>Vasıta </h2>
+            <span class="cat-admin-sub">/vasita · 20 ilan (alt kategoriler dâhil)</span>
+          </div>
+        </div>
+        <form method="post" action="#demo">
+          <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+          <button class="btn btn-sm btn-outline" type="submit">
+            <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Yayından kaldır
+          </button>
+        </form>
+      </header>
+      <div class="table-wrap table-flush">
+        <table class="table table-sm">
+          <thead>
+            <tr><th>Alt kategori</th><th>Kısa ad (slug)</th><th>Doğrudan ilan</th><th>Toplam ilan</th><th>Özellik</th><th>Durum</th><th></th></tr>
+          </thead>
+          <tbody>
+            
+            <tr class="">
+              <td><strong>Otomobil</strong></td>
+              <td class="muted">/otomobil</td>
+              <td>10</td>
+              <td>9</td>
+              <td>8</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>SUV &amp; Arazi Aracı</strong></td>
+              <td class="muted">/suv-arazi-araci</td>
+              <td>3</td>
+              <td>3</td>
+              <td>8</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Ticari Araç</strong></td>
+              <td class="muted">/ticari-arac</td>
+              <td>2</td>
+              <td>2</td>
+              <td>7</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Motosiklet</strong></td>
+              <td class="muted">/motosiklet</td>
+              <td>5</td>
+              <td>5</td>
+              <td>6</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Klasik Araç</strong></td>
+              <td class="muted">/klasik-arac</td>
+              <td>1</td>
+              <td>1</td>
+              <td>5</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </article>
+    
+    <article class="cat-admin">
+      <header class="cat-admin-head">
+        <div class="cat-admin-title">
+          <span class="icon-chip sm"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span>
+          <div>
+            <h2>Emlak </h2>
+            <span class="cat-admin-sub">/emlak · 19 ilan (alt kategoriler dâhil)</span>
+          </div>
+        </div>
+        <form method="post" action="#demo">
+          <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+          <button class="btn btn-sm btn-outline" type="submit">
+            <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Yayından kaldır
+          </button>
+        </form>
+      </header>
+      <div class="table-wrap table-flush">
+        <table class="table table-sm">
+          <thead>
+            <tr><th>Alt kategori</th><th>Kısa ad (slug)</th><th>Doğrudan ilan</th><th>Toplam ilan</th><th>Özellik</th><th>Durum</th><th></th></tr>
+          </thead>
+          <tbody>
+            
+            <tr class="">
+              <td><strong>Konut</strong></td>
+              <td class="muted">/konut</td>
+              <td>0</td>
+              <td>12</td>
+              <td>0</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>İş Yeri</strong></td>
+              <td class="muted">/is-yeri</td>
+              <td>0</td>
+              <td>4</td>
+              <td>0</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Arsa</strong></td>
+              <td class="muted">/arsa</td>
+              <td>0</td>
+              <td>3</td>
+              <td>0</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </article>
+    
+    <article class="cat-admin">
+      <header class="cat-admin-head">
+        <div class="cat-admin-title">
+          <span class="icon-chip sm"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+          <div>
+            <h2>İkinci El &amp; Sıfır </h2>
+            <span class="cat-admin-sub">/ikinci-el-sifir · 23 ilan (alt kategoriler dâhil)</span>
+          </div>
+        </div>
+        <form method="post" action="#demo">
+          <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+          <button class="btn btn-sm btn-outline" type="submit">
+            <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Yayından kaldır
+          </button>
+        </form>
+      </header>
+      <div class="table-wrap table-flush">
+        <table class="table table-sm">
+          <thead>
+            <tr><th>Alt kategori</th><th>Kısa ad (slug)</th><th>Doğrudan ilan</th><th>Toplam ilan</th><th>Özellik</th><th>Durum</th><th></th></tr>
+          </thead>
+          <tbody>
+            
+            <tr class="">
+              <td><strong>Cep Telefonu</strong></td>
+              <td class="muted">/cep-telefonu</td>
+              <td>0</td>
+              <td>6</td>
+              <td>0</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Bilgisayar &amp; Elektronik</strong></td>
+              <td class="muted">/bilgisayar-elektronik</td>
+              <td>0</td>
+              <td>7</td>
+              <td>0</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Ev &amp; Yaşam</strong></td>
+              <td class="muted">/ev-yasam</td>
+              <td>0</td>
+              <td>4</td>
+              <td>0</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Giyim &amp; Aksesuar</strong></td>
+              <td class="muted">/giyim-aksesuar</td>
+              <td>0</td>
+              <td>3</td>
+              <td>0</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Hobi &amp; Oyuncak</strong></td>
+              <td class="muted">/hobi-oyuncak</td>
+              <td>0</td>
+              <td>3</td>
+              <td>0</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </article>
+    
+    <article class="cat-admin">
+      <header class="cat-admin-head">
+        <div class="cat-admin-title">
+          <span class="icon-chip sm"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg></span>
+          <div>
+            <h2>Yedek Parça &amp; Aksesuar </h2>
+            <span class="cat-admin-sub">/yedek-parca-aksesuar · 3 ilan (alt kategoriler dâhil)</span>
+          </div>
+        </div>
+        <form method="post" action="#demo">
+          <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+          <button class="btn btn-sm btn-outline" type="submit">
+            <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Yayından kaldır
+          </button>
+        </form>
+      </header>
+      <div class="table-wrap table-flush">
+        <table class="table table-sm">
+          <thead>
+            <tr><th>Alt kategori</th><th>Kısa ad (slug)</th><th>Doğrudan ilan</th><th>Toplam ilan</th><th>Özellik</th><th>Durum</th><th></th></tr>
+          </thead>
+          <tbody>
+            
+            <tr class="">
+              <td><strong>Otomotiv Ekipmanları</strong></td>
+              <td class="muted">/otomotiv-ekipmanlari</td>
+              <td>0</td>
+              <td>3</td>
+              <td>0</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </article>
+    
+    <article class="cat-admin">
+      <header class="cat-admin-head">
+        <div class="cat-admin-title">
+          <span class="icon-chip sm"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="16" r="3.2"/><circle cx="18" cy="17.5" r="2.2"/><path d="M10.2 16h5.6M4 12V7h5l1.6 5M13 12l1.2-5H19v7"/></svg></span>
+          <div>
+            <h2>İş Makineleri &amp; Sanayi </h2>
+            <span class="cat-admin-sub">/is-makineleri-sanayi · 4 ilan (alt kategoriler dâhil)</span>
+          </div>
+        </div>
+        <form method="post" action="#demo">
+          <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+          <button class="btn btn-sm btn-outline" type="submit">
+            <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Yayından kaldır
+          </button>
+        </form>
+      </header>
+      <div class="table-wrap table-flush">
+        <table class="table table-sm">
+          <thead>
+            <tr><th>Alt kategori</th><th>Kısa ad (slug)</th><th>Doğrudan ilan</th><th>Toplam ilan</th><th>Özellik</th><th>Durum</th><th></th></tr>
+          </thead>
+          <tbody>
+            
+            <tr class="">
+              <td><strong>İş Makineleri</strong></td>
+              <td class="muted">/is-makineleri</td>
+              <td>2</td>
+              <td>2</td>
+              <td>4</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Tarım Makineleri</strong></td>
+              <td class="muted">/tarim-makineleri</td>
+              <td>1</td>
+              <td>1</td>
+              <td>4</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Sanayi &amp; Üretim</strong></td>
+              <td class="muted">/sanayi-uretim</td>
+              <td>1</td>
+              <td>1</td>
+              <td>4</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </article>
+    
+    <article class="cat-admin">
+      <header class="cat-admin-head">
+        <div class="cat-admin-title">
+          <span class="icon-chip sm"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6.5" r="1.8"/><circle cx="15.5" cy="7.5" r="1.8"/><circle cx="18.5" cy="11.5" r="1.8"/><path d="M8 17.5c0-2.4 2-4.5 4.3-4.5s4.2 2.1 4.2 4.5c0 1.6-1.2 2.5-2.6 2.5-.8 0-1.2-.4-1.8-.4s-1 .4-1.8.4C9 20 8 19.1 8 17.5Z"/></svg></span>
+          <div>
+            <h2>Hayvanlar Alemi </h2>
+            <span class="cat-admin-sub">/hayvanlar-alemi · 7 ilan (alt kategoriler dâhil)</span>
+          </div>
+        </div>
+        <form method="post" action="#demo">
+          <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+          <button class="btn btn-sm btn-outline" type="submit">
+            <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Yayından kaldır
+          </button>
+        </form>
+      </header>
+      <div class="table-wrap table-flush">
+        <table class="table table-sm">
+          <thead>
+            <tr><th>Alt kategori</th><th>Kısa ad (slug)</th><th>Doğrudan ilan</th><th>Toplam ilan</th><th>Özellik</th><th>Durum</th><th></th></tr>
+          </thead>
+          <tbody>
+            
+            <tr class="">
+              <td><strong>Evcil Hayvanlar</strong></td>
+              <td class="muted">/evcil-hayvanlar</td>
+              <td>0</td>
+              <td>5</td>
+              <td>0</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Çiftlik Hayvanları</strong></td>
+              <td class="muted">/ciftlik-hayvanlari</td>
+              <td>0</td>
+              <td>2</td>
+              <td>0</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </article>
+    
+    <article class="cat-admin">
+      <header class="cat-admin-head">
+        <div class="cat-admin-title">
+          <span class="icon-chip sm"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3 12.5h18"/></svg></span>
+          <div>
+            <h2>İş İlanları </h2>
+            <span class="cat-admin-sub">/is-ilanlari · 7 ilan (alt kategoriler dâhil)</span>
+          </div>
+        </div>
+        <form method="post" action="#demo">
+          <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+          <button class="btn btn-sm btn-outline" type="submit">
+            <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Yayından kaldır
+          </button>
+        </form>
+      </header>
+      <div class="table-wrap table-flush">
+        <table class="table table-sm">
+          <thead>
+            <tr><th>Alt kategori</th><th>Kısa ad (slug)</th><th>Doğrudan ilan</th><th>Toplam ilan</th><th>Özellik</th><th>Durum</th><th></th></tr>
+          </thead>
+          <tbody>
+            
+            <tr class="">
+              <td><strong>Satış &amp; Pazarlama</strong></td>
+              <td class="muted">/satis-pazarlama</td>
+              <td>1</td>
+              <td>1</td>
+              <td>4</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Eğitim &amp; Öğretmenlik</strong></td>
+              <td class="muted">/egitim-ogretmenlik</td>
+              <td>1</td>
+              <td>1</td>
+              <td>4</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Bilişim &amp; Yazılım</strong></td>
+              <td class="muted">/bilisim-yazilim</td>
+              <td>2</td>
+              <td>2</td>
+              <td>4</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Sağlık</strong></td>
+              <td class="muted">/saglik</td>
+              <td>0</td>
+              <td>0</td>
+              <td>4</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Turizm &amp; Otelcilik</strong></td>
+              <td class="muted">/turizm-otelcilik</td>
+              <td>1</td>
+              <td>1</td>
+              <td>5</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Lojistik &amp; Depo</strong></td>
+              <td class="muted">/lojistik-depo</td>
+              <td>1</td>
+              <td>1</td>
+              <td>5</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>İnşaat &amp; Teknik</strong></td>
+              <td class="muted">/insaat-teknik</td>
+              <td>1</td>
+              <td>1</td>
+              <td>3</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </article>
+    
+    <article class="cat-admin">
+      <header class="cat-admin-head">
+        <div class="cat-admin-title">
+          <span class="icon-chip sm"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg></span>
+          <div>
+            <h2>Özel Ders </h2>
+            <span class="cat-admin-sub">/ozel-ders · 5 ilan (alt kategoriler dâhil)</span>
+          </div>
+        </div>
+        <form method="post" action="#demo">
+          <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+          <button class="btn btn-sm btn-outline" type="submit">
+            <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Yayından kaldır
+          </button>
+        </form>
+      </header>
+      <div class="table-wrap table-flush">
+        <table class="table table-sm">
+          <thead>
+            <tr><th>Alt kategori</th><th>Kısa ad (slug)</th><th>Doğrudan ilan</th><th>Toplam ilan</th><th>Özellik</th><th>Durum</th><th></th></tr>
+          </thead>
+          <tbody>
+            
+            <tr class="">
+              <td><strong>İlköğretim &amp; LGS</strong></td>
+              <td class="muted">/ilkogretim-lgs</td>
+              <td>1</td>
+              <td>1</td>
+              <td>1</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>YKS &amp; Üniversite</strong></td>
+              <td class="muted">/yks-universite</td>
+              <td>1</td>
+              <td>1</td>
+              <td>1</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Yabancı Dil</strong></td>
+              <td class="muted">/yabanci-dil</td>
+              <td>1</td>
+              <td>1</td>
+              <td>1</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Yazılım &amp; Tasarım</strong></td>
+              <td class="muted">/yazilim-tasarim</td>
+              <td>1</td>
+              <td>1</td>
+              <td>1</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Müzik</strong></td>
+              <td class="muted">/muzik</td>
+              <td>1</td>
+              <td>1</td>
+              <td>1</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Spor &amp; Sanat</strong></td>
+              <td class="muted">/spor-sanat</td>
+              <td>0</td>
+              <td>0</td>
+              <td>1</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </article>
+    
+    <article class="cat-admin">
+      <header class="cat-admin-head">
+        <div class="cat-admin-title">
+          <span class="icon-chip sm"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M5 12H2.8c.5 4.6 4.2 8 9.2 8s8.7-3.4 9.2-8H19M8 10h8"/></svg></span>
+          <div>
+            <h2>Deniz Araçları </h2>
+            <span class="cat-admin-sub">/deniz-araclari · 4 ilan (alt kategoriler dâhil)</span>
+          </div>
+        </div>
+        <form method="post" action="#demo">
+          <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+          <button class="btn btn-sm btn-outline" type="submit">
+            <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Yayından kaldır
+          </button>
+        </form>
+      </header>
+      <div class="table-wrap table-flush">
+        <table class="table table-sm">
+          <thead>
+            <tr><th>Alt kategori</th><th>Kısa ad (slug)</th><th>Doğrudan ilan</th><th>Toplam ilan</th><th>Özellik</th><th>Durum</th><th></th></tr>
+          </thead>
+          <tbody>
+            
+            <tr class="">
+              <td><strong>Yat</strong></td>
+              <td class="muted">/yat</td>
+              <td>1</td>
+              <td>1</td>
+              <td>5</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Tekne</strong></td>
+              <td class="muted">/tekne</td>
+              <td>2</td>
+              <td>2</td>
+              <td>5</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+            <tr class="">
+              <td><strong>Jet Ski &amp; Su Sporları</strong></td>
+              <td class="muted">/jet-ski-su-sporlari</td>
+              <td>1</td>
+              <td>1</td>
+              <td>4</td>
+              <td>
+                <span class="badge badge-active">Yayında</span>
+                
+              </td>
+              <td class="text-right">
+                <form method="post" action="#demo">
+                  <input type="hidden" name="_csrf" value="NrUBzEV07XgHC3CrsRkrJgs-11SEbRWwhab5tYNOXfM">
+                  <button class="btn btn-xs btn-outline" type="submit">
+                    <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg> Kapat
+                  </button>
+                </form>
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </article>
+    
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo logo-light" href="../../">
+          <span class="logo-mark"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-7 7a1.4 1.4 0 0 1-2 0l-8-8.6Z"/><circle cx="8" cy="8" r="1.4"/></svg></span>
+          <span class="logo-text">İlanPazar</span>
+        </a>
+        <p class="footer-about">Vasıta, emlak, ikinci el alışveriş ve daha fazlası. Ücretsiz ilan ver, mağaza aç, milyonlarca alıcıya ulaş.</p>
+      </div>
+      <div>
+        <h4>Kategoriler</h4>
+        <ul>
+          
+          <li><a href="../../ara.html?cat=1">Vasıta</a></li>
+          
+          <li><a href="../../ara.html?cat=7">Emlak</a></li>
+          
+          <li><a href="../../ara.html?cat=21">İkinci El &amp; Sıfır</a></li>
+          
+          <li><a href="../../ara.html?cat=41">Yedek Parça &amp; Aksesuar</a></li>
+          
+          <li><a href="../../ara.html?cat=46">İş Makineleri &amp; Sanayi</a></li>
+          
+          <li><a href="../../ara.html?cat=50">Hayvanlar Alemi</a></li>
+          
+          <li><a href="../../magaza/">Mağaza Vitrinleri</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hesabım</h4>
+        <ul>
+          <li><a href="../../ilan-ver/">İlan Ver</a></li>
+          <li><a href="../../hesabim/">Hesabım</a></li>
+          <li><a href="../../hesabim/favoriler/">Favorilerim</a></li>
+          <li><a href="../../hesabim/mesajlar/">Mesajlarım</a></li>
+          <li><a href="../../hesabim/magaza/">Mağaza Vitrinim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Güvenli Alışveriş</h4>
+        <ul>
+          <li><a href="../../yardim/#guvenli">Güvenli alışveriş ipuçları</a></li>
+          <li><a href="../../yardim/#ilan-verme">Nasıl ilan veririm?</a></li>
+          <li><a href="../../yardim/#sss">Sık sorulan sorular</a></li>
+          <li><a href="mailto:destek@ilanpazar.demo">destek@ilanpazar.demo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 İlanPazar. Tüm hakları saklıdır.</span>
+      <span>Demo proje — ödeme akışı temsilidir, gerçek tahsilat yapılmaz.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../static/js/app.js" defer></script>
+
+<script>window.SITE_ROOT = "../../";</script>
+<script src="../../static/js/static-app.js" defer></script>
+</body>
+</html>

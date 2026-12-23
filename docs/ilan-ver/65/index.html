@@ -1,0 +1,862 @@
+
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İlan Ver — Turizm &amp; Otelcilik | İlanPazar</title>
+  <meta name="description" content="Vasıta, emlak, ikinci el alışveriş ve daha fazlası. Ücretsiz ilan ver, mağaza aç, milyonlarca alıcıya ulaş.">
+  <meta name="csrf-token" content="nfgRKkx-nUZEEM-NXYeETgZO1tKfAvfAf4oES3UuTxo">
+  <meta name="login-url" content="/giris">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 64 64&#x27;%3E%3Crect width=&#x27;64&#x27; height=&#x27;64&#x27; rx=&#x27;16&#x27; fill=&#x27;%23ffb703&#x27;/%3E%3Ctext x=&#x27;32&#x27; y=&#x27;46&#x27; font-size=&#x27;40&#x27; font-weight=&#x27;800&#x27; text-anchor=&#x27;middle&#x27; fill=&#x27;%2314213d&#x27; font-family=&#x27;Segoe UI,Arial&#x27;%3E%C4%B0%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../static/css/style.css">
+<link rel="stylesheet" href="../../static/css/static.css">
+</head>
+<body data-page="listing-new" data-logged-in="1">
+<a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+<header class="site-header">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-note"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4.5 6v6c0 4.6 3.2 7.8 7.5 9 4.3-1.2 7.5-4.4 7.5-9V6L12 3Z"/></svg> Türkiye&#39;nin yeni ilan platformu</span>
+      <nav class="topbar-links" aria-label="Hızlı bağlantılar">
+        <a href="../../yardim/">Yardım</a>
+        <a href="../../magaza/">Mağazalar</a>
+        
+        <a href="../../hesabim/aramalar/">Kayıtlı Aramalarım</a>
+        
+      </nav>
+    </div>
+  </div>
+
+  <div class="header-main">
+    <div class="container header-inner">
+      <a class="logo" href="../../" aria-label="İlanPazar ana sayfa">
+        <span class="logo-mark"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-7 7a1.4 1.4 0 0 1-2 0l-8-8.6Z"/><circle cx="8" cy="8" r="1.4"/></svg></span>
+        <span class="logo-text">İlanPazar</span>
+      </a>
+
+      <form class="header-search" action="../../ara.html" method="get" role="search">
+        <svg class="icon hs-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+        <input type="search" name="q" maxlength="100" placeholder="Ne arıyorsun? Örn. otomobil, daire, telefon"
+               aria-label="İlan ara" value="">
+        <button class="btn btn-amber" type="submit">Ara</button>
+      </form>
+
+      <div class="header-actions">
+        <a class="btn btn-amber header-cta" href="../"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>İlan Ver</span></a>
+        
+        
+        <details class="user-menu">
+          <summary aria-label="Hesap menüsü">
+            <span class="avatar">A</span>
+            <span class="user-menu-name">Ahmet Yılmaz</span>
+            <svg class="icon chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="menu-pop">
+            <div class="menu-head">
+              <strong>Ahmet Yılmaz</strong>
+              <span>demo@ilanpazar.demo</span>
+              
+            </div>
+            <a href="../../hesabim/"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg> Hesabım</a>
+            <a href="../../hesabim/ilanlar/"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6.5h12M8 12h12M8 17.5h12M4 6.5h.01M4 12h.01M4 17.5h.01"/></svg> İlanlarım</a>
+            <a href="../../hesabim/favoriler/"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 6.2-8.5 11.2-8.5 11.2Z"/></svg> Favorilerim<span class="menu-count">4</span></a>
+            <a href="../../hesabim/mesajlar/"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5h16a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H9.5L5 20.5v-3.5H4a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1Z"/></svg> Mesajlarım</a>
+            <a href="../../hesabim/magaza/"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9.5 5.5 4.5h13L20 9.5M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5.5 12v8h13v-8M9.5 20v-5h5v5"/></svg> Mağaza Vitrinim</a>
+            <a href="../../hesabim/aramalar/"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg> Kayıtlı Aramalarım</a>
+            
+            <div class="menu-sep"></div>
+            <form method="post" action="#cikis">
+              <input type="hidden" name="_csrf" value="nfgRKkx-nUZEEM-NXYeETgZO1tKfAvfAf4oES3UuTxo">
+              <button type="submit" class="menu-logout"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 4.5H6a1.5 1.5 0 0 0-1.5 1.5v12A1.5 1.5 0 0 0 6 19.5h4M15 8l4 4-4 4M19 12H9.5"/></svg> Çıkış Yap</button>
+            </form>
+          </div>
+        </details>
+        
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar" aria-label="Kategoriler">
+    <div class="container nav-inner">
+      <details class="mega-wrap">
+        <summary class="mega-btn"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg> <span>Tüm Kategoriler</span> <svg class="icon chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="mega-panel">
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="../../ara.html?cat=1">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16v-5l2-4.5A2 2 0 0 1 7.8 5h8.4a2 2 0 0 1 1.8 1.5L20 11v5h-2M6 16H4"/><path d="M6 16h12"/><circle cx="7" cy="16.5" r="1.6"/><circle cx="17" cy="16.5" r="1.6"/></svg></span>
+              <span>Vasıta</span>
+            </a>
+            <ul>
+              
+              <li><a href="../../ara.html?cat=2">Otomobil</a></li>
+              
+              <li><a href="../../ara.html?cat=3">SUV &amp; Arazi Aracı</a></li>
+              
+              <li><a href="../../ara.html?cat=4">Ticari Araç</a></li>
+              
+              <li><a href="../../ara.html?cat=5">Motosiklet</a></li>
+              
+              <li><a href="../../ara.html?cat=6">Klasik Araç</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="../../ara.html?cat=7">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span>
+              <span>Emlak</span>
+            </a>
+            <ul>
+              
+              <li><a href="../../ara.html?cat=8">Konut</a></li>
+              
+              <li><a href="../../ara.html?cat=13">İş Yeri</a></li>
+              
+              <li><a href="../../ara.html?cat=17">Arsa</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="../../ara.html?cat=21">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+              <span>İkinci El &amp; Sıfır</span>
+            </a>
+            <ul>
+              
+              <li><a href="../../ara.html?cat=22">Cep Telefonu</a></li>
+              
+              <li><a href="../../ara.html?cat=25">Bilgisayar &amp; Elektronik</a></li>
+              
+              <li><a href="../../ara.html?cat=30">Ev &amp; Yaşam</a></li>
+              
+              <li><a href="../../ara.html?cat=33">Giyim &amp; Aksesuar</a></li>
+              
+              <li><a href="../../ara.html?cat=37">Hobi &amp; Oyuncak</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="../../ara.html?cat=41">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg></span>
+              <span>Yedek Parça &amp; Aksesuar</span>
+            </a>
+            <ul>
+              
+              <li><a href="../../ara.html?cat=42">Otomotiv Ekipmanları</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="../../ara.html?cat=46">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="16" r="3.2"/><circle cx="18" cy="17.5" r="2.2"/><path d="M10.2 16h5.6M4 12V7h5l1.6 5M13 12l1.2-5H19v7"/></svg></span>
+              <span>İş Makineleri &amp; Sanayi</span>
+            </a>
+            <ul>
+              
+              <li><a href="../../ara.html?cat=47">İş Makineleri</a></li>
+              
+              <li><a href="../../ara.html?cat=48">Tarım Makineleri</a></li>
+              
+              <li><a href="../../ara.html?cat=49">Sanayi &amp; Üretim</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="../../ara.html?cat=50">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6.5" r="1.8"/><circle cx="15.5" cy="7.5" r="1.8"/><circle cx="18.5" cy="11.5" r="1.8"/><path d="M8 17.5c0-2.4 2-4.5 4.3-4.5s4.2 2.1 4.2 4.5c0 1.6-1.2 2.5-2.6 2.5-.8 0-1.2-.4-1.8-.4s-1 .4-1.8.4C9 20 8 19.1 8 17.5Z"/></svg></span>
+              <span>Hayvanlar Alemi</span>
+            </a>
+            <ul>
+              
+              <li><a href="../../ara.html?cat=51">Evcil Hayvanlar</a></li>
+              
+              <li><a href="../../ara.html?cat=56">Çiftlik Hayvanları</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="../../ara.html?cat=60">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3 12.5h18"/></svg></span>
+              <span>İş İlanları</span>
+            </a>
+            <ul>
+              
+              <li><a href="../../ara.html?cat=61">Satış &amp; Pazarlama</a></li>
+              
+              <li><a href="../../ara.html?cat=62">Eğitim &amp; Öğretmenlik</a></li>
+              
+              <li><a href="../../ara.html?cat=63">Bilişim &amp; Yazılım</a></li>
+              
+              <li><a href="../../ara.html?cat=64">Sağlık</a></li>
+              
+              <li><a href="../../ara.html?cat=65">Turizm &amp; Otelcilik</a></li>
+              
+              <li><a href="../../ara.html?cat=66">Lojistik &amp; Depo</a></li>
+              
+              <li><a href="../../ara.html?cat=67">İnşaat &amp; Teknik</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="../../ara.html?cat=68">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg></span>
+              <span>Özel Ders</span>
+            </a>
+            <ul>
+              
+              <li><a href="../../ara.html?cat=69">İlköğretim &amp; LGS</a></li>
+              
+              <li><a href="../../ara.html?cat=70">YKS &amp; Üniversite</a></li>
+              
+              <li><a href="../../ara.html?cat=71">Yabancı Dil</a></li>
+              
+              <li><a href="../../ara.html?cat=72">Yazılım &amp; Tasarım</a></li>
+              
+              <li><a href="../../ara.html?cat=73">Müzik</a></li>
+              
+              <li><a href="../../ara.html?cat=74">Spor &amp; Sanat</a></li>
+              
+              
+            </ul>
+          </div>
+          
+          <div class="mega-cat">
+            <a class="mega-cat-head" href="../../ara.html?cat=75">
+              <span class="icon-chip sm"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M5 12H2.8c.5 4.6 4.2 8 9.2 8s8.7-3.4 9.2-8H19M8 10h8"/></svg></span>
+              <span>Deniz Araçları</span>
+            </a>
+            <ul>
+              
+              <li><a href="../../ara.html?cat=76">Yat</a></li>
+              
+              <li><a href="../../ara.html?cat=77">Tekne</a></li>
+              
+              <li><a href="../../ara.html?cat=78">Jet Ski &amp; Su Sporları</a></li>
+              
+              
+            </ul>
+          </div>
+          
+        </div>
+      </details>
+      <div class="nav-links">
+        
+        <a class="nav-link" href="../../ara.html?cat=1">Vasıta</a>
+        
+        <a class="nav-link" href="../../ara.html?cat=7">Emlak</a>
+        
+        <a class="nav-link" href="../../ara.html?cat=21">İkinci El &amp; Sıfır</a>
+        
+        <a class="nav-link" href="../../ara.html?cat=41">Yedek Parça &amp; Aksesuar</a>
+        
+        <a class="nav-link" href="../../ara.html?cat=46">İş Makineleri &amp; Sanayi</a>
+        
+        <a class="nav-link" href="../../ara.html?cat=50">Hayvanlar Alemi</a>
+        
+        <a class="nav-link" href="../../ara.html?cat=60">İş İlanları</a>
+        
+        <a class="nav-link" href="../../ara.html?cat=68">Özel Ders</a>
+        
+        <a class="nav-link" href="../../ara.html?cat=75">Deniz Araçları</a>
+        
+      </div>
+      <a class="nav-mobile-search" href="../../ara.html" aria-label="Ara"><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg></a>
+    </div>
+  </nav>
+</header>
+
+<main class="site-main" id="icerik">
+  
+  
+  
+  
+<div class="container">
+  <nav class="crumbs" aria-label="Sayfa yolu">
+    <a href="../../">Ana Sayfa</a>
+    
+    <span class="crumb-sep"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
+    <a href="../../ara.html?cat=60">İş İlanları</a>
+    
+    <span class="crumb-sep"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
+    <a href="../../ara.html?cat=65">Turizm &amp; Otelcilik</a>
+    
+    <span class="crumb-sep"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
+    <span class="crumb-current">İlan Ver</span>
+  </nav>
+
+  <div class="page-head">
+    <h1>İlan Ver</h1>
+    <p>Kategori: <strong>Turizm &amp; Otelcilik</strong> · <a href="../">Kategoriyi değiştir</a></p>
+  </div>
+
+  
+  <ol class="steps">
+    <li class="is-done"><span><svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span> Kategori seçildi</li>
+    <li class="is-active"><span>2</span> İlan bilgileri ve fotoğraflar</li>
+    <li><span>3</span> Yayınla</li>
+  </ol>
+  
+
+  
+
+  <form method="post" enctype="multipart/form-data" id="listing-form" novalidate
+        action="./">
+    <input type="hidden" name="_csrf" value="nfgRKkx-nUZEEM-NXYeETgZO1tKfAvfAf4oES3UuTxo">
+
+    <div class="form-layout">
+      <div class="form-main">
+        <section class="panel form-panel">
+          <h2><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19.5 8.5l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg> İlan Bilgileri</h2>
+          <div class="field">
+            <label for="title">İlan başlığı <span class="req">*</span></label>
+            <input class="input" type="text" id="title" name="title" maxlength="90"
+                   data-count required placeholder="Örn. 2021 BMW 320i M Sport — Hatasız, bakımlı" value="">
+            <div class="field-foot">
+              <span class="hint">Marka, model ve öne çıkan özelliği yazın.</span>
+              <span class="char-count" data-count-for="title"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="description">Açıklama <span class="req">*</span></label>
+            <textarea class="input" id="description" name="description" rows="8" maxlength="4000"
+                      data-count required placeholder="Ürünün durumu, özellikleri, neden satıldığı, takas durumu gibi bilgileri ekleyin…"></textarea>
+            <div class="field-foot">
+              <span class="hint">En az 20 karakter. Alıcının merak edeceği detaylara yer verin.</span>
+              <span class="char-count" data-count-for="description"></span>
+            </div>
+          </div>
+
+          <div class="field field-narrow">
+            <label for="price">Fiyat <span class="req">*</span></label>
+            <div class="input-group">
+              <input class="input" type="text" id="price" name="price" inputmode="decimal"
+                     required placeholder="Örn. 450000" value="">
+              <span class="ig-suffix">TL</span>
+            </div>
+            <p class="hint">Sadece sayı girin; binlik ayırıcı kullanabilirsiniz (örn. 450.000).</p>
+          </div>
+        </section>
+
+        
+        <section class="panel form-panel">
+          <h2><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg> Turizm &amp; Otelcilik Özellikleri</h2>
+          <div class="form-grid">
+            
+            
+            
+            <div class="field">
+              <label for="attr_calisma_sekli">Çalışma Şekli <span class="req">*</span></label>
+              
+              <select class="input" id="attr_calisma_sekli" name="attr_calisma_sekli" required>
+                <option value="">Seçiniz…</option>
+                
+                <option value="Tam Zamanlı" >Tam Zamanlı</option>
+                
+                <option value="Yarı Zamanlı" >Yarı Zamanlı</option>
+                
+                <option value="Uzaktan" >Uzaktan</option>
+                
+                <option value="Serbest" >Serbest</option>
+                
+                <option value="Stajyer" >Stajyer</option>
+                
+              </select>
+              
+              
+            </div>
+            
+            
+            
+            <div class="field">
+              <label for="attr_deneyim">Deneyim <span class="req">*</span></label>
+              
+              <select class="input" id="attr_deneyim" name="attr_deneyim" required>
+                <option value="">Seçiniz…</option>
+                
+                <option value="Deneyimsiz" >Deneyimsiz</option>
+                
+                <option value="1-3 Yıl" >1-3 Yıl</option>
+                
+                <option value="3-5 Yıl" >3-5 Yıl</option>
+                
+                <option value="5-10 Yıl" >5-10 Yıl</option>
+                
+                <option value="10+ Yıl" >10+ Yıl</option>
+                
+              </select>
+              
+              
+            </div>
+            
+            
+            
+            <div class="field">
+              <label for="attr_departman">Departman <span class="req">*</span></label>
+              
+              <select class="input" id="attr_departman" name="attr_departman" required>
+                <option value="">Seçiniz…</option>
+                
+                <option value="Resepsiyon" >Resepsiyon</option>
+                
+                <option value="Mutfak" >Mutfak</option>
+                
+                <option value="Servis &amp; Bar" >Servis &amp; Bar</option>
+                
+                <option value="Kat Hizmetleri" >Kat Hizmetleri</option>
+                
+                <option value="Animasyon" >Animasyon</option>
+                
+                <option value="Misafir İlişkileri" >Misafir İlişkileri</option>
+                
+                <option value="Seyahat Acentesi" >Seyahat Acentesi</option>
+                
+              </select>
+              
+              
+            </div>
+            
+            
+            
+            <div class="field">
+              <label for="attr_dil">Yabancı Dil</label>
+              
+              <select class="input" id="attr_dil" name="attr_dil" >
+                <option value="">Seçiniz…</option>
+                
+                <option value="İngilizce" >İngilizce</option>
+                
+                <option value="Almanca" >Almanca</option>
+                
+                <option value="Rusça" >Rusça</option>
+                
+                <option value="Arapça" >Arapça</option>
+                
+                <option value="Fransızca" >Fransızca</option>
+                
+                <option value="Gerekmiyor" >Gerekmiyor</option>
+                
+              </select>
+              
+              
+            </div>
+            
+            
+            
+            <div class="field">
+              <label for="attr_sezonluk">Çalışma Süresi</label>
+              
+              <select class="input" id="attr_sezonluk" name="attr_sezonluk" >
+                <option value="">Seçiniz…</option>
+                
+                <option value="Sezonluk" >Sezonluk</option>
+                
+                <option value="12 Ay" >12 Ay</option>
+                
+              </select>
+              
+              
+            </div>
+            
+          </div>
+        </section>
+        
+
+        <section class="panel form-panel">
+          <h2><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.5"/></svg> Konum</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label for="city_id">Şehir <span class="req">*</span></label>
+              <select class="input" id="city_id" name="city_id" required
+                      data-district-target="#district_id" data-selected-district="138">
+                <option value="">Şehir seçin…</option>
+                
+                <option value="1" >Adana</option>
+                
+                <option value="2" >Adıyaman</option>
+                
+                <option value="3" >Afyonkarahisar</option>
+                
+                <option value="68" >Aksaray</option>
+                
+                <option value="5" >Amasya</option>
+                
+                <option value="6" >Ankara</option>
+                
+                <option value="7" >Antalya</option>
+                
+                <option value="75" >Ardahan</option>
+                
+                <option value="8" >Artvin</option>
+                
+                <option value="9" >Aydın</option>
+                
+                <option value="4" >Ağrı</option>
+                
+                <option value="10" >Balıkesir</option>
+                
+                <option value="74" >Bartın</option>
+                
+                <option value="72" >Batman</option>
+                
+                <option value="69" >Bayburt</option>
+                
+                <option value="11" >Bilecik</option>
+                
+                <option value="12" >Bingöl</option>
+                
+                <option value="13" >Bitlis</option>
+                
+                <option value="14" >Bolu</option>
+                
+                <option value="15" >Burdur</option>
+                
+                <option value="16" >Bursa</option>
+                
+                <option value="20" >Denizli</option>
+                
+                <option value="21" >Diyarbakır</option>
+                
+                <option value="81" >Düzce</option>
+                
+                <option value="22" >Edirne</option>
+                
+                <option value="23" >Elazığ</option>
+                
+                <option value="24" >Erzincan</option>
+                
+                <option value="25" >Erzurum</option>
+                
+                <option value="26" >Eskişehir</option>
+                
+                <option value="27" >Gaziantep</option>
+                
+                <option value="28" >Giresun</option>
+                
+                <option value="29" >Gümüşhane</option>
+                
+                <option value="30" >Hakkâri</option>
+                
+                <option value="31" >Hatay</option>
+                
+                <option value="32" >Isparta</option>
+                
+                <option value="76" >Iğdır</option>
+                
+                <option value="46" >Kahramanmaraş</option>
+                
+                <option value="78" >Karabük</option>
+                
+                <option value="70" >Karaman</option>
+                
+                <option value="36" >Kars</option>
+                
+                <option value="37" >Kastamonu</option>
+                
+                <option value="38" >Kayseri</option>
+                
+                <option value="79" >Kilis</option>
+                
+                <option value="41" >Kocaeli</option>
+                
+                <option value="42" >Konya</option>
+                
+                <option value="43" >Kütahya</option>
+                
+                <option value="39" >Kırklareli</option>
+                
+                <option value="71" >Kırıkkale</option>
+                
+                <option value="40" >Kırşehir</option>
+                
+                <option value="44" >Malatya</option>
+                
+                <option value="45" >Manisa</option>
+                
+                <option value="47" >Mardin</option>
+                
+                <option value="33" >Mersin</option>
+                
+                <option value="48" >Muğla</option>
+                
+                <option value="49" >Muş</option>
+                
+                <option value="50" >Nevşehir</option>
+                
+                <option value="51" >Niğde</option>
+                
+                <option value="52" >Ordu</option>
+                
+                <option value="80" >Osmaniye</option>
+                
+                <option value="53" >Rize</option>
+                
+                <option value="54" >Sakarya</option>
+                
+                <option value="55" >Samsun</option>
+                
+                <option value="56" >Siirt</option>
+                
+                <option value="57" >Sinop</option>
+                
+                <option value="58" >Sivas</option>
+                
+                <option value="59" >Tekirdağ</option>
+                
+                <option value="60" >Tokat</option>
+                
+                <option value="61" >Trabzon</option>
+                
+                <option value="62" >Tunceli</option>
+                
+                <option value="64" >Uşak</option>
+                
+                <option value="65" >Van</option>
+                
+                <option value="77" >Yalova</option>
+                
+                <option value="66" >Yozgat</option>
+                
+                <option value="67" >Zonguldak</option>
+                
+                <option value="17" >Çanakkale</option>
+                
+                <option value="18" >Çankırı</option>
+                
+                <option value="19" >Çorum</option>
+                
+                <option value="34" selected>İstanbul</option>
+                
+                <option value="35" >İzmir</option>
+                
+                <option value="63" >Şanlıurfa</option>
+                
+                <option value="73" >Şırnak</option>
+                
+              </select>
+              
+            </div>
+            <div class="field">
+              <label for="district_id">İlçe</label>
+              <select class="input" id="district_id" name="district_id">
+                <option value="">İlçe seçin (isteğe bağlı)</option>
+                
+                
+                <option value="116" >Adalar</option>
+                
+                <option value="117" >Arnavutköy</option>
+                
+                <option value="118" >Ataşehir</option>
+                
+                <option value="119" >Avcılar</option>
+                
+                <option value="121" >Bahçelievler</option>
+                
+                <option value="122" >Bakırköy</option>
+                
+                <option value="124" >Bayrampaşa</option>
+                
+                <option value="120" >Bağcılar</option>
+                
+                <option value="123" >Başakşehir</option>
+                
+                <option value="126" >Beykoz</option>
+                
+                <option value="127" >Beylikdüzü</option>
+                
+                <option value="128" >Beyoğlu</option>
+                
+                <option value="125" >Beşiktaş</option>
+                
+                <option value="129" >Büyükçekmece</option>
+                
+                <option value="132" >Esenler</option>
+                
+                <option value="133" >Esenyurt</option>
+                
+                <option value="134" >Eyüpsultan</option>
+                
+                <option value="135" >Fatih</option>
+                
+                <option value="136" >Gaziosmanpaşa</option>
+                
+                <option value="137" >Güngören</option>
+                
+                <option value="138" selected>Kadıköy</option>
+                
+                <option value="140" >Kartal</option>
+                
+                <option value="139" >Kağıthane</option>
+                
+                <option value="141" >Küçükçekmece</option>
+                
+                <option value="142" >Maltepe</option>
+                
+                <option value="143" >Pendik</option>
+                
+                <option value="144" >Sancaktepe</option>
+                
+                <option value="145" >Sarıyer</option>
+                
+                <option value="146" >Silivri</option>
+                
+                <option value="147" >Sultanbeyli</option>
+                
+                <option value="148" >Sultangazi</option>
+                
+                <option value="151" >Tuzla</option>
+                
+                <option value="154" >Zeytinburnu</option>
+                
+                <option value="130" >Çatalca</option>
+                
+                <option value="131" >Çekmeköy</option>
+                
+                <option value="152" >Ümraniye</option>
+                
+                <option value="153" >Üsküdar</option>
+                
+                <option value="149" >Şile</option>
+                
+                <option value="150" >Şişli</option>
+                
+              </select>
+              
+            </div>
+          </div>
+        </section>
+
+        <section class="panel form-panel">
+          <h2><svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/></svg> Fotoğraflar</h2>
+
+          
+
+          <div class="field">
+            <label for="photo-input">İlan fotoğrafları <span class="req">*</span></label>
+            <div class="dropzone" id="dropzone">
+              <svg class="icon " width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16V5M7 9.5l5-5 5 5M4.5 19.5h15"/></svg>
+              <strong>Fotoğraf seçmek için tıklayın</strong>
+              <span>ya da fotoğrafları buraya sürükleyip bırakın</span>
+              <small>JPG, PNG veya WEBP · en az 200×150 piksel · her biri en fazla 6 MB · toplam en fazla 8 fotoğraf</small>
+              <input class="dropzone-input" type="file" id="photo-input" name="photos" accept="image/jpeg,image/png,image/webp" multiple
+                     data-max="8" data-existing="0">
+            </div>
+            <p class="hint">İlk fotoğraf ilan kapağı olarak kullanılır. Yatay (4:3) fotoğraflar en iyi sonucu verir.</p>
+            <div class="photo-preview" id="photo-preview" aria-live="polite"></div>
+            
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button class="btn btn-amber btn-lg" type="submit" id="submit-btn">
+            <svg class="icon " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> İlanı Yayınla
+          </button>
+          
+          <a class="btn btn-ghost btn-lg" href="../">Kategoriye dön</a>
+          
+        </div>
+      </div>
+
+      <aside class="form-side">
+        <div class="side-card tips-card">
+          <h3><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.3"/></svg> İyi Bir İlan İçin İpuçları</h3>
+          <ul class="tips-list">
+            <li><strong>Net fotoğraflar:</strong> Gün ışığında, farklı açılardan çekin; ilk fotoğraf ürünü tam göstersin.</li>
+            <li><strong>Açıklayıcı başlık:</strong> Marka, model ve en önemli özelliği başlığa yazın.</li>
+            <li><strong>Dürüst açıklama:</strong> Kusurları ve kullanım geçmişini belirtin, güven kazanın.</li>
+            <li><strong>Gerçekçi fiyat:</strong> Benzer ilanlara göz atarak rekabetçi bir fiyat belirleyin.</li>
+          </ul>
+        </div>
+        <div class="side-card">
+          <h3><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-7 7a1.4 1.4 0 0 1-2 0l-8-8.6Z"/><circle cx="8" cy="8" r="1.4"/></svg> Seçilen Kategori</h3>
+          <p class="side-cat-name">Turizm &amp; Otelcilik</p>
+          <p class="hint">Yol: İş İlanları → Turizm &amp; Otelcilik</p>
+          <p class="hint">Yanlış kategorideyseniz <a href="../">kategoriyi değiştirebilirsiniz</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </form>
+</div>
+
+<script type="application/json" id="districts-data">{"1": [{"city_id": 1, "id": 1, "name": "Alada\u011f", "slug": "aladag"}, {"city_id": 1, "id": 2, "name": "Ceyhan", "slug": "ceyhan"}, {"city_id": 1, "id": 5, "name": "Karaisal\u0131", "slug": "karaisali"}, {"city_id": 1, "id": 6, "name": "Karata\u015f", "slug": "karatas"}, {"city_id": 1, "id": 7, "name": "Kozan", "slug": "kozan"}, {"city_id": 1, "id": 8, "name": "Pozant\u0131", "slug": "pozanti"}, {"city_id": 1, "id": 9, "name": "Saimbeyli", "slug": "saimbeyli"}, {"city_id": 1, "id": 10, "name": "Sar\u0131\u00e7am", "slug": "saricam"}, {"city_id": 1, "id": 11, "name": "Seyhan", "slug": "seyhan"}, {"city_id": 1, "id": 12, "name": "Tufanbeyli", "slug": "tufanbeyli"}, {"city_id": 1, "id": 13, "name": "Yumurtal\u0131k", "slug": "yumurtalik"}, {"city_id": 1, "id": 14, "name": "Y\u00fcre\u011fir", "slug": "yuregir"}, {"city_id": 1, "id": 3, "name": "\u00c7ukurova", "slug": "cukurova"}, {"city_id": 1, "id": 4, "name": "\u0130mamo\u011flu", "slug": "imamoglu"}], "6": [{"city_id": 6, "id": 15, "name": "Akyurt", "slug": "akyurt"}, {"city_id": 6, "id": 16, "name": "Alt\u0131nda\u011f", "slug": "altindag"}, {"city_id": 6, "id": 17, "name": "Aya\u015f", "slug": "ayas"}, {"city_id": 6, "id": 18, "name": "Bala", "slug": "bala"}, {"city_id": 6, "id": 19, "name": "Beypazar\u0131", "slug": "beypazari"}, {"city_id": 6, "id": 22, "name": "Elmada\u011f", "slug": "elmadag"}, {"city_id": 6, "id": 23, "name": "Etimesgut", "slug": "etimesgut"}, {"city_id": 6, "id": 24, "name": "Evren", "slug": "evren"}, {"city_id": 6, "id": 25, "name": "G\u00f6lba\u015f\u0131", "slug": "golbasi"}, {"city_id": 6, "id": 26, "name": "G\u00fcd\u00fcl", "slug": "gudul"}, {"city_id": 6, "id": 27, "name": "Haymana", "slug": "haymana"}, {"city_id": 6, "id": 28, "name": "Kahramankazan", "slug": "kahramankazan"}, {"city_id": 6, "id": 29, "name": "Kalecik", "slug": "kalecik"}, {"city_id": 6, "id": 30, "name": "Ke\u00e7i\u00f6ren", "slug": "kecioren"}, {"city_id": 6, "id": 31, "name": "K\u0131z\u0131lcahamam", "slug": "kizilcahamam"}, {"city_id": 6, "id": 32, "name": "Mamak", "slug": "mamak"}, {"city_id": 6, "id": 33, "name": "Nall\u0131han", "slug": "nallihan"}, {"city_id": 6, "id": 34, "name": "Polatl\u0131", "slug": "polatli"}, {"city_id": 6, "id": 35, "name": "Pursaklar", "slug": "pursaklar"}, {"city_id": 6, "id": 36, "name": "Sincan", "slug": "sincan"}, {"city_id": 6, "id": 38, "name": "Yenimahalle", "slug": "yenimahalle"}, {"city_id": 6, "id": 20, "name": "\u00c7ankaya", "slug": "cankaya"}, {"city_id": 6, "id": 21, "name": "\u00c7ubuk", "slug": "cubuk"}, {"city_id": 6, "id": 37, "name": "\u015eerefliko\u00e7hisar", "slug": "sereflikochisar"}], "7": [{"city_id": 7, "id": 39, "name": "Aksu", "slug": "aksu"}, {"city_id": 7, "id": 40, "name": "Alanya", "slug": "alanya"}, {"city_id": 7, "id": 41, "name": "D\u00f6\u015femealt\u0131", "slug": "dosemealti"}, {"city_id": 7, "id": 42, "name": "Ka\u015f", "slug": "kas"}, {"city_id": 7, "id": 43, "name": "Kemer", "slug": "kemer"}, {"city_id": 7, "id": 44, "name": "Kepez", "slug": "kepez"}, {"city_id": 7, "id": 45, "name": "Konyaalt\u0131", "slug": "konyaalti"}, {"city_id": 7, "id": 46, "name": "Manavgat", "slug": "manavgat"}, {"city_id": 7, "id": 47, "name": "Muratpa\u015fa", "slug": "muratpasa"}, {"city_id": 7, "id": 48, "name": "Serik", "slug": "serik"}], "9": [{"city_id": 9, "id": 49, "name": "Bozdo\u011fan", "slug": "bozdogan"}, {"city_id": 9, "id": 51, "name": "Didim", "slug": "didim"}, {"city_id": 9, "id": 52, "name": "Efeler", "slug": "efeler"}, {"city_id": 9, "id": 53, "name": "Germencik", "slug": "germencik"}, {"city_id": 9, "id": 55, "name": "Ko\u00e7arl\u0131", "slug": "kocarli"}, {"city_id": 9, "id": 56, "name": "Ku\u015fadas\u0131", "slug": "kusadasi"}, {"city_id": 9, "id": 57, "name": "Nazilli", "slug": "nazilli"}, {"city_id": 9, "id": 58, "name": "S\u00f6ke", "slug": "soke"}, {"city_id": 9, "id": 50, "name": "\u00c7ine", "slug": "cine"}, {"city_id": 9, "id": 54, "name": "\u0130ncirliova", "slug": "incirliova"}], "10": [{"city_id": 10, "id": 59, "name": "Alt\u0131eyl\u00fcl", "slug": "altieylul"}, {"city_id": 10, "id": 60, "name": "Ayval\u0131k", "slug": "ayvalik"}, {"city_id": 10, "id": 61, "name": "Balya", "slug": "balya"}, {"city_id": 10, "id": 62, "name": "Band\u0131rma", "slug": "bandirma"}, {"city_id": 10, "id": 63, "name": "Burhaniye", "slug": "burhaniye"}, {"city_id": 10, "id": 64, "name": "Edremit", "slug": "edremit"}, {"city_id": 10, "id": 65, "name": "G\u00f6nen", "slug": "gonen"}, {"city_id": 10, "id": 66, "name": "Havran", "slug": "havran"}, {"city_id": 10, "id": 67, "name": "Karesi", "slug": "karesi"}, {"city_id": 10, "id": 68, "name": "Susurluk", "slug": "susurluk"}], "16": [{"city_id": 16, "id": 69, "name": "Gemlik", "slug": "gemlik"}, {"city_id": 16, "id": 70, "name": "G\u00fcrsu", "slug": "gursu"}, {"city_id": 16, "id": 72, "name": "Karacabey", "slug": "karacabey"}, {"city_id": 16, "id": 73, "name": "Kestel", "slug": "kestel"}, {"city_id": 16, "id": 74, "name": "Mudanya", "slug": "mudanya"}, {"city_id": 16, "id": 75, "name": "Mustafakemalpa\u015fa", "slug": "mustafakemalpasa"}, {"city_id": 16, "id": 76, "name": "Nil\u00fcfer", "slug": "nilufer"}, {"city_id": 16, "id": 77, "name": "Osmangazi", "slug": "osmangazi"}, {"city_id": 16, "id": 78, "name": "Y\u0131ld\u0131r\u0131m", "slug": "yildirim"}, {"city_id": 16, "id": 71, "name": "\u0130neg\u00f6l", "slug": "inegol"}], "20": [{"city_id": 20, "id": 79, "name": "Ac\u0131payam", "slug": "acipayam"}, {"city_id": 20, "id": 80, "name": "Buldan", "slug": "buldan"}, {"city_id": 20, "id": 82, "name": "Honaz", "slug": "honaz"}, {"city_id": 20, "id": 83, "name": "Merkezefendi", "slug": "merkezefendi"}, {"city_id": 20, "id": 84, "name": "Pamukkale", "slug": "pamukkale"}, {"city_id": 20, "id": 85, "name": "Sarayk\u00f6y", "slug": "saraykoy"}, {"city_id": 20, "id": 86, "name": "Tavas", "slug": "tavas"}, {"city_id": 20, "id": 81, "name": "\u00c7ivril", "slug": "civril"}], "26": [{"city_id": 26, "id": 87, "name": "Alpu", "slug": "alpu"}, {"city_id": 26, "id": 88, "name": "Mihalgazi", "slug": "mihalgazi"}, {"city_id": 26, "id": 89, "name": "Odunpazar\u0131", "slug": "odunpazari"}, {"city_id": 26, "id": 90, "name": "Sar\u0131cakaya", "slug": "saricakaya"}, {"city_id": 26, "id": 91, "name": "Seyitgazi", "slug": "seyitgazi"}, {"city_id": 26, "id": 92, "name": "Sivrihisar", "slug": "sivrihisar"}, {"city_id": 26, "id": 93, "name": "Tepeba\u015f\u0131", "slug": "tepebasi"}], "27": [{"city_id": 27, "id": 94, "name": "Araban", "slug": "araban"}, {"city_id": 27, "id": 96, "name": "Karkam\u0131\u015f", "slug": "karkamis"}, {"city_id": 27, "id": 97, "name": "Nizip", "slug": "nizip"}, {"city_id": 27, "id": 98, "name": "Nurda\u011f\u0131", "slug": "nurdagi"}, {"city_id": 27, "id": 99, "name": "O\u011fuzeli", "slug": "oguzeli"}, {"city_id": 27, "id": 102, "name": "Yavuzeli", "slug": "yavuzeli"}, {"city_id": 27, "id": 95, "name": "\u0130slahiye", "slug": "islahiye"}, {"city_id": 27, "id": 100, "name": "\u015eahinbey", "slug": "sahinbey"}, {"city_id": 27, "id": 101, "name": "\u015eehitkamil", "slug": "sehitkamil"}], "33": [{"city_id": 33, "id": 103, "name": "Akdeniz", "slug": "akdeniz"}, {"city_id": 33, "id": 104, "name": "Anamur", "slug": "anamur"}, {"city_id": 33, "id": 105, "name": "Ayd\u0131nc\u0131k", "slug": "aydincik"}, {"city_id": 33, "id": 106, "name": "Bozyaz\u0131", "slug": "bozyazi"}, {"city_id": 33, "id": 108, "name": "Erdemli", "slug": "erdemli"}, {"city_id": 33, "id": 109, "name": "G\u00fclnar", "slug": "gulnar"}, {"city_id": 33, "id": 110, "name": "Mezitli", "slug": "mezitli"}, {"city_id": 33, "id": 111, "name": "Mut", "slug": "mut"}, {"city_id": 33, "id": 112, "name": "Silifke", "slug": "silifke"}, {"city_id": 33, "id": 113, "name": "Tarsus", "slug": "tarsus"}, {"city_id": 33, "id": 114, "name": "Toroslar", "slug": "toroslar"}, {"city_id": 33, "id": 115, "name": "Yeni\u015fehir", "slug": "yenisehir"}, {"city_id": 33, "id": 107, "name": "\u00c7aml\u0131yayla", "slug": "camliyayla"}], "34": [{"city_id": 34, "id": 116, "name": "Adalar", "slug": "adalar"}, {"city_id": 34, "id": 117, "name": "Arnavutk\u00f6y", "slug": "arnavutkoy"}, {"city_id": 34, "id": 118, "name": "Ata\u015fehir", "slug": "atasehir"}, {"city_id": 34, "id": 119, "name": "Avc\u0131lar", "slug": "avcilar"}, {"city_id": 34, "id": 121, "name": "Bah\u00e7elievler", "slug": "bahcelievler"}, {"city_id": 34, "id": 122, "name": "Bak\u0131rk\u00f6y", "slug": "bakirkoy"}, {"city_id": 34, "id": 124, "name": "Bayrampa\u015fa", "slug": "bayrampasa"}, {"city_id": 34, "id": 120, "name": "Ba\u011fc\u0131lar", "slug": "bagcilar"}, {"city_id": 34, "id": 123, "name": "Ba\u015fak\u015fehir", "slug": "basaksehir"}, {"city_id": 34, "id": 126, "name": "Beykoz", "slug": "beykoz"}, {"city_id": 34, "id": 127, "name": "Beylikd\u00fcz\u00fc", "slug": "beylikduzu"}, {"city_id": 34, "id": 128, "name": "Beyo\u011flu", "slug": "beyoglu"}, {"city_id": 34, "id": 125, "name": "Be\u015fikta\u015f", "slug": "besiktas"}, {"city_id": 34, "id": 129, "name": "B\u00fcy\u00fck\u00e7ekmece", "slug": "buyukcekmece"}, {"city_id": 34, "id": 132, "name": "Esenler", "slug": "esenler"}, {"city_id": 34, "id": 133, "name": "Esenyurt", "slug": "esenyurt"}, {"city_id": 34, "id": 134, "name": "Ey\u00fcpsultan", "slug": "eyupsultan"}, {"city_id": 34, "id": 135, "name": "Fatih", "slug": "fatih"}, {"city_id": 34, "id": 136, "name": "Gaziosmanpa\u015fa", "slug": "gaziosmanpasa"}, {"city_id": 34, "id": 137, "name": "G\u00fcng\u00f6ren", "slug": "gungoren"}, {"city_id": 34, "id": 138, "name": "Kad\u0131k\u00f6y", "slug": "kadikoy"}, {"city_id": 34, "id": 140, "name": "Kartal", "slug": "kartal"}, {"city_id": 34, "id": 139, "name": "Ka\u011f\u0131thane", "slug": "kagithane"}, {"city_id": 34, "id": 141, "name": "K\u00fc\u00e7\u00fck\u00e7ekmece", "slug": "kucukcekmece"}, {"city_id": 34, "id": 142, "name": "Maltepe", "slug": "maltepe"}, {"city_id": 34, "id": 143, "name": "Pendik", "slug": "pendik"}, {"city_id": 34, "id": 144, "name": "Sancaktepe", "slug": "sancaktepe"}, {"city_id": 34, "id": 145, "name": "Sar\u0131yer", "slug": "sariyer"}, {"city_id": 34, "id": 146, "name": "Silivri", "slug": "silivri"}, {"city_id": 34, "id": 147, "name": "Sultanbeyli", "slug": "sultanbeyli"}, {"city_id": 34, "id": 148, "name": "Sultangazi", "slug": "sultangazi"}, {"city_id": 34, "id": 151, "name": "Tuzla", "slug": "tuzla"}, {"city_id": 34, "id": 154, "name": "Zeytinburnu", "slug": "zeytinburnu"}, {"city_id": 34, "id": 130, "name": "\u00c7atalca", "slug": "catalca"}, {"city_id": 34, "id": 131, "name": "\u00c7ekmek\u00f6y", "slug": "cekmekoy"}, {"city_id": 34, "id": 152, "name": "\u00dcmraniye", "slug": "umraniye"}, {"city_id": 34, "id": 153, "name": "\u00dcsk\u00fcdar", "slug": "uskudar"}, {"city_id": 34, "id": 149, "name": "\u015eile", "slug": "sile"}, {"city_id": 34, "id": 150, "name": "\u015ei\u015fli", "slug": "sisli"}], "35": [{"city_id": 35, "id": 155, "name": "Alia\u011fa", "slug": "aliaga"}, {"city_id": 35, "id": 156, "name": "Bal\u00e7ova", "slug": "balcova"}, {"city_id": 35, "id": 157, "name": "Bayrakl\u0131", "slug": "bayrakli"}, {"city_id": 35, "id": 158, "name": "Bergama", "slug": "bergama"}, {"city_id": 35, "id": 159, "name": "Bornova", "slug": "bornova"}, {"city_id": 35, "id": 160, "name": "Buca", "slug": "buca"}, {"city_id": 35, "id": 163, "name": "Fo\u00e7a", "slug": "foca"}, {"city_id": 35, "id": 164, "name": "Gaziemir", "slug": "gaziemir"}, {"city_id": 35, "id": 165, "name": "G\u00fczelbah\u00e7e", "slug": "guzelbahce"}, {"city_id": 35, "id": 166, "name": "Karaba\u011flar", "slug": "karabaglar"}, {"city_id": 35, "id": 167, "name": "Kar\u015f\u0131yaka", "slug": "karsiyaka"}, {"city_id": 35, "id": 168, "name": "Kemalpa\u015fa", "slug": "kemalpasa"}, {"city_id": 35, "id": 169, "name": "Konak", "slug": "konak"}, {"city_id": 35, "id": 170, "name": "Menderes", "slug": "menderes"}, {"city_id": 35, "id": 171, "name": "Menemen", "slug": "menemen"}, {"city_id": 35, "id": 172, "name": "Narl\u0131dere", "slug": "narlidere"}, {"city_id": 35, "id": 174, "name": "Seferihisar", "slug": "seferihisar"}, {"city_id": 35, "id": 175, "name": "Tire", "slug": "tire"}, {"city_id": 35, "id": 176, "name": "Torbal\u0131", "slug": "torbali"}, {"city_id": 35, "id": 177, "name": "Urla", "slug": "urla"}, {"city_id": 35, "id": 161, "name": "\u00c7e\u015fme", "slug": "cesme"}, {"city_id": 35, "id": 162, "name": "\u00c7i\u011fli", "slug": "cigli"}, {"city_id": 35, "id": 173, "name": "\u00d6demi\u015f", "slug": "odemis"}], "38": [{"city_id": 38, "id": 178, "name": "Akk\u0131\u015fla", "slug": "akkisla"}, {"city_id": 38, "id": 179, "name": "B\u00fcnyan", "slug": "bunyan"}, {"city_id": 38, "id": 180, "name": "Develi", "slug": "develi"}, {"city_id": 38, "id": 181, "name": "Felahiye", "slug": "felahiye"}, {"city_id": 38, "id": 182, "name": "Hac\u0131lar", "slug": "hacilar"}, {"city_id": 38, "id": 184, "name": "Kocasinan", "slug": "kocasinan"}, {"city_id": 38, "id": 185, "name": "Melikgazi", "slug": "melikgazi"}, {"city_id": 38, "id": 187, "name": "P\u0131narba\u015f\u0131", "slug": "pinarbasi"}, {"city_id": 38, "id": 188, "name": "Sar\u0131o\u011flan", "slug": "sarioglan"}, {"city_id": 38, "id": 189, "name": "Talas", "slug": "talas"}, {"city_id": 38, "id": 190, "name": "Yahyal\u0131", "slug": "yahyali"}, {"city_id": 38, "id": 186, "name": "\u00d6zvatan", "slug": "ozvatan"}, {"city_id": 38, "id": 183, "name": "\u0130ncesu", "slug": "incesu"}], "41": [{"city_id": 41, "id": 191, "name": "Ba\u015fiskele", "slug": "basiskele"}, {"city_id": 41, "id": 193, "name": "Dar\u0131ca", "slug": "darica"}, {"city_id": 41, "id": 194, "name": "Derince", "slug": "derince"}, {"city_id": 41, "id": 195, "name": "Dilovas\u0131", "slug": "dilovasi"}, {"city_id": 41, "id": 196, "name": "Gebze", "slug": "gebze"}, {"city_id": 41, "id": 197, "name": "G\u00f6lc\u00fck", "slug": "golcuk"}, {"city_id": 41, "id": 199, "name": "Kand\u0131ra", "slug": "kandira"}, {"city_id": 41, "id": 200, "name": "Kartepe", "slug": "kartepe"}, {"city_id": 41, "id": 201, "name": "K\u00f6rfez", "slug": "korfez"}, {"city_id": 41, "id": 192, "name": "\u00c7ay\u0131rova", "slug": "cayirova"}, {"city_id": 41, "id": 198, "name": "\u0130zmit", "slug": "izmit"}], "42": [{"city_id": 42, "id": 202, "name": "Ah\u0131rl\u0131", "slug": "ahirli"}, {"city_id": 42, "id": 203, "name": "Ak\u00f6ren", "slug": "akoren"}, {"city_id": 42, "id": 204, "name": "Ak\u015fehir", "slug": "aksehir"}, {"city_id": 42, "id": 205, "name": "Bey\u015fehir", "slug": "beysehir"}, {"city_id": 42, "id": 206, "name": "Bozk\u0131r", "slug": "bozkir"}, {"city_id": 42, "id": 207, "name": "Cihanbeyli", "slug": "cihanbeyli"}, {"city_id": 42, "id": 209, "name": "Ere\u011fli", "slug": "eregli"}, {"city_id": 42, "id": 210, "name": "G\u00fcneys\u0131n\u0131r", "slug": "guneysinir"}, {"city_id": 42, "id": 211, "name": "Halkap\u0131nar", "slug": "halkapinar"}, {"city_id": 42, "id": 212, "name": "Karatay", "slug": "karatay"}, {"city_id": 42, "id": 213, "name": "Meram", "slug": "meram"}, {"city_id": 42, "id": 214, "name": "Sel\u00e7uklu", "slug": "selcuklu"}, {"city_id": 42, "id": 215, "name": "Seydi\u015fehir", "slug": "seydisehir"}, {"city_id": 42, "id": 216, "name": "Yunak", "slug": "yunak"}, {"city_id": 42, "id": 208, "name": "\u00c7umra", "slug": "cumra"}], "45": [{"city_id": 45, "id": 217, "name": "Ahmetli", "slug": "ahmetli"}, {"city_id": 45, "id": 218, "name": "Akhisar", "slug": "akhisar"}, {"city_id": 45, "id": 219, "name": "Ala\u015fehir", "slug": "alasehir"}, {"city_id": 45, "id": 220, "name": "Demirci", "slug": "demirci"}, {"city_id": 45, "id": 221, "name": "Kula", "slug": "kula"}, {"city_id": 45, "id": 222, "name": "Salihli", "slug": "salihli"}, {"city_id": 45, "id": 223, "name": "Saruhanl\u0131", "slug": "saruhanli"}, {"city_id": 45, "id": 224, "name": "Soma", "slug": "soma"}, {"city_id": 45, "id": 226, "name": "Turgutlu", "slug": "turgutlu"}, {"city_id": 45, "id": 227, "name": "Yunusemre", "slug": "yunusemre"}, {"city_id": 45, "id": 225, "name": "\u015eehzadeler", "slug": "sehzadeler"}], "48": [{"city_id": 48, "id": 228, "name": "Bodrum", "slug": "bodrum"}, {"city_id": 48, "id": 229, "name": "Dalaman", "slug": "dalaman"}, {"city_id": 48, "id": 230, "name": "Dat\u00e7a", "slug": "datca"}, {"city_id": 48, "id": 231, "name": "Fethiye", "slug": "fethiye"}, {"city_id": 48, "id": 232, "name": "Kavakl\u0131dere", "slug": "kavaklidere"}, {"city_id": 48, "id": 233, "name": "K\u00f6yce\u011fiz", "slug": "koycegiz"}, {"city_id": 48, "id": 234, "name": "Marmaris", "slug": "marmaris"}, {"city_id": 48, "id": 235, "name": "Mente\u015fe", "slug": "mentese"}, {"city_id": 48, "id": 236, "name": "Milas", "slug": "milas"}, {"city_id": 48, "id": 237, "name": "Ortaca", "slug": "ortaca"}, {"city_id": 48, "id": 238, "name": "Ula", "slug": "ula"}, {"city_id": 48, "id": 239, "name": "Yata\u011fan", "slug": "yatagan"}], "54": [{"city_id": 54, "id": 240, "name": "Adapazar\u0131", "slug": "adapazari"}, {"city_id": 54, "id": 241, "name": "Akyaz\u0131", "slug": "akyazi"}, {"city_id": 54, "id": 242, "name": "Arifiye", "slug": "arifiye"}, {"city_id": 54, "id": 243, "name": "Erenler", "slug": "erenler"}, {"city_id": 54, "id": 244, "name": "Ferizli", "slug": "ferizli"}, {"city_id": 54, "id": 245, "name": "Hendek", "slug": "hendek"}, {"city_id": 54, "id": 246, "name": "Karasu", "slug": "karasu"}, {"city_id": 54, "id": 247, "name": "Pamukova", "slug": "pamukova"}, {"city_id": 54, "id": 248, "name": "Sapanca", "slug": "sapanca"}, {"city_id": 54, "id": 249, "name": "Serdivan", "slug": "serdivan"}], "55": [{"city_id": 55, "id": 250, "name": "Atakum", "slug": "atakum"}, {"city_id": 55, "id": 251, "name": "Bafra", "slug": "bafra"}, {"city_id": 55, "id": 252, "name": "Canik", "slug": "canik"}, {"city_id": 55, "id": 255, "name": "Kavak", "slug": "kavak"}, {"city_id": 55, "id": 256, "name": "Ladik", "slug": "ladik"}, {"city_id": 55, "id": 257, "name": "Tekkek\u00f6y", "slug": "tekkekoy"}, {"city_id": 55, "id": 258, "name": "Terme", "slug": "terme"}, {"city_id": 55, "id": 259, "name": "Vezirk\u00f6pr\u00fc", "slug": "vezirkopru"}, {"city_id": 55, "id": 260, "name": "Yakakent", "slug": "yakakent"}, {"city_id": 55, "id": 253, "name": "\u00c7ar\u015famba", "slug": "carsamba"}, {"city_id": 55, "id": 254, "name": "\u0130lkad\u0131m", "slug": "ilkadim"}], "59": [{"city_id": 59, "id": 263, "name": "Ergene", "slug": "ergene"}, {"city_id": 59, "id": 264, "name": "Hayrabolu", "slug": "hayrabolu"}, {"city_id": 59, "id": 265, "name": "Kapakl\u0131", "slug": "kapakli"}, {"city_id": 59, "id": 266, "name": "Malkara", "slug": "malkara"}, {"city_id": 59, "id": 267, "name": "Marmaraere\u011flisi", "slug": "marmaraereglisi"}, {"city_id": 59, "id": 268, "name": "Muratl\u0131", "slug": "muratli"}, {"city_id": 59, "id": 269, "name": "S\u00fcleymanpa\u015fa", "slug": "suleymanpasa"}, {"city_id": 59, "id": 261, "name": "\u00c7erkezk\u00f6y", "slug": "cerkezkoy"}, {"city_id": 59, "id": 262, "name": "\u00c7orlu", "slug": "corlu"}], "61": [{"city_id": 61, "id": 270, "name": "Ak\u00e7aabat", "slug": "akcaabat"}, {"city_id": 61, "id": 271, "name": "Arakl\u0131", "slug": "arakli"}, {"city_id": 61, "id": 272, "name": "Be\u015fikd\u00fcz\u00fc", "slug": "besikduzu"}, {"city_id": 61, "id": 274, "name": "Ma\u00e7ka", "slug": "macka"}, {"city_id": 61, "id": 275, "name": "Of", "slug": "of"}, {"city_id": 61, "id": 276, "name": "Ortahisar", "slug": "ortahisar"}, {"city_id": 61, "id": 277, "name": "S\u00fcrmene", "slug": "surmene"}, {"city_id": 61, "id": 278, "name": "Vakf\u0131kebir", "slug": "vakfikebir"}, {"city_id": 61, "id": 279, "name": "Yomra", "slug": "yomra"}, {"city_id": 61, "id": 273, "name": "\u00c7aykara", "slug": "caykara"}]}</script>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo logo-light" href="../../">
+          <span class="logo-mark"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-7 7a1.4 1.4 0 0 1-2 0l-8-8.6Z"/><circle cx="8" cy="8" r="1.4"/></svg></span>
+          <span class="logo-text">İlanPazar</span>
+        </a>
+        <p class="footer-about">Vasıta, emlak, ikinci el alışveriş ve daha fazlası. Ücretsiz ilan ver, mağaza aç, milyonlarca alıcıya ulaş.</p>
+      </div>
+      <div>
+        <h4>Kategoriler</h4>
+        <ul>
+          
+          <li><a href="../../ara.html?cat=1">Vasıta</a></li>
+          
+          <li><a href="../../ara.html?cat=7">Emlak</a></li>
+          
+          <li><a href="../../ara.html?cat=21">İkinci El &amp; Sıfır</a></li>
+          
+          <li><a href="../../ara.html?cat=41">Yedek Parça &amp; Aksesuar</a></li>
+          
+          <li><a href="../../ara.html?cat=46">İş Makineleri &amp; Sanayi</a></li>
+          
+          <li><a href="../../ara.html?cat=50">Hayvanlar Alemi</a></li>
+          
+          <li><a href="../../magaza/">Mağaza Vitrinleri</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hesabım</h4>
+        <ul>
+          <li><a href="../">İlan Ver</a></li>
+          <li><a href="../../hesabim/">Hesabım</a></li>
+          <li><a href="../../hesabim/favoriler/">Favorilerim</a></li>
+          <li><a href="../../hesabim/mesajlar/">Mesajlarım</a></li>
+          <li><a href="../../hesabim/magaza/">Mağaza Vitrinim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Güvenli Alışveriş</h4>
+        <ul>
+          <li><a href="../../yardim/#guvenli">Güvenli alışveriş ipuçları</a></li>
+          <li><a href="../../yardim/#ilan-verme">Nasıl ilan veririm?</a></li>
+          <li><a href="../../yardim/#sss">Sık sorulan sorular</a></li>
+          <li><a href="mailto:destek@ilanpazar.demo">destek@ilanpazar.demo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 İlanPazar. Tüm hakları saklıdır.</span>
+      <span>Demo proje — ödeme akışı temsilidir, gerçek tahsilat yapılmaz.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../static/js/app.js" defer></script>
+
+<script>window.SITE_ROOT = "../../";</script>
+<script src="../../static/js/static-app.js" defer></script>
+</body>
+</html>
