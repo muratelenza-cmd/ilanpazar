@@ -40,6 +40,14 @@ def create_app(test_config=None) -> Flask:
     app.config["SESSION_COOKIE_HTTPONLY"] = True
     app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
+    # --- Otomatik demo kurulumu (ILANPAZAR_AUTO_SEED=1; ör. Render'da ilk açılış) ---
+    if app.config.get("AUTO_SEED"):
+        from .seed import ensure_demo_data
+
+        bootstrap_zip = Path(app.config["BOOTSTRAP_DIR"]) / "seed_images.zip"
+        ensure_demo_data(app.config["DATABASE"], app.config["UPLOAD_DIR"], brand=app.config["SITE_NAME"],
+                         images_zip=bootstrap_zip)
+
     db.init_app(app)
 
     # --- Blueprint'ler ---

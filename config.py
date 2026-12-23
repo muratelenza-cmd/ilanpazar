@@ -47,3 +47,11 @@ SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 HOST = os.environ.get("ILANPAZAR_HOST", "127.0.0.1")
 PORT = int(os.environ.get("ILANPAZAR_PORT", "5000"))
+
+# ---------------------------------------------------------------------------
+# Ücretsiz sunucu dağıtımı (Render vb.)
+# ILANPAZAR_AUTO_SEED=1 ise uygulama açılırken veritabanı / demo görselleri
+# eksikse otomatik hazırlanır (ücretsiz planda disk her sıfırlandığında).
+# ---------------------------------------------------------------------------
+AUTO_SEED = os.environ.get("ILANPAZAR_AUTO_SEED", "").strip().lower() in ("1", "true", "yes", "on")
+BOOTSTRAP_DIR = BASE_DIR / "bootstrap"                 # hazır demo görselleri (seed_images.zip)

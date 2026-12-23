@@ -5,6 +5,7 @@ import json
 import re
 import sqlite3
 import sys
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -1125,3 +1126,81 @@ def test_admin_reports_and_categories(app, client):
     assert q1(app, "SELECT is_active FROM categories WHERE id=3")["is_active"] == 1
     assert "Motosiklet" in client.get("/ilan-ver").get_data(as_text=True)
     assert client.post("/admin/kategoriler/999/durum", data={"_csrf": token}).status_code == 404
+
+
+# ---------------------------------------------------------------------------
+# 9. Ücretsiz sunucu dağıtımı: otomatik demo kurulumu (Render)
+# ---------------------------------------------------------------------------
+def test_extract_seed_images_skips_unsafe_or_non_image_names(tmp_path):
+    from app.seed import extract_seed_images
+
+    zip_path = tmp_path / "imgs.zip"
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        zf.writestr("l_ok.jpg", b"ok-data")
+        zf.writestr("../evil.jpg", b"bad")
+        zf.writestr("sub/evil2.jpg", b"bad")
+        zf.writestr("notes.txt", b"nope")
+
+    upload_dir = tmp_path / "uploads"
+    assert extract_seed_images(zip_path, upload_dir) == 1
+    assert (upload_dir / "l_ok.jpg").read_bytes() == b"ok-data"
+    assert not (upload_dir / "evil.jpg").exists()
+    assert not (tmp_path / "evil.jpg").exists()
+    assert not (upload_dir / "notes.txt").exists()
+
+
+def test_ensure_demo_data_restores_missing_images_without_touching_db(app, tmp_path):
+    from app.seed import ensure_demo_data, needs_seed
+
+    db_path = app.config["DATABASE"]
+    upload_dir = Path(app.config["UPLOAD_DIR"])
+    assert needs_seed(db_path) is False
+    # Veritabanına özel bir işaret koyup görselleri siliyoruz
+    with app.app_context():
+        db.execute("UPDATE listings SET views = 777 WHERE id = 1")
+    for f in upload_dir.glob("*.jpg"):
+        f.unlink()
+
+    zip_path = tmp_path / "restore.zip"
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        zf.writestr("l_seed1.jpg", b"restored")
+    assert ensure_demo_data(db_path, upload_dir, images_zip=zip_path, verbose=False) is True
+    assert (upload_dir / "l_seed1.jpg").read_bytes() == b"restored"
+    # Veritabanı sıfırlanmadı
+    assert q1(app, "SELECT views FROM listings WHERE id=1")["views"] == 777
+    # Artık eksik yok -> tekrar çağrıldığında bir şey yapmaz
+    assert ensure_demo_data(db_path, upload_dir, images_zip=zip_path, verbose=False) is False
+
+
+def test_auto_seed_bootstraps_demo_data_on_empty_server(tmp_path):
+    """Render gibi boş bir sunucuda AUTO_SEED: görseller paketten çıkar, veritabanı kurulur."""
+    bootstrap_dir = ROOT / "bootstrap"
+    if not (bootstrap_dir / "seed_images.zip").is_file():
+        pytest.skip("bootstrap/seed_images.zip henüz üretilmemiş")
+
+    auto_config = {
+        "TESTING": True,
+        "DATABASE": str(tmp_path / "auto.sqlite3"),
+        "UPLOAD_DIR": str(tmp_path / "auto_uploads"),
+        "SECRET_KEY": "test-secret-key",
+        "SERVER_NAME": None,
+        "AUTO_SEED": True,
+        "BOOTSTRAP_DIR": str(bootstrap_dir),
+    }
+    auto_app = create_app(auto_config)
+    assert len(list((tmp_path / "auto_uploads").glob("*.jpg"))) == 546
+    with auto_app.app_context():
+        assert db.scalar("SELECT COUNT(*) FROM listings") == 94
+        assert db.scalar("SELECT COUNT(*) FROM users") == 17
+        assert db.scalar("SELECT COUNT(*) FROM listing_images") == 269
+
+    resp = auto_app.test_client().get("/")
+    html = resp.get_data(as_text=True)
+    assert resp.status_code == 200 and "Aradığın her şey" in html
+
+    # Veri zaten hazırken ikinci açılış hiçbir şeyi sıfırlamaz
+    with auto_app.app_context():
+        db.execute("UPDATE listings SET views = 999 WHERE id = 1")
+    again = create_app(auto_config)
+    with again.app_context():
+        assert db.scalar("SELECT views FROM listings WHERE id = 1") == 999

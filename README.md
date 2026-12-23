@@ -37,6 +37,26 @@ Testler:
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
+## Yayınlama (Render — ücretsiz)
+
+Kod GitHub'da (`https://github.com/muratelenza-cmd/ilanpazar`) durur. GitHub Pages yalnızca statik
+siteler çalıştırdığı için Flask uygulaması orada açılmaz; ücretsiz canlı link için Render kullanılır:
+
+1. [dashboard.render.com](https://dashboard.render.com) adresine GitHub hesabıyla giriş yapın.
+2. **New + → Blueprint** seçin, `ilanpazar` deposunu bağlayın; Render kökteki `render.yaml` dosyasını okur.
+3. **Apply** → yayın başlar. Adres `https://ilanpazar.onrender.com` olur (ad alınmışsa Render farklı bir alt alan adı verir).
+
+Notlar:
+- `render.yaml`: Python 3.12.8, `pip install -r requirements.txt`, `gunicorn ... wsgi:app`, plan **free**, bölge **frankfurt**.
+- `ILANPAZAR_AUTO_SEED=1`: ücretsiz planda disk sıfırlandığında açılışta demo görseller `bootstrap/seed_images.zip`
+  paketinden çıkarılır, veritabanı taze tarihlerle yeniden kurulur (birkaç saniye).
+- Ücretsiz planda 15 dk trafik olmazsa servis uyur; sonraki ilk açılış ~1 dk sürebilir. Uyurken / yeniden
+  başlarken kullanıcıların eklediği ilanlar, yükledikleri fotoğraflar ve diğer değişiklikler silinir (disk
+  kalıcı değildir). Kalıcı veri için ücretli disk veya harici veritabanı gerekir.
+- `SECRET_KEY` Render tarafından rastgele üretilir.
+- Demo verilerini değiştirdikten sonra `.\.venv\Scripts\python.exe tools\build_seed_images.py` çalıştırıp
+  `bootstrap/seed_images.zip` dosyasını güncelleyin ve push edin.
+
 ## Demo hesaplar
 
 | Rol | E-posta | Şifre |
@@ -102,8 +122,13 @@ Diğer demo kullanıcıların şifresi `demo1234`'tür. Giriş sayfasında demo 
 ```
 ilanpazar/
 ├─ config.py              # marka, yollar, limitler, paket fiyatları, HOST/PORT
-├─ run.py / wsgi.py       # başlatıcı ve WSGI girişi
+├─ run.py / wsgi.py       # başlatıcı ve WSGI girişi (Render: gunicorn wsgi:app)
+├─ render.yaml            # Render Blueprint (ücretsiz web servisi)
 ├─ requirements.txt
+├─ bootstrap/
+│  └─ seed_images.zip     # hazır demo görselleri (Render'da anında kurulum için)
+├─ tools/
+│  └─ build_seed_images.py  # seed görsellerini yeniden paketler
 ├─ app/
 │  ├─ __init__.py         # app factory, Jinja filtreleri, CSRF, hata sayfaları
 │  ├─ schema.sql          # tablolar + indeksler
@@ -116,7 +141,8 @@ ilanpazar/
 │  ├─ listings.py         # ilan ver/düzenle/durum/sil/öne çıkar/mesaj
 │  ├─ account.py          # hesabım, favoriler, mesajlar, aramalar, profil, mağaza
 │  ├─ admin.py            # yönetim paneli
-│  ├─ seed_data.py / seed_listings.py / seed.py   # demo verisi + Pillow görselleri
+│  ├─ seed_data.py / seed_listings.py / seed.py   # demo verisi + Pillow görselleri + oto kurulum
+│  ├─ fonts/              # depoya eklenen Inter Bold (SIL OFL) - sunucuda seed görselleri için
 │  ├─ templates/          # Jinja şablonları
 │  └─ static/
 │     ├─ css/style.css    # tek stil dosyası (lacivert + amber, duyarlı)
@@ -130,6 +156,7 @@ ilanpazar/
 
 1. `config.py` içinde `SITE_NAME = "YeniMarka"` yapın (isterseniz `SITE_TAGLINE` ve
    `SITE_DESCRIPTION` metinlerini de güncelleyin).
-2. Uygulamayı yeniden başlatın. Şablonlarda marka adı her yerde `{{ site.name }}` üzerinden gelir;
-   demo görsellerindeki eski yazılar için `python run.py seed` ile görselleri yeniden üretebilirsiniz.
-   (Not: Seed görsellerini yeniden üretmek veritabanını sıfırlar.)
+2. Uygulamayı yeniden başlatın. Şablonlarda marka adı her yerde `{{ site.name }}` üzerinden gelir.
+3. Demo görsellerindeki eski yazılar için `.\.venv\Scripts\python.exe tools\build_seed_images.py`
+   çalıştırın (veritabanı sıfırlanmaz, yalnızca `bootstrap/seed_images.zip` yenilenir) ve commit/push edin.
+   Yerel veritabanındaki görselleri de yenilemek isterseniz `python run.py seed` çalıştırın (tüm veriler sıfırlanır).

@@ -1,0 +1,20 @@
+# Render Blueprint — İlanPazar (ücretsiz web servisi)
+# Render panelinde: New + > Blueprint > bu depoyu seç > Apply.
+# Ayrıntılar: README.md > "Yayınlama (Render)"
+services:
+  - type: web
+    name: ilanpazar
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 --access-logfile - wsgi:app
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ILANPAZAR_AUTO_SEED
+        value: "1"

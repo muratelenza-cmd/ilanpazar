@@ -6,8 +6,10 @@ Kullanım:
 import json
 import os
 import random
+import shutil
 import sqlite3
 import sys
+import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -34,16 +36,29 @@ PALETTES = [
 ]
 
 _FONT_DIR = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
+_BUNDLED_FONT_DIR = Path(__file__).resolve().parent / "fonts"   # app/fonts (Inter, SIL OFL)
 _FONT_CACHE = {}
+
+
+def _font_candidates(bold: bool):
+    """Önce Windows sistem fontları, sonra Linux sistem fontları, en sona depodaki Inter."""
+    names = ("segoeuib.ttf", "arialbd.ttf") if bold else ("segoeui.ttf", "arial.ttf")
+    for name in names:
+        yield _FONT_DIR / name
+    linux_names = (("DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf", "NotoSans-Bold.ttf") if bold
+                   else ("DejaVuSans.ttf", "LiberationSans-Regular.ttf", "NotoSans-Regular.ttf"))
+    for folder in ("truetype/dejavu", "dejavu", "truetype/liberation", "truetype/liberation2",
+                   "truetype/noto", "truetype/noto/notosans"):
+        for name in linux_names:
+            yield Path("/usr/share/fonts") / folder / name
+    yield _BUNDLED_FONT_DIR / ("Inter-Bold.ttf" if bold else "Inter-Regular.ttf")
 
 
 def _font(bold: bool, size: int):
     key = (bold, size)
     if key not in _FONT_CACHE:
-        candidates = ["segoeuib.ttf", "arialbd.ttf"] if bold else ["segoeui.ttf", "arial.ttf"]
         font = None
-        for name in candidates:
-            path = _FONT_DIR / name
+        for path in _font_candidates(bold):
             if path.exists():
                 try:
                     font = ImageFont.truetype(str(path), size)
@@ -220,8 +235,12 @@ def _price_text(value: float) -> str:
     return f"{value:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") + " TL"
 
 
-def seed_database(db_path=None, upload_dir=None, brand="İlanPazar", verbose=True) -> dict:
-    """Veritabanını sıfırlar, demo verileri ve görselleri üretir."""
+def seed_database(db_path=None, upload_dir=None, brand="İlanPazar", verbose=True, reuse_images=False) -> dict:
+    """Veritabanını sıfırlar, demo verileri ve görselleri üretir.
+
+    reuse_images=True: upload dizininde zaten bulunan demo görselleri yeniden üretmez
+    (bootstrap paketinden çıkarılan hazır görsellerle hızlı kurulum için).
+    """
     db_path = str(db_path or dbm.Path(dbm.__file__).resolve().parent.parent / "instance" / "ilanpazar.sqlite3")
     upload_dir = Path(upload_dir or UPLOAD_DIR)
     upload_dir.mkdir(parents=True, exist_ok=True)
@@ -253,8 +272,11 @@ def seed_database(db_path=None, upload_dir=None, brand="İlanPazar", verbose=Tru
             store_slug = slugify(store["name"])
             logo_name = f"store_{store_slug}_logo.jpg"
             banner_name = f"store_{store_slug}_banner.jpg"
-            generate_store_logo(store["name"], store_slug, idx, upload_dir / logo_name)
-            generate_store_banner(store["name"], store_slug, idx, upload_dir / banner_name, brand)
+            logo_path, banner_path = upload_dir / logo_name, upload_dir / banner_name
+            if not (reuse_images and logo_path.exists()):
+                generate_store_logo(store["name"], store_slug, idx, logo_path)
+            if not (reuse_images and banner_path.exists()):
+                generate_store_banner(store["name"], store_slug, idx, banner_path, brand)
         created = _iso(now - timedelta(days=420 - idx * 17))
         cur.execute(
             """INSERT INTO users (name, email, password_hash, phone, city_id, district_id, is_admin, is_store,
@@ -373,8 +395,9 @@ def seed_database(db_path=None, upload_dir=None, brand="İlanPazar", verbose=Tru
             token = f"{i:03d}{v}"
             full_name = f"l_seed{token}.jpg"
             thumb_file = f"t_seed{token}.jpg"
-            generate_listing_image(item["title"], cat_label, price_text, i, v, upload_dir / full_name,
-                                   upload_dir / thumb_file, brand)
+            full_path, thumb_path = upload_dir / full_name, upload_dir / thumb_file
+            if not (reuse_images and full_path.exists() and thumb_path.exists()):
+                generate_listing_image(item["title"], cat_label, price_text, i, v, full_path, thumb_path, brand)
             cur.execute("INSERT INTO listing_images (listing_id, filename, sort_order) VALUES (?, ?, ?)",
                         (lid, full_name, v))
 
@@ -458,6 +481,72 @@ def seed_database(db_path=None, upload_dir=None, brand="İlanPazar", verbose=Tru
         for w in attr_warnings:
             log("   - " + w)
     return {"counts": counts, "warnings": attr_warnings}
+
+
+# ---------------------------------------------------------------------------
+# Otomatik kurulum (ücretsiz sunucularda ilk açılış / disk sıfırlandığında)
+# ---------------------------------------------------------------------------
+def needs_seed(db_path: str) -> bool:
+    """Veritabanı yoksa, şeması eksikse ya da hiç ilan/kullanıcı yoksa True döner."""
+    if not Path(db_path).exists():
+        return True
+    try:
+        conn = sqlite3.connect(db_path)
+        tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        if "listings" not in tables or "users" not in tables:
+            conn.close()
+            return True
+        listings = conn.execute("SELECT COUNT(*) FROM listings").fetchone()[0]
+        users = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+        conn.close()
+        return listings == 0 or users == 0
+    except sqlite3.Error:
+        return True
+
+
+def extract_seed_images(zip_path, upload_dir) -> int:
+    """bootstrap/seed_images.zip içindeki hazır demo görsellerini upload dizinine çıkarır."""
+    upload_dir = Path(upload_dir)
+    upload_dir.mkdir(parents=True, exist_ok=True)
+    count = 0
+    with zipfile.ZipFile(zip_path) as zf:
+        for info in zf.infolist():
+            if info.is_dir():
+                continue
+            name = Path(info.filename).name
+            # Yalnızca paket kökündeki .jpg dosyalarına izin ver (yol geçişi koruması)
+            if name != info.filename or not name.lower().endswith(".jpg"):
+                continue
+            with zf.open(info) as src, open(upload_dir / name, "wb") as dst:
+                shutil.copyfileobj(src, dst)
+            count += 1
+    return count
+
+
+def ensure_demo_data(db_path, upload_dir, brand="İlanPazar", images_zip=None, verbose=True) -> bool:
+    """Veritabanı ve/veya demo görselleri eksikse hazırlar.
+
+    Görseller `images_zip` paketinden çıkarılır, veritabanı taze tarihlerle yeniden kurulur.
+    Hiçbir şey yapılmadıysa False, kurulum yapıldıysa True döner.
+    """
+    db_path = str(db_path)
+    upload_dir = Path(upload_dir)
+    log = (lambda *a: print(*a)) if verbose else (lambda *a: None)
+
+    need_db = needs_seed(db_path)
+    has_images = upload_dir.exists() and any(upload_dir.glob("*.jpg"))
+    if not need_db and has_images:
+        return False
+
+    if not has_images and images_zip and Path(images_zip).is_file():
+        count = extract_seed_images(images_zip, upload_dir)
+        log(f"Demo görselleri paketten çıkarıldı: {count} dosya")
+        has_images = count > 0
+
+    if need_db:
+        log("İlk kurulum: demo verileri hazırlanıyor...")
+        seed_database(db_path, upload_dir, brand=brand, verbose=verbose, reuse_images=has_images)
+    return True
 
 
 def _iter_nodes(nodes):
