@@ -297,6 +297,24 @@
   var filterForm = document.getElementById("filter-form");
   var sortForm = $(".sort-form");
 
+  function renderSubcats() {
+    var catId = parseInt(params.get("cat") || "0", 10) || 0;
+    var bar = $(".subcat-bar");
+    var subs = catId ? DATA.categories.filter(function (c) {
+      return c.parent === catId && c.active;
+    }).sort(function (a, b) { return (a.sort - b.sort) || (a.id - b.id); }) : [];
+    if (!subs.length) { if (bar) bar.remove(); return; }
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.className = "subcat-bar";
+      var head = $(".search-head");
+      if (head) head.insertAdjacentElement("afterend", bar); else return;
+    }
+    bar.innerHTML = '<span class="subcat-label">Alt kategoriler:</span>' + subs.map(function (c) {
+      return '<a class="chip chip-plain" href="ara.html?cat=' + c.id + '">' + esc(c.name) + "</a>";
+    }).join("");
+  }
+
   function render() {
     if (!results) return;
     var items = sortItems(filterItems());
@@ -328,6 +346,7 @@
       if (emptyBox) emptyBox.remove();
       results.insertBefore(grid, results.querySelector(".pagination"));
     }
+    renderSubcats();
     grid.innerHTML = slice.length
       ? slice.map(card).join("")
       : '<div class="empty" style="grid-column:1/-1"><span class="empty-icon">' + icon("search", 32) + "</span>" +
